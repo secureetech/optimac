@@ -114,7 +114,32 @@ enum ThreatEngine {
                 Root(label: "Programmes ajoutés", url: URL(fileURLWithPath: "/opt"), zone: .system, depth: 5)
             ]
         }
+        // Dossiers invisibles (nom commençant par un point) : les adwares y rangent leurs applications
+        for parent in [h, h.appendingPathComponent("Library"), URL(fileURLWithPath: "/Library")] {
+            for d in FS.children(parent) where d.lastPathComponent.hasPrefix(".") && FS.isDir(d) && !heavyHidden.contains(d.lastPathComponent) {
+                r.append(Root(label: "Dossiers invisibles", url: d, zone: .loose, depth: full ? 7 : 4))
+            }
+        }
         return r.filter { FS.exists($0.url) }
+    }
+
+    /// Dossiers invisibles d'outils de développement : très volumineux, sans intérêt pour l'analyse.
+    private static let heavyHidden: Set<String> = [".Trash", ".npm", ".nvm", ".cargo", ".rustup", ".pyenv", ".gradle", ".m2", ".cache",
+                                                   ".docker", ".cocoapods", ".vscode", ".git", ".DocumentRevisions-V100", ".Spotlight-V100",
+                                                   ".fseventsd", ".TemporaryItems"]
+
+    /// Application rangée dans un dossier invisible : signalée même si son nom est banal (« ScreenSaver », « Helper »…).
+    private static func hiddenApp(_ app: URL) -> Threat? {
+        let parent = app.deletingLastPathComponent()
+        guard parent.pathComponents.contains(where: { $0.hasPrefix(".") && $0.count > 1 }) else { return nil }
+        let name = app.deletingPathExtension().lastPathComponent
+        if Whitelist.contains(app.path) || (Bundle(url: app)?.bundleIdentifier ?? "").hasPrefix("com.apple.") { return nil }
+        // Le dossier invisible part avec l'application quand il ne contient qu'elle
+        let alone = parent.lastPathComponent.hasPrefix(".") && FS.children(parent).filter({ $0.lastPathComponent != ".DS_Store" }).count == 1
+        let item = alone ? parent : app
+        return Threat(id: item.path, name: name, type: "Application cachée", location: shortPath(app), severity: .high, kind: .app,
+                      paths: [item], needsAdmin: needsAdmin(item),
+                      detail: "Application rangée dans un dossier invisible : c'est ainsi que les logiciels publicitaires se cachent.")
     }
 
     static func scan(full: Bool, progress: ScanProgress, cancelled: @escaping () -> Bool) -> [Threat] {
@@ -181,7 +206,10 @@ enum ThreatEngine {
             if v.isDirectory == true {
                 if skippedDirs.contains(u.lastPathComponent) { en.skipDescendants(); continue }
                 // Application posée hors du dossier Applications (Téléchargements, Bureau, dossier partagé…)
-                if root.zone != .bundle, u.pathExtension == "app", let t = appThreat(u, verify: true, unsigned: false) { out.append(t) }
+                if root.zone != .bundle, u.pathExtension == "app" {
+                    // Application déjà signalée en entier : inutile d'examiner ses fichiers un par un
+                    if let t = appThreat(u, verify: true, unsigned: false) ?? hiddenApp(u) { out.append(t); en.skipDescendants() }
+                }
                 continue
             }
             guard v.isRegularFile == true else { continue }

@@ -87,13 +87,19 @@ cp /bin/ls "$T/sain/outil" && printf '#!/bin/sh\necho bonjour\n' > "$T/sain/scri
 rm -rf "$T/src"
 XP="/Library/Apple/System/Library/CoreServices/XProtect.bundle/Contents/Resources/XProtect.yara"
 if [ -f "$XP" ] && "$APP/Contents/Helpers/yara" -w "$XP" "$T/sain/outil" >/dev/null 2>"$T/xprotect.log"; then echo "Règles XProtect d'Apple : lues par le moteur"; else echo "ATTENTION : règles XProtect illisibles sur cette machine"; cat "$T/xprotect.log" 2>/dev/null | head -5; fi
+# Application au nom banal cachée dans un dossier invisible (cas rencontré chez un client)
+mkdir -p "$T/cache/.screensaver/ScreenSaver.app/Contents/MacOS"
+cp /bin/ls "$T/cache/.screensaver/ScreenSaver.app/Contents/MacOS/ScreenSaver"
+printf '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>com.essai.screensaver</string><key>CFBundleExecutable</key><string>ScreenSaver</string></dict></plist>' > "$T/cache/.screensaver/ScreenSaver.app/Contents/Info.plist"
+"$APP/Contents/MacOS/OptiMac" --analyse "$T/cache" | tee "$T/cache.txt"
+grep -q "^MENACE.*Application cachée" "$T/cache.txt" || { echo "ERREUR : application cachée non signalée"; exit 1; }
 for CAS in seul zip dmg; do
   "$APP/Contents/MacOS/OptiMac" --analyse "$T/$CAS" | tee "$T/$CAS.txt"
   grep -qi "^MENACE.*maxofferdeal" "$T/$CAS.txt" || { echo "ERREUR : adware d'essai non reconnu par son contenu ($CAS)"; exit 1; }
 done
 "$APP/Contents/MacOS/OptiMac" --analyse "$T/sain" | tee "$T/sain.txt"
 if grep -q "^MENACE" "$T/sain.txt"; then echo "ERREUR : fichier sain signalé à tort"; exit 1; fi
-echo "Détection : 3 cas reconnus, aucun faux positif"
+echo "Détection : 4 cas reconnus, aucun faux positif"
 rm -rf "$T"
 
 # Image disque avec raccourci vers Applications
