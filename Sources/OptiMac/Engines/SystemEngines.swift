@@ -942,3 +942,27 @@ enum ActivityLog {
 
     static func clear() { try? FS.fm.removeItem(at: url) }
 }
+
+// MARK: - Historique envoyé pour le rapport d'intervention
+
+/// File d'attente gardée sur le Mac : rien n'est perdu hors connexion ou tant que la licence n'est pas activée.
+enum ActivityUpload {
+    private static var url: URL { FS.supportDir.appendingPathComponent("activite-envoi.json") }
+
+    static func pending() -> [[String: Any]] {
+        guard let d = try? Data(contentsOf: url), let arr = (try? JSONSerialization.jsonObject(with: d)) as? [[String: Any]] else { return [] }
+        return arr
+    }
+
+    private static func save(_ items: [[String: Any]]) {
+        if items.isEmpty { try? FS.fm.removeItem(at: url); return }
+        if let d = try? JSONSerialization.data(withJSONObject: items) { try? d.write(to: url, options: .atomic) }
+    }
+
+    static func add(_ message: String, data: [String: Any]) {
+        let item: [String: Any] = ["at": ISO8601DateFormatter().string(from: Date()), "msg": String(message.prefix(300)), "data": data]
+        save(Array((pending() + [item]).suffix(200)))
+    }
+
+    static func drop(_ count: Int) { save(Array(pending().dropFirst(count))) }
+}

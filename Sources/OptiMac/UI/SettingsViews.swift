@@ -264,6 +264,7 @@ enum LegalDoc: String, Identifiable {
             OptiMac analyse votre Mac localement : le contenu de vos fichiers n'est jamais envoyé.
             Pour la licence et les mises à jour, OptiMac envoie au serveur SecureeTech (api.secureetech.com) un identifiant anonyme de ce Mac, son nom, la version de macOS et la version d'OptiMac.
             En cas d'erreur, un rapport technique (sans donnée personnelle) peut être envoyé pour améliorer le logiciel.
+            Lorsqu'une licence ou un essai est actif, le résumé des opérations d'entretien effectuées (date, type d'opération, espace libéré, nom des menaces ou des applications retirées) est transmis à SecureeTech pour établir le rapport d'intervention de son service d'assistance.
             Si vous demandez à être rappelé, votre prénom et votre numéro de téléphone sont transmis à SecureeTech uniquement pour vous rappeler.
             Pour toute question ou suppression de vos données : \(Links.email).
             """

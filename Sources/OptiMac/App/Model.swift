@@ -166,6 +166,7 @@ final class Model: ObservableObject {
         quarantine = ThreatEngine.loadQuarantine()
         history = ScoreHistory.load()
         activity = ActivityLog.load()
+        Task { await license.sendActivity() }
     }
 
     var premium: Bool { license.isPremium }
@@ -186,9 +187,22 @@ final class Model: ObservableObject {
         }
     }
 
-    func log(_ text: String) {
+    /// `report` : l'action a été faite sur le Mac → elle est aussi envoyée à SecureeTech pour le rapport
+    /// d'intervention (chiffres seulement : octets, menaces, logiciels…).
+    func log(_ text: String, report: [String: Any]? = nil) {
         ActivityLog.add(text)
         activity = ActivityLog.load()
+        if let report {
+            ActivityUpload.add(text, data: report)
+            Task { await license.sendActivity() }
+        }
+    }
+
+    /// Chiffres d'une action, avec la note avant → après quand une analyse l'a donnée.
+    private func report(_ data: [String: Any] = [:], since before: Int? = nil) -> [String: Any] {
+        var d = data
+        if let before, let after = score { d["note_avant"] = before; d["note_apres"] = after }
+        return d
     }
 
     // MARK: - Analyse complète
@@ -340,7 +354,7 @@ final class Model: ObservableObject {
             boostSteps.append("Terminé")
             phase = .done
             Sound.success.play()
-            log("Optimisation : \(Fmt.bytes(got)) libérés" + change)
+            log("Optimisation : \(Fmt.bytes(got)) libérés" + change, report: report(["octets": got], since: before))
             if settings.notifCleanDone && !NSApp.isActive {
                 Notifier.post("Optimisation terminée", "\(Fmt.bytes(got)) libérés sur votre Mac.")
             }
@@ -377,7 +391,7 @@ final class Model: ObservableObject {
             let got = await runInBackground { CleanupEngine.clean(cats, limit: limit) }
             let change = await scoreChange(since: before)
             working = nil
-            log("Nettoyage : \(Fmt.bytes(got)) libérés" + change)
+            log("Nettoyage : \(Fmt.bytes(got)) libérés" + change, report: report(["octets": got], since: before))
             notify("\(Fmt.bytes(got)) libérés")
             Sound.success.play()
             let remaining = cats.filter(\.selected).reduce(0) { $0 + $1.size } - got
@@ -403,7 +417,7 @@ final class Model: ObservableObject {
         if needsPremium(.deleteDuplicates) { return }
         Task {
             let n = await runInBackground { urls.filter { FS.trash($0) }.count }
-            log("Espace disque : \(n) fichier(s) mis à la corbeille")
+            log("Espace disque : \(n) fichier(s) mis à la corbeille", report: [:])
             notify("\(n) fichier(s) mis à la corbeille")
             loadSpace()
         }
@@ -465,7 +479,8 @@ final class Model: ObservableObject {
             self.quarantine = ThreatEngine.loadQuarantine()
             let change = await scoreChange(since: before)
             working = nil
-            log("\(n) menace(s) \(quarantine ? "mise(s) en quarantaine" : "supprimée(s)")" + change)
+            log("\(n) menace(s) \(quarantine ? "mise(s) en quarantaine" : "supprimée(s)")" + change,
+                report: report(["menaces": n, "noms": list.map(\.name)], since: before))
             notify("\(n) menace(s) traitée(s)")
             Sound.success.play()
         }
@@ -492,7 +507,7 @@ final class Model: ObservableObject {
             browsers = await runInBackground { BrowserEngine.scan() }
             let change = await scoreChange(since: before)
             working = nil
-            log("Navigateurs réparés : \(list.map(\.name).joined(separator: ", "))" + change)
+            log("Navigateurs réparés : \(list.map(\.name).joined(separator: ", "))" + change, report: report(since: before))
             notify("Navigateurs réparés")
         }
     }
@@ -604,7 +619,8 @@ final class Model: ObservableObject {
             if !removed.isEmpty { parts.append("\(removed.map(\.name).joined(separator: ", ")) — \(Fmt.bytes(freedSize)) récupérés") }
             if !result.leftovers.isEmpty { parts.append("données protégées par macOS non supprimées : \(result.leftovers.map(\.name).joined(separator: ", "))") }
             if !failed.isEmpty { parts.append("échec : \(failed.map(\.name).joined(separator: ", "))") }
-            log("Désinstallation : " + parts.joined(separator: " — "))
+            log("Désinstallation : " + parts.joined(separator: " — "),
+                report: removed.isEmpty ? nil : ["logiciels": removed.count, "octets": freedSize, "noms": removed.map(\.name)])
             if !result.leftovers.isEmpty && !diskAccessOffered {
                 diskAccessOffered = true
                 if Confirm.ask("Données protégées par macOS",
@@ -682,7 +698,8 @@ final class Model: ObservableObject {
             selectedStartup.subtract(ids)
             if stuck.isEmpty {
                 notify(items.count == 1 ? "\(items[0].name) : \(enabled ? "réactivé" : "désactivé au démarrage")" : "\(items.count) éléments \(enabled ? "réactivés" : "désactivés")")
-                log("Démarrage : \(items.map(\.name).joined(separator: ", ")) \(enabled ? "réactivé(s)" : "désactivé(s)")")
+                log("Démarrage : \(items.map(\.name).joined(separator: ", ")) \(enabled ? "réactivé(s)" : "désactivé(s)")",
+                    report: enabled ? nil : ["demarrage": items.count])
             } else {
                 notify("macOS a refusé pour : \(stuck.map(\.name).joined(separator: ", "))")
             }
@@ -789,7 +806,7 @@ final class Model: ObservableObject {
         if needsPremium(.forceUninstall) { return }
         Task {
             let r = await runInBackground { FileTools.forceDelete(urls) }
-            log("Suppression forcée : \(r.ok) élément(s)")
+            log("Suppression forcée : \(r.ok) élément(s)", report: [:])
             notify(r.refused.isEmpty ? "\(r.ok) élément(s) supprimé(s)" : "Refusé (élément système protégé) : \(r.refused.joined(separator: ", "))")
         }
     }
@@ -842,7 +859,7 @@ final class Model: ObservableObject {
         Task {
             let cats = await runInBackground { CleanupEngine.scan() }
             let got = await runInBackground { CleanupEngine.clean(cats.filter(\.safe), limit: nil) }
-            log("Nettoyage automatique : \(Fmt.bytes(got)) libérés")
+            log("Nettoyage automatique : \(Fmt.bytes(got)) libérés", report: ["octets": got])
             if settings.notifCleanDone { Notifier.post("Nettoyage automatique", "\(Fmt.bytes(got)) libérés.") }
         }
     }

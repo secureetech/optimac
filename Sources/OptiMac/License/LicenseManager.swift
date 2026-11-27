@@ -46,6 +46,7 @@ final class LicenseManager: ObservableObject {
     }
 
     private var stored: Stored?
+    private var sendingActivity = false
     private let defaults = UserDefaults.standard
     private var storeURL: URL { FS.supportDir.appendingPathComponent("licence.json") }
 
@@ -160,6 +161,18 @@ final class LicenseManager: ObservableObject {
             message = json["message"] as? String
         }
         // Autres cas (pas de réseau, serveur indisponible) : on garde le jeton jusqu'à son expiration.
+    }
+
+    /// Envoie les actions en attente (nettoyage, menaces supprimées…) pour le rapport d'intervention.
+    /// Sans licence ni essai actif, ou hors connexion, les lignes restent en attente.
+    func sendActivity() async {
+        guard !sendingActivity, let s = stored else { return }
+        let items = Array(ActivityUpload.pending().prefix(50))
+        guard !items.isEmpty else { return }
+        sendingActivity = true
+        defer { sendingActivity = false }
+        let (code, _) = await post("/v1/activity", body: ["token": s.token, "product": "optimac", "items": items])
+        if code == 200 { ActivityUpload.drop(items.count) }
     }
 
     func deactivate() async {
