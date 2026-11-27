@@ -15,7 +15,7 @@ enum OptiMacMain {
 }
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, UNUserNotificationCenterDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDelegate, UNUserNotificationCenterDelegate {
     let settings = AppSettings()
     let license = LicenseManager()
     let monitor = Monitor()
@@ -25,6 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, UNUs
 
     var window: NSWindow?
     private var statusItem: NSStatusItem?
+    private var premiumItem: NSMenuItem?
     private var hourly: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -233,11 +234,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, UNUs
         menu.addItem(withTitle: "Libérer la mémoire", action: #selector(menuMemory), keyEquivalent: "").target = self
         menu.addItem(.separator())
         menu.addItem(withTitle: "Être rappelé par un technicien", action: #selector(menuCallback), keyEquivalent: "").target = self
-        menu.addItem(withTitle: "Passer à Premium", action: #selector(menuPremium), keyEquivalent: "").target = self
+        let premium = menu.addItem(withTitle: "Passer à Premium", action: #selector(menuPremium), keyEquivalent: "")
+        premium.target = self
+        premiumItem = premium
+        menu.addItem(.separator())
+        menu.addItem(withTitle: "Quitter OptiMac", action: #selector(menuQuit), keyEquivalent: "").target = self
+        menu.delegate = self
         item.menu = menu
         statusItem = item
     }
 
+    /// À chaque ouverture du menu : « Passer à Premium » disparaît quand la licence Premium est active.
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        premiumItem?.isHidden = license.isPremium
+    }
+
+    @objc private func menuQuit() { quitCompletely() }
     @objc private func menuOpen() { showWindow() }
     @objc private func menuScan() { showWindow(); model.section = .home; model.startScan() }
     @objc private func menuClean() { showWindow(); model.section = .clean; model.loadCleanup() }
