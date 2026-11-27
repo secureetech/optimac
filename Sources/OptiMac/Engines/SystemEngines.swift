@@ -195,6 +195,62 @@ enum StartupEngine {
     }
 }
 
+// MARK: - Temps de démarrage mesuré
+
+/// Mesure réelle du temps de démarrage. À la première ouverture de session après un redémarrage, OptiMac chronomètre
+/// le temps qu'il faut au Mac pour redevenir calme (processeur sous 30 % pendant 6 secondes d'affilée).
+/// Deux démarrages se comparent ainsi avant et après avoir désactivé des programmes.
+enum StartupTimer {
+    private static let d = UserDefaults.standard
+
+    private static var bootTime: Double {
+        var tv = timeval()
+        var size = MemoryLayout<timeval>.stride
+        var mib: [Int32] = [CTL_KERN, KERN_BOOTTIME]
+        return sysctl(&mib, 2, &tv, &size, nil, 0) == 0 ? Double(tv.tv_sec) : 0
+    }
+
+    /// Vrai une seule fois par démarrage du Mac.
+    static func firstLaunchSinceBoot() -> Bool {
+        let boot = bootTime
+        guard boot > 0, abs(d.double(forKey: "startupBoot") - boot) > 5 else { return false }
+        d.set(boot, forKey: "startupBoot")
+        return true
+    }
+
+    /// Attend que le Mac soit calme et renvoie la durée en secondes (nil s'il reste occupé plus de 5 minutes).
+    static func measure() -> Int? {
+        let sampler = Sampler()
+        _ = sampler.cpu()
+        let start = Date()
+        var calm = 0
+        while Date().timeIntervalSince(start) < 300 {
+            Thread.sleep(forTimeInterval: 2)
+            calm = sampler.cpu() < 0.30 ? calm + 1 : 0
+            if calm >= 3 { return max(1, Int(Date().timeIntervalSince(start)) - 6) }
+        }
+        return nil
+    }
+
+    /// Dernière durée mesurée, en secondes.
+    static var last: Int? {
+        get { let v = d.integer(forKey: "startupSeconds"); return v > 0 ? v : nil }
+        set { d.set(newValue ?? 0, forKey: "startupSeconds") }
+    }
+
+    /// Des programmes ont été désactivés depuis la dernière mesure : le prochain démarrage sera comparé au précédent.
+    static var pending: Bool {
+        get { d.bool(forKey: "startupPending") }
+        set { d.set(newValue, forKey: "startupPending") }
+    }
+
+    /// Programmes désactivés par OptiMac, pour vérifier au démarrage suivant qu'ils ne se sont pas réactivés tout seuls.
+    static var disabledLabels: Set<String> {
+        get { Set(d.stringArray(forKey: "startupDisabled") ?? []) }
+        set { d.set(Array(newValue), forKey: "startupDisabled") }
+    }
+}
+
 // MARK: - Mémoire, processus, effets visuels
 
 struct ProcessInfoItem: Identifiable {

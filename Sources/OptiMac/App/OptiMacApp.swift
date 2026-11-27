@@ -87,6 +87,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
                     Notifier.post("OptiMac veille sur votre Mac", "Lancez une analyse pour voir ce qui peut être nettoyé.")
                 }
                 if license.isPremium && settings.autoClean == .startup { model.autoCleanNow() }
+                model.checkStartupAfterBoot()
             }
             model.backgroundTick()
         }

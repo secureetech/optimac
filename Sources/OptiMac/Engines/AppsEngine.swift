@@ -169,8 +169,9 @@ enum AppsEngine {
     }
 
     /// Désinstalle une ou plusieurs applications : un seul mot de passe pour toute la sélection.
-    /// Renvoie les applications réellement supprimées.
-    static func uninstall(_ apps: [AppItem], force: Bool, each: (AppItem) -> Void = { _ in }) -> [AppItem] {
+    /// Renvoie les applications réellement supprimées, et parmi elles celles dont macOS a gardé des données
+    /// (dossiers protégés, supprimables seulement avec l'« Accès complet au disque »).
+    static func uninstall(_ apps: [AppItem], force: Bool, each: (AppItem) -> Void = { _ in }) -> (removed: [AppItem], leftovers: [AppItem]) {
         var admin: [String] = []
         var clean = Set<String>()
         for app in apps {
@@ -181,7 +182,8 @@ enum AppsEngine {
             let what = apps.count == 1 ? "« \(apps[0].name) »" : "\(apps.count) applications"
             Shell.admin(admin, prompt: "OptiMac doit supprimer \(what) et leurs fichiers protégés.")
         }
-        return apps.filter { clean.contains($0.id) && !FS.exists($0.url) }
+        let removed = apps.filter { !FS.exists($0.url) }
+        return (removed, removed.filter { !clean.contains($0.id) })
     }
 
     // MARK: Applications dans la barre des menus (près de l'horloge)

@@ -112,6 +112,7 @@ final class Model: ObservableObject {
     @Published var startup: [StartupItem] = []
     @Published var extensions: [ExtensionItem] = []
     @Published var selectedExtensions: Set<String> = []
+    @Published var selectedStartup: Set<String> = []
     @Published var processes: [ProcessInfoItem] = []
     @Published var maintenance: [MaintenanceTask] = []
     @Published var quarantine: [QuarantineItem] = []
@@ -275,6 +276,19 @@ final class Model: ObservableObject {
         return max(5, s)
     }
 
+    /// Note d'avant et d'après une action, pour l'historique (« — note 62 → 84 »).
+    /// Vide tant qu'aucune analyse complète n'a donné de note.
+    private func scoreChange(since before: Int?) async -> String {
+        guard let before else { return "" }
+        cleanup = await runInBackground { CleanupEngine.scan() }
+        browsers = await runInBackground { BrowserEngine.scan() }
+        let after = computeScore()
+        score = after
+        ScoreHistory.add(after)
+        history = ScoreHistory.load()
+        return " — note \(before) → \(after)"
+    }
+
     var selectedGain: Int64 { findings.filter(\.selected).reduce(0) { $0 + $1.size } }
 
     // MARK: - Booster mon Mac
@@ -282,6 +296,8 @@ final class Model: ObservableObject {
     func boost() {
         guard phase == .results else { return }
         let wantsPremium = findings.contains { $0.selected && $0.premium }
+        let before = score
+        let junkBefore = junkSize
         phase = .boosting
         boostSteps = []
         Sound.boost.play()
@@ -314,16 +330,21 @@ final class Model: ObservableObject {
                 boostSteps.append("Allègement du démarrage…")
                 let list = startup.filter { $0.useless && $0.enabled && $0.kind == .agent }
                 await runInBackground { StartupEngine.setEnabled(list, false) }
+                if !list.isEmpty {
+                    StartupTimer.disabledLabels.formUnion(list.map(\.label))
+                    StartupTimer.pending = true
+                }
                 startup = await runInBackground { StartupEngine.list() }
             }
+            let change = await scoreChange(since: before)
             boostSteps.append("Terminé")
             phase = .done
             Sound.success.play()
-            log("Optimisation : \(Fmt.bytes(got)) libérés")
+            log("Optimisation : \(Fmt.bytes(got)) libérés" + change)
             if settings.notifCleanDone && !NSApp.isActive {
                 Notifier.post("Optimisation terminée", "\(Fmt.bytes(got)) libérés sur votre Mac.")
             }
-            if !premium && (wantsPremium || junkSize > got) {
+            if !premium && (wantsPremium || junkBefore > got) {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { [weak self] in
                     self?.premiumFeature = .unlimitedCleanup
                     self?.showPremium = true
@@ -350,11 +371,13 @@ final class Model: ObservableObject {
     func cleanSelected() {
         let cats = cleanup
         let limit: Int64? = premium ? nil : PremiumRules.freeCleanupLimit
+        let before = score
         working = "Nettoyage en cours…"
         Task {
             let got = await runInBackground { CleanupEngine.clean(cats, limit: limit) }
+            let change = await scoreChange(since: before)
             working = nil
-            log("Nettoyage : \(Fmt.bytes(got)) libérés")
+            log("Nettoyage : \(Fmt.bytes(got)) libérés" + change)
             notify("\(Fmt.bytes(got)) libérés")
             Sound.success.play()
             let remaining = cats.filter(\.selected).reduce(0) { $0 + $1.size } - got
@@ -433,14 +456,16 @@ final class Model: ObservableObject {
         if needsPremium(.threatRemoval) { return }
         let list = threats.filter { selectedThreats.contains($0.id) }
         guard !list.isEmpty else { return }
+        let before = score
         working = "Traitement des menaces…"
         Task {
             let n = await runInBackground { ThreatEngine.remove(list, quarantine: quarantine) }
-            working = nil
             threats.removeAll { selectedThreats.contains($0.id) }
             selectedThreats = []
             self.quarantine = ThreatEngine.loadQuarantine()
-            log("\(n) menace(s) \(quarantine ? "mise(s) en quarantaine" : "supprimée(s)")")
+            let change = await scoreChange(since: before)
+            working = nil
+            log("\(n) menace(s) \(quarantine ? "mise(s) en quarantaine" : "supprimée(s)")" + change)
             notify("\(n) menace(s) traitée(s)")
             Sound.success.play()
         }
@@ -460,13 +485,15 @@ final class Model: ObservableObject {
     func repairBrowsers() {
         if needsPremium(.browserRepair) { return }
         let list = browsers.filter(\.hijacked)
+        let before = score
         working = "Réparation des navigateurs…"
         Task {
             for b in list { _ = await runInBackground { BrowserEngine.repair(b) } }
+            browsers = await runInBackground { BrowserEngine.scan() }
+            let change = await scoreChange(since: before)
             working = nil
-            log("Navigateurs réparés : \(list.map(\.name).joined(separator: ", "))")
+            log("Navigateurs réparés : \(list.map(\.name).joined(separator: ", "))" + change)
             notify("Navigateurs réparés")
-            loadBrowsers()
         }
     }
 
@@ -555,21 +582,37 @@ final class Model: ObservableObject {
         }
     }
 
+    /// L'« Accès complet au disque » n'est proposé qu'une fois par ouverture d'OptiMac.
+    private var diskAccessOffered = false
+
     /// Désinstalle une ou plusieurs applications (un seul mot de passe pour toute la sélection).
     func uninstall(_ list: [AppItem], force: Bool) {
         guard !list.isEmpty else { return }
         if force && needsPremium(.forceUninstall) { return }
         working = list.count == 1 ? "Désinstallation de \(list[0].name)…" : "Désinstallation de \(list.count) applications…"
         Task {
-            let removed = await runInBackground {
+            let result = await runInBackground {
                 AppsEngine.uninstall(list, force: force) { app in
                     DispatchQueue.main.async { self.working = "Désinstallation de \(app.name)…" }
                 }
             }
             working = nil
+            let removed = result.removed
             let failed = list.filter { a in !removed.contains(a) }
             let freedSize = removed.reduce(Int64(0)) { $0 + $1.size }
-            log("Désinstallation : \(removed.map(\.name).joined(separator: ", "))" + (failed.isEmpty ? "" : " — échec : \(failed.map(\.name).joined(separator: ", "))"))
+            var parts: [String] = []
+            if !removed.isEmpty { parts.append("\(removed.map(\.name).joined(separator: ", ")) — \(Fmt.bytes(freedSize)) récupérés") }
+            if !result.leftovers.isEmpty { parts.append("données protégées par macOS non supprimées : \(result.leftovers.map(\.name).joined(separator: ", "))") }
+            if !failed.isEmpty { parts.append("échec : \(failed.map(\.name).joined(separator: ", "))") }
+            log("Désinstallation : " + parts.joined(separator: " — "))
+            if !result.leftovers.isEmpty && !diskAccessOffered {
+                diskAccessOffered = true
+                if Confirm.ask("Données protégées par macOS",
+                               "Les applications sont supprimées, mais macOS protège les données de \(result.leftovers.map(\.name).joined(separator: ", ")). Pour qu'OptiMac puisse les supprimer aussi, activez « Accès complet au disque » pour OptiMac dans les réglages.",
+                               ok: "Ouvrir les réglages") {
+                    Links.open(Links.fullDiskAccess)
+                }
+            }
             if failed.isEmpty {
                 Sound.success.play()
                 notify(removed.count == 1 ? "\(removed[0].name) a été supprimé" : "\(removed.count) applications supprimées (\(Fmt.bytes(freedSize)))")
@@ -589,6 +632,36 @@ final class Model: ObservableObject {
         uninstall([item], force: true)
     }
 
+    /// Au premier lancement après un redémarrage : mesure le temps de démarrage, le compare au précédent si des
+    /// programmes ont été désactivés entre-temps, et signale ceux qui se sont réactivés tout seuls.
+    func checkStartupAfterBoot() {
+        guard StartupTimer.firstLaunchSinceBoot() else { return }
+        Task {
+            let seconds = await runInBackground { StartupTimer.measure() }
+            let items = await runInBackground { StartupEngine.list() }
+            startup = items
+            let mine = StartupTimer.disabledLabels
+            let back = items.filter { mine.contains($0.label) && $0.enabled }
+            if !back.isEmpty {
+                StartupTimer.disabledLabels = mine.subtracting(back.map(\.label))
+                let names = back.map(\.name).joined(separator: ", ")
+                log("Démarrage : réactivé(s) tout seul(s) — \(names)")
+                Notifier.post("Programmes réactivés au démarrage", "\(names) : ouvrez OptiMac pour les désactiver à nouveau.")
+            }
+            guard let seconds else { return }
+            if let before = StartupTimer.last {
+                if StartupTimer.pending {
+                    let gain = before - seconds
+                    log("Démarrage du Mac : \(before) s → \(seconds) s" + (gain > 0 ? " (\(gain) s gagnées)" : " (pas de gain mesuré)"))
+                }
+            } else {
+                log("Démarrage du Mac : \(seconds) s (première mesure)")
+            }
+            StartupTimer.pending = false
+            StartupTimer.last = seconds
+        }
+    }
+
     /// Active ou désactive des éléments de démarrage. L'interrupteur bouge tout de suite, puis l'état réel est relu.
     func setStartup(_ items: [StartupItem], enabled: Bool) {
         let ids = Set(items.map(\.id))
@@ -599,6 +672,14 @@ final class Model: ObservableObject {
             startup = await runInBackground { StartupEngine.list() }
             startupDenied = StartupEngine.loginItemsDenied
             let stuck = startup.filter { ids.contains($0.id) && $0.enabled != enabled }
+            let done = Set(items.filter { i in !stuck.contains(where: { $0.id == i.id }) }.map(\.label))
+            if enabled {
+                StartupTimer.disabledLabels.subtract(done)
+            } else if !done.isEmpty {
+                StartupTimer.disabledLabels.formUnion(done)
+                StartupTimer.pending = true
+            }
+            selectedStartup.subtract(ids)
             if stuck.isEmpty {
                 notify(items.count == 1 ? "\(items[0].name) : \(enabled ? "réactivé" : "désactivé au démarrage")" : "\(items.count) éléments \(enabled ? "réactivés" : "désactivés")")
                 log("Démarrage : \(items.map(\.name).joined(separator: ", ")) \(enabled ? "réactivé(s)" : "désactivé(s)")")

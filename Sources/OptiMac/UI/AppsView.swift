@@ -284,9 +284,32 @@ struct AppsView: View {
                     }
                 }
             }
+            if model.startup.contains(where: \.enabled) {
+                HStack(spacing: 8) {
+                    let active = model.startup.filter(\.enabled)
+                    let all = model.selectedStartup.count == active.count
+                    Button(all ? "Tout désélectionner" : "Tout sélectionner") {
+                        model.selectedStartup = all ? [] : Set(active.map(\.id))
+                    }
+                    .buttonStyle(GlassButtonStyle())
+                    Muted("\(model.selectedStartup.count) sélectionné(s) · un seul mot de passe pour toute la sélection", size: 12)
+                    Spacer()
+                    Button("Désactiver la sélection") {
+                        model.setStartup(active.filter { model.selectedStartup.contains($0.id) }, enabled: false)
+                    }
+                    .buttonStyle(PrimaryButtonStyle())
+                    .disabled(model.selectedStartup.isEmpty)
+                }
+            }
             ForEach(model.startup) { s in
                 GlassCard(padding: 12) {
                     HStack(spacing: 12) {
+                        Button(action: {
+                            if model.selectedStartup.contains(s.id) { model.selectedStartup.remove(s.id) } else { model.selectedStartup.insert(s.id) }
+                        }) { CheckCircle(on: model.selectedStartup.contains(s.id)) }
+                            .buttonStyle(PlainHover())
+                            .disabled(!s.enabled)
+                            .opacity(s.enabled ? 1 : 0.25)
                         IconBubble(symbol: s.kind == .loginItem ? "person.crop.circle" : (s.kind == .daemon ? "gearshape.2" : "bolt.horizontal"),
                                    color: !s.enabled ? p.muted : (s.useless ? Palette.warning : Palette.blue), size: 30)
                         VStack(alignment: .leading, spacing: 2) {
@@ -307,12 +330,15 @@ struct AppsView: View {
                 .opacity(s.enabled ? 1 : 0.7)
             }
             if model.startup.isEmpty { GlassCard { Muted("Aucun élément au démarrage.") } }
-            HStack {
-                Button("Voir aussi les éléments d'ouverture de macOS") {
-                    Links.open(URL(string: "x-apple.systempreferences:com.apple.LoginItems-Settings.extension")!)
+            GlassCard(padding: 14) {
+                HStack(spacing: 12) {
+                    Muted("Un programme désactivé ici ne se lance plus, même si son interrupteur reste allumé dans les réglages de macOS : seul l'utilisateur peut basculer ces interrupteurs. Au redémarrage suivant, OptiMac mesure le temps gagné et signale les programmes qui se sont réactivés tout seuls.", size: 11.5)
+                    Spacer()
+                    Button("Ouvrir les réglages de macOS") {
+                        Links.open(URL(string: "x-apple.systempreferences:com.apple.LoginItems-Settings.extension")!)
+                    }
+                    .buttonStyle(GlassButtonStyle())
                 }
-                .buttonStyle(GlassButtonStyle())
-                Spacer()
             }
         }
     }
