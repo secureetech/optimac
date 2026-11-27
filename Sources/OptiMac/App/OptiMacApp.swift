@@ -26,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     var window: NSWindow?
     private var statusItem: NSStatusItem?
     private var premiumItem: NSMenuItem?
+    private var callbackItem: NSMenuItem?
     private var hourly: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -233,7 +234,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         menu.addItem(withTitle: "Nettoyer maintenant", action: #selector(menuClean), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Libérer la mémoire", action: #selector(menuMemory), keyEquivalent: "").target = self
         menu.addItem(.separator())
-        menu.addItem(withTitle: "Être rappelé par un technicien", action: #selector(menuCallback), keyEquivalent: "").target = self
+        let callback = menu.addItem(withTitle: "Être rappelé par un technicien", action: #selector(menuCallback), keyEquivalent: "")
+        callback.target = self
+        callbackItem = callback
         let premium = menu.addItem(withTitle: "Passer à Premium", action: #selector(menuPremium), keyEquivalent: "")
         premium.target = self
         premiumItem = premium
@@ -244,9 +247,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         statusItem = item
     }
 
-    /// À chaque ouverture du menu : « Passer à Premium » disparaît quand la licence Premium est active.
+    /// À chaque ouverture du menu : « Passer à Premium » et « Être rappelé par un technicien »
+    /// disparaissent quand la licence Premium est active.
     func menuNeedsUpdate(_ menu: NSMenu) {
         premiumItem?.isHidden = license.isPremium
+        callbackItem?.isHidden = license.isPremium
     }
 
     @objc private func menuQuit() { quitCompletely() }

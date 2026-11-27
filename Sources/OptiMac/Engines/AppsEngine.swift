@@ -33,6 +33,8 @@ struct ExtensionItem: Identifiable, Hashable {
     let pluginID: String?
     /// Motif d'alerte (extension publicitaire, fausse extension de recherche…), ou nil.
     var warning: String? = nil
+    /// Fausse extension de recherche ou extension publicitaire : à supprimer, et non simple réglage à vérifier.
+    var fake: Bool = false
 }
 
 /// Extension Firefox installée : nom affiché par Firefox, fichier, contenu de son manifeste.
@@ -294,22 +296,7 @@ enum AppsEngine {
 
     /// Extensions installées ; celles qui posent problème sont placées en tête.
     static func extensions() -> [ExtensionItem] {
-        var out: [ExtensionItem] = []
-        // Safari
-        for kind in ["com.apple.Safari.web-extension", "com.apple.Safari.extension", "com.apple.Safari.content-blocker"] {
-            let r = Shell.run("/usr/bin/pluginkit", ["-mAvvv", "-p", kind], timeout: 20)
-            var currentID: String?
-            for line in r.out.components(separatedBy: .newlines) {
-                let t = line.trimmingCharacters(in: .whitespaces)
-                if let open = t.firstIndex(of: "("), !t.hasPrefix("Path"), !t.contains(" = ") {
-                    currentID = String(t[..<open]).trimmingCharacters(in: CharacterSet(charactersIn: "+-!= "))
-                } else if t.hasPrefix("Path = "), let id = currentID {
-                    let p = URL(fileURLWithPath: String(t.dropFirst(7)))
-                    if p.path.hasPrefix("/System") || p.path.contains("/Safari.app/") { continue }
-                    out.append(ExtensionItem(id: "safari:" + id, name: p.deletingPathExtension().lastPathComponent, browser: "Safari", path: p, pluginID: id))
-                }
-            }
-        }
+        var out = safariExtensions()
         // Chrome, Edge, Brave
         for (browser, profile) in ThreatEngine.chromiumProfiles() {
             for ext in FS.children(profile.appendingPathComponent("Extensions")) where FS.isDir(ext) {
@@ -318,14 +305,14 @@ enum AppsEngine {
                       let m = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] else { continue }
                 let n = resolveExtName(m["name"] as? String ?? ext.lastPathComponent, dir: ver)
                 if ext.lastPathComponent == "nmmhkkegccagdldgiimedpiccmgmieda" || ext.lastPathComponent == "ghbmnnjooekpmoecnnnilnnbdlolhkhi" { continue }
-                out.append(ExtensionItem(id: ext.path, name: n, browser: browser, path: ext, pluginID: nil,
-                                         warning: extensionWarning(name: n, manifest: m)?.text))
+                let w = extensionWarning(name: n, manifest: m)
+                out.append(ExtensionItem(id: ext.path, name: n, browser: browser, path: ext, pluginID: nil, warning: w?.text, fake: w?.fake ?? false))
             }
         }
         // Firefox
         for a in firefoxAddons() {
-            out.append(ExtensionItem(id: a.path.path, name: a.name, browser: "Firefox", path: a.path, pluginID: nil,
-                                     warning: extensionWarning(name: a.name, manifest: a.manifest)?.text))
+            let w = extensionWarning(name: a.name, manifest: a.manifest)
+            out.append(ExtensionItem(id: a.path.path, name: a.name, browser: "Firefox", path: a.path, pluginID: nil, warning: w?.text, fake: w?.fake ?? false))
         }
         // Modules des Réglages Système
         for d in [FS.lib("PreferencePanes"), URL(fileURLWithPath: "/Library/PreferencePanes")] {
@@ -336,9 +323,45 @@ enum AppsEngine {
         return out.filter { $0.warning != nil } + out.filter { $0.warning == nil }
     }
 
+
+    /// Extensions de Safari (livrées dans des applications). Le manifeste des extensions web est lu pour repérer
+    /// celles qui détournent la recherche.
+    static func safariExtensions() -> [ExtensionItem] {
+        var out: [ExtensionItem] = []
+        for kind in ["com.apple.Safari.web-extension", "com.apple.Safari.extension", "com.apple.Safari.content-blocker"] {
+            let r = Shell.run("/usr/bin/pluginkit", ["-mAvvv", "-p", kind], timeout: 20)
+            var currentID: String?
+            for line in r.out.components(separatedBy: .newlines) {
+                let t = line.trimmingCharacters(in: .whitespaces)
+                if let open = t.firstIndex(of: "("), !t.hasPrefix("Path"), !t.contains(" = ") {
+                    currentID = String(t[..<open]).trimmingCharacters(in: CharacterSet(charactersIn: "+-!= "))
+                } else if t.hasPrefix("Path = "), let id = currentID {
+                    let p = URL(fileURLWithPath: String(t.dropFirst(7)))
+                    if p.path.hasPrefix("/System") || p.path.contains("/Safari.app/") { continue }
+                    let res = p.appendingPathComponent("Contents/Resources")
+                    let m = (try? Data(contentsOf: res.appendingPathComponent("manifest.json")))
+                        .flatMap { (try? JSONSerialization.jsonObject(with: $0)) as? [String: Any] } ?? [:]
+                    let shown = (m["name"] as? String).map { resolveExtName($0, dir: res) }.flatMap { $0.hasPrefix("__MSG_") ? nil : $0 }
+                    let name = shown ?? p.deletingPathExtension().lastPathComponent
+                    let w = extensionWarning(name: name, manifest: m)
+                    out.append(ExtensionItem(id: "safari:" + id, name: name, browser: "Safari", path: p, pluginID: id,
+                                             warning: w?.text, fake: w?.fake ?? false))
+                }
+            }
+        }
+        return out
+    }
+
     static func removeExtension(_ e: ExtensionItem) {
         if let id = e.pluginID {
             Shell.run("/usr/bin/pluginkit", ["-e", "ignore", "-i", id])
+            // Fausse extension Safari : l'application qui l'apporte est supprimée avec elle
+            if e.fake, let p = e.path?.path, let r = p.range(of: ".app/") {
+                let app = URL(fileURLWithPath: String(p[..<r.lowerBound]) + ".app")
+                if !Whitelist.contains(app.path), FS.remove(app) == 0, FS.exists(app) {
+                    Shell.admin(["rm -rf \(Shell.quote(app.path))"], prompt: "OptiMac doit supprimer l'application qui installe cette extension.")
+                }
+            }
             return
         }
         guard let p = e.path else { return }

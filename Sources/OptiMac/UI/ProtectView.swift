@@ -109,7 +109,6 @@ struct ProtectView: View {
                             Text(model.scanCurrent.replacingOccurrences(of: FS.home.path, with: "~"))
                                 .font(.system(size: 10.5, design: .monospaced)).foregroundColor(p.muted)
                                 .lineLimit(1).truncationMode(.middle)
-                            Muted("Les logiciels SecureeTech et l'assistance SecureeTech sont reconnus et jamais signalés.", size: 11.5)
                         }
                     }
                 }
@@ -173,7 +172,7 @@ struct ProtectView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(model.hijackedCount > 0 ? "\(model.hijackedCount) navigateur(s) détourné(s)" : "Navigateurs en bon état")
                             .font(.system(size: 19, weight: .heavy, design: .rounded)).foregroundColor(p.text)
-                        Muted("Page d'accueil, moteur de recherche, sites au démarrage et réglages « Géré par votre organisation ». Vos favoris et mots de passe ne sont jamais touchés.")
+                        Muted("Page d'accueil, moteur de recherche, fausses extensions de recherche, sites au démarrage et réglages « Géré par votre organisation ». Vos favoris et mots de passe ne sont jamais touchés.")
                     }
                     Spacer()
                     Button("Vérifier") { model.loadBrowsers() }.buttonStyle(GlassButtonStyle())

@@ -346,12 +346,12 @@ struct AppsView: View {
                         Button(action: {
                             if model.selectedExtensions.contains(e.id) { model.selectedExtensions.remove(e.id) } else { model.selectedExtensions.insert(e.id) }
                         }) { CheckCircle(on: model.selectedExtensions.contains(e.id)) }.buttonStyle(PlainHover())
-                        IconBubble(symbol: e.warning == nil ? "puzzlepiece.fill" : "exclamationmark.triangle.fill",
-                                   color: e.warning == nil ? Palette.purple : Palette.danger, size: 30)
+                        IconBubble(symbol: e.fake ? "exclamationmark.triangle.fill" : "puzzlepiece.fill",
+                                   color: e.fake ? Palette.danger : Palette.purple, size: 30)
                         VStack(alignment: .leading, spacing: 2) {
                             HStack(spacing: 6) {
                                 Strong(e.name, size: 13.5)
-                                if e.warning != nil { Tag(text: "Suspecte", color: Palette.danger) }
+                                if e.warning != nil { Tag(text: e.fake ? "À supprimer" : "À vérifier", color: e.fake ? Palette.danger : Palette.warning) }
                             }
                             Muted(e.warning.map { e.browser + " · " + $0 } ?? e.browser, size: 11.5)
                         }

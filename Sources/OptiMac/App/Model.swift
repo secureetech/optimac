@@ -608,11 +608,11 @@ final class Model: ObservableObject {
         }
     }
 
-    /// Recharge les extensions ; celles qui posent problème sont cochées d'avance.
+    /// Recharge les extensions ; les fausses extensions de recherche et les extensions publicitaires sont cochées d'avance.
     private func reloadExtensions() async {
         let list = await runInBackground { AppsEngine.extensions() }
         extensions = list
-        selectedExtensions = Set(list.filter { $0.warning != nil }.map(\.id))
+        selectedExtensions = Set(list.filter(\.fake).map(\.id))
     }
 
     func removeExtension(_ e: ExtensionItem) {

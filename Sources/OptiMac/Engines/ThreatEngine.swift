@@ -601,21 +601,12 @@ enum ThreatEngine {
                               severity: isAdware(name) ? .high : .check, kind: .extensionItem, paths: [ext], needsAdmin: false,
                               detail: isAdware(name) ? "Extension publicitaire connue" : "Ancienne extension que Safari n'utilise plus : les adwares en laissent souvent derrière eux"))
         }
-        for point in ["com.apple.Safari.extension", "com.apple.Safari.web-extension"] {
-            let r = Shell.run("/usr/bin/pluginkit", ["-mAvvv", "-p", point], timeout: 20)
-            for block in r.out.components(separatedBy: "\n\n") {
-                func field(_ key: String) -> String {
-                    for line in block.components(separatedBy: .newlines) {
-                        if let range = line.range(of: key + " = ") { return String(line[range.upperBound...]).trimmingCharacters(in: .whitespaces) }
-                    }
-                    return ""
-                }
-                let path = field("Path"), name = field("Display Name")
-                guard !path.isEmpty, isAdware(name + " " + path), !Whitelist.contains(name, path) else { continue }
-                let u = URL(fileURLWithPath: field("Parent Bundle").isEmpty ? path : field("Parent Bundle"))
-                out.append(Threat(id: u.path, name: name.isEmpty ? u.lastPathComponent : name, type: "Extension Safari", location: shortPath(u),
-                                  severity: .high, kind: .app, paths: [u], needsAdmin: needsAdmin(u), detail: "Extension publicitaire connue"))
-            }
+        for e in AppsEngine.safariExtensions() where e.fake && !Whitelist.contains(e.name) {
+            guard let p = e.path?.path else { continue }
+            // L'extension est livrée dans une application : c'est elle qui est signalée
+            let u = URL(fileURLWithPath: p.range(of: ".app/").map { String(p[..<$0.lowerBound]) + ".app" } ?? p)
+            out.append(Threat(id: u.path, name: e.name, type: "Extension Safari", location: shortPath(u), severity: .high,
+                              kind: .app, paths: [u], needsAdmin: needsAdmin(u), detail: e.warning ?? ""))
         }
         // Firefox : fausses extensions de recherche, extensions publicitaires, ou ajoutées par un autre programme
         for a in AppsEngine.firefoxAddons() where !Whitelist.contains(a.name) {

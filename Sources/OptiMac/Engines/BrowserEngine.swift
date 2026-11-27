@@ -11,7 +11,7 @@ struct BrowserStatus: Identifiable {
 }
 
 /// Navigateurs détournés : page d'accueil, nouvel onglet ou moteur de recherche modifiés,
-/// sites ouverts au démarrage, règles « Géré par votre organisation ».
+/// sites ouverts au démarrage, règles « Géré par votre organisation », fausses extensions de recherche.
 /// Favoris, mots de passe et historique ne sont jamais touchés.
 enum BrowserEngine {
     static let safeDomains = ["google.", "bing.com", "duckduckgo.com", "qwant.com", "ecosia.org", "yahoo.", "apple.com",
@@ -84,6 +84,13 @@ enum BrowserEngine {
         }
         ff.issues = Array(Set(ff.issues)).sorted()
         out.append(ff)
+
+        // Fausses extensions de recherche : elles détournent le navigateur même quand ses réglages sont intacts
+        let fakes = AppsEngine.extensions().filter(\.fake)
+        for i in out.indices {
+            let names = Set(fakes.filter { $0.browser == out[i].name }.map { "Fausse extension de recherche : \($0.name)" })
+            out[i].issues.append(contentsOf: names.sorted())
+        }
         return out
     }
 
@@ -127,13 +134,16 @@ enum BrowserEngine {
 
     // MARK: Réparation (Premium)
 
-    /// Ferme le navigateur, puis remet la page d'accueil, le démarrage et la recherche par défaut.
+    /// Ferme le navigateur, retire les fausses extensions de recherche, puis remet la page d'accueil,
+    /// le démarrage et la recherche par défaut.
     static func repair(_ b: BrowserStatus) -> Bool {
         for app in NSRunningApplication.runningApplications(withBundleIdentifier: b.bundleID) {
             app.terminate()
         }
         Thread.sleep(forTimeInterval: 1.5)
         for app in NSRunningApplication.runningApplications(withBundleIdentifier: b.bundleID) { app.forceTerminate() }
+
+        for e in AppsEngine.extensions() where e.fake && e.browser == b.name { AppsEngine.removeExtension(e) }
 
         var adminCmds: [String] = []
         for p in managedPolicies([b.bundleID]) { adminCmds.append("rm -f \(Shell.quote(p.path))") }

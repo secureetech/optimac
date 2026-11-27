@@ -216,7 +216,9 @@ struct HomeView: View {
                 Muted("Un instantané Time Machine a été créé avant l'optimisation.").multilineTextAlignment(.center)
                 HStack(spacing: 10) {
                     Button("Nouvelle analyse") { model.startScan() }.buttonStyle(PrimaryButtonStyle())
-                    Button("Être rappelé par un technicien") { model.showCallback = true }.buttonStyle(GlassButtonStyle())
+                    if !license.isPremium {
+                        Button("Être rappelé par un technicien") { model.showCallback = true }.buttonStyle(GlassButtonStyle())
+                    }
                 }
             }
             .frame(maxWidth: .infinity)
@@ -233,7 +235,9 @@ struct HomeView: View {
             QuickTile(icon: "checkmark.shield", color: Palette.success, title: "Protection", detail: "Malwares, navigateurs") { model.section = .protect }
             QuickTile(icon: "square.grid.2x2", color: Palette.purple, title: "Applications", detail: "Désinstaller, mettre à jour") { model.section = .apps }
             QuickTile(icon: "waveform.path.ecg", color: Color(hex: 0xEC4899), title: "Santé du Mac", detail: "Disque, batterie, mémoire") { model.section = .health }
-            QuickTile(icon: "phone.fill", color: Color(hex: 0x14B8A6), title: "Être rappelé", detail: "Un technicien SecureeTech") { model.showCallback = true }
+            if !license.isPremium {
+                QuickTile(icon: "phone.fill", color: Color(hex: 0x14B8A6), title: "Être rappelé", detail: "Un technicien SecureeTech") { model.showCallback = true }
+            }
         }
     }
 }
