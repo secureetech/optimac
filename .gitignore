@@ -4,3 +4,4 @@ build/
 dist/
 *.dmg
 build.log
+.cache/

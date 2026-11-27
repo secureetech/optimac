@@ -30,9 +30,10 @@ struct QuarantineItem: Codable, Identifiable {
     let date: Date
 }
 
-/// Analyse anti-malware pour Mac. Elle ouvre réellement les fichiers : programmes cachés ou non signés,
-/// scripts dangereux (règles de contenu), empreintes connues, faux installateurs, adwares, agents de
-/// lancement, profils, extensions, tâches planifiées, fichier hosts, proxy et prise en main à distance.
+/// Analyse anti-malware pour Mac. Le contenu des fichiers est comparé aux bases de règles (voir ContentScan),
+/// y compris à l'intérieur des installateurs (.dmg, .pkg, .zip). S'y ajoutent : éditeur et certificat révoqué,
+/// site d'origine des téléchargements, programmes cachés ou non signés, scripts dangereux, empreintes connues,
+/// agents de lancement, profils, extensions, tâches planifiées, fichier hosts, proxy et prise en main à distance.
 /// Les logiciels SecureeTech et l'assistance SecureeTech sont en liste blanche (voir Whitelist).
 enum ThreatEngine {
     static let adwarePatterns = [
@@ -45,8 +46,12 @@ enum ThreatEngine {
         "isearch", "searchpulse", "searchalgo", "chill tab", "chilltab", "spaceship", "tabsearch", "results-hub"
     ]
 
-    /// Familles d'adwares recherchées à l'intérieur même des programmes non signés.
-    static let adwareFamilies = ["pirrit", "genieo", "bundlore", "adload", "shlayer", "mughthesec", "vsearch", "crossrider"]
+    /// Éditeurs (nom inscrit dans le certificat) de logiciels publicitaires et de faux optimiseurs.
+    static let adwarePublishers = ["genieo innovation", "pcvark", "techyutils", "mindspark", "spigot, inc", "clientconnect", "crossrider"]
+
+    /// Marques d'adwares reconnues dans l'adresse du site d'où un fichier a été téléchargé.
+    static let adwareHosts = ["genieo", "installmac", "maxofferdeal", "pirrit", "bundlore", "mackeeper", "advancedmaccleaner",
+                              "macautofixer", "searchmarquis", "searchbaron", "chumsearch"]
 
     static let remoteTools = [
         ("AnyDesk", "anydesk"), ("TeamViewer", "teamviewer"), ("RustDesk", "rustdesk"), ("UltraViewer", "ultraviewer"),
@@ -60,10 +65,15 @@ enum ThreatEngine {
     ]
 
     private static var extraNames: [String] = []
+    private static var extraPublishers: [String] = []
 
     static func isAdware(_ s: String) -> Bool {
         let l = s.lowercased()
         return adwarePatterns.contains { l.contains($0) } || extraNames.contains { l.contains($0) }
+    }
+
+    static func isAdwarePublisher(_ publisher: String) -> Bool {
+        !publisher.isEmpty && (adwarePublishers + extraPublishers).contains { publisher.contains($0) }
     }
 
     /// Outil de prise en main à distance reconnu dans un nom, hors liste blanche SecureeTech.
@@ -82,20 +92,24 @@ enum ThreatEngine {
         let h = FS.home
         var r = [
             Root(label: "Téléchargements", url: h.appendingPathComponent("Downloads"), zone: .loose, depth: full ? nil : 3),
+            Root(label: "Bureau", url: h.appendingPathComponent("Desktop"), zone: .loose, depth: full ? nil : 3),
             Root(label: "Dossier partagé", url: URL(fileURLWithPath: "/Users/Shared"), zone: .loose, depth: full ? nil : 4),
             Root(label: "Fichiers temporaires", url: URL(fileURLWithPath: "/private/tmp"), zone: .loose, depth: 4),
             Root(label: "Fichiers temporaires", url: URL(fileURLWithPath: "/private/var/tmp"), zone: .loose, depth: 4),
             Root(label: "Données des applications", url: FS.lib("Application Support"), zone: .loose, depth: full ? 6 : 2),
-            Root(label: "Applications", url: URL(fileURLWithPath: "/Applications"), zone: .bundle, depth: full ? nil : 4)
+            Root(label: "Applications", url: URL(fileURLWithPath: "/Applications"), zone: .bundle, depth: full ? nil : 4),
+            Root(label: "Bibliothèque du Mac", url: URL(fileURLWithPath: "/Library/Application Support"), zone: .system, depth: full ? 5 : 3),
+            Root(label: "Composants ajoutés au système", url: URL(fileURLWithPath: "/Library/Frameworks"), zone: .system, depth: 4),
+            Root(label: "Modules internet", url: URL(fileURLWithPath: "/Library/Internet Plug-Ins"), zone: .system, depth: 4),
+            Root(label: "Modules internet", url: FS.lib("Internet Plug-Ins"), zone: .system, depth: 4),
+            Root(label: "Modules de script", url: URL(fileURLWithPath: "/Library/ScriptingAdditions"), zone: .system, depth: 4),
+            Root(label: "Outils système ajoutés", url: URL(fileURLWithPath: "/Library/PrivilegedHelperTools"), zone: .system, depth: 2)
         ]
         if full {
             r += [
-                Root(label: "Bureau", url: h.appendingPathComponent("Desktop"), zone: .loose, depth: nil),
                 Root(label: "Documents", url: h.appendingPathComponent("Documents"), zone: .loose, depth: 8),
                 Root(label: "Applications de l'utilisateur", url: h.appendingPathComponent("Applications"), zone: .bundle, depth: nil),
                 Root(label: "Bibliothèque de l'utilisateur", url: h.appendingPathComponent("Library"), zone: .system, depth: 5),
-                Root(label: "Bibliothèque du Mac", url: URL(fileURLWithPath: "/Library/Application Support"), zone: .system, depth: 5),
-                Root(label: "Outils système ajoutés", url: URL(fileURLWithPath: "/Library/PrivilegedHelperTools"), zone: .system, depth: 2),
                 Root(label: "Programmes ajoutés", url: URL(fileURLWithPath: "/usr/local"), zone: .system, depth: 5),
                 Root(label: "Programmes ajoutés", url: URL(fileURLWithPath: "/opt"), zone: .system, depth: 5)
             ]
@@ -108,16 +122,18 @@ enum ThreatEngine {
         Signatures.refresh()
         let sig = Signatures.load()
         extraNames = sig.names
+        extraPublishers = sig.publishers
+        let queue = ContentQueue()
         let ignored = Set(UserDefaults.standard.stringArray(forKey: "ignoredThreats") ?? [])
 
         var steps: [(String, () -> [Threat])] = [
-            ("Agents de lancement", { launchItems(full: full, sig: sig, progress: progress) }),
+            ("Agents de lancement", { launchItems(sig: sig, queue: queue, progress: progress) }),
             ("Applications installées", { apps(full: full, progress: progress, cancelled: cancelled) }),
-            ("Processus actifs", { processes() }),
+            ("Processus actifs", { processes(queue: queue) }),
             ("Prise en main à distance", { remoteAccess() })
         ]
         for root in roots(full: full) {
-            steps.append(("Analyse des fichiers : \(root.label)", { files(root, full: full, sig: sig, progress: progress, cancelled: cancelled) }))
+            steps.append(("Analyse des fichiers : \(root.label)", { files(root, full: full, sig: sig, queue: queue, progress: progress, cancelled: cancelled) }))
         }
         steps += [
             ("Profils de configuration", { profiles() }),
@@ -127,13 +143,17 @@ enum ThreatEngine {
             ("Proxy internet", { proxy() })
         ]
 
-        var out: [Threat] = []
+        // La comparaison du contenu aux bases de règles compte pour le dernier quart de la jauge.
+        var found: [Threat] = []
         for (i, s) in steps.enumerated() {
             if cancelled() { break }
-            progress.set(local: Double(i) / Double(steps.count), label: s.0)
-            out.append(contentsOf: s.1())
+            progress.set(local: 0.75 * Double(i) / Double(steps.count), label: s.0)
+            found.append(contentsOf: s.1())
         }
+        let confirmed = content(queue, full: full, sig: sig, progress: progress, cancelled: cancelled)
         progress.set(local: 1, label: "Terminé")
+        // Une menace confirmée par son contenu passe avant le même fichier signalé sur un simple indice.
+        let out = confirmed + found
         var seen = Set<String>()
         return out.filter { !ignored.contains($0.id) && seen.insert($0.id).inserted }
                   .sorted { $0.severity > $1.severity }
@@ -147,7 +167,7 @@ enum ThreatEngine {
     private static let installerExts: Set<String> = ["dmg", "pkg", "mpkg", "zip", "iso"]
     private static let machMagics: Set<UInt32> = [0xFEEDFACE, 0xFEEDFACF, 0xCEFAEDFE, 0xCFFAEDFE, 0xCAFEBABE, 0xBEBAFECA]
 
-    private static func files(_ root: Root, full: Bool, sig: Signatures, progress: ScanProgress, cancelled: () -> Bool) -> [Threat] {
+    private static func files(_ root: Root, full: Bool, sig: Signatures, queue: ContentQueue, progress: ScanProgress, cancelled: () -> Bool) -> [Threat] {
         var out: [Threat] = []
         let keys: [URLResourceKey] = [.isRegularFileKey, .isDirectoryKey, .isExecutableKey, .fileSizeKey]
         let keySet = Set(keys)
@@ -159,37 +179,64 @@ enum ThreatEngine {
             if n % 64 == 0 && cancelled() { break }
             guard let v = try? u.resourceValues(forKeys: keySet) else { continue }
             if v.isDirectory == true {
-                if skippedDirs.contains(u.lastPathComponent) { en.skipDescendants() }
+                if skippedDirs.contains(u.lastPathComponent) { en.skipDescendants(); continue }
+                // Application posée hors du dossier Applications (Téléchargements, Bureau, dossier partagé…)
+                if root.zone != .bundle, u.pathExtension == "app", let t = appThreat(u, verify: true, unsigned: false) { out.append(t) }
                 continue
             }
             guard v.isRegularFile == true else { continue }
             progress.tick(u.path)
-            if let t = inspect(u, v, zone: root.zone, full: full, sig: sig) { out.append(t) }
+            if let t = inspect(u, v, zone: root.zone, full: full, sig: sig, queue: queue) { out.append(t) }
         }
         return out
     }
 
     private static func shortPath(_ u: URL) -> String { u.path.replacingOccurrences(of: FS.home.path, with: "~") }
 
+    private static func needsAdmin(_ u: URL) -> Bool { !FS.fm.isWritableFile(atPath: u.deletingLastPathComponent().path) }
+
     private static func fileThreat(_ u: URL, _ name: String, _ sev: Threat.Severity, _ detail: String, type: String = "Fichier suspect") -> Threat {
         Threat(id: u.path, name: name, type: type, location: shortPath(u), severity: sev, kind: .file, paths: [u],
-               needsAdmin: !FS.fm.isWritableFile(atPath: u.deletingLastPathComponent().path), detail: detail)
+               needsAdmin: needsAdmin(u), detail: detail)
     }
 
-    private static func inspect(_ u: URL, _ v: URLResourceValues, zone: Zone, full: Bool, sig: Signatures) -> Threat? {
+    /// Site d'où un fichier a été téléchargé (macOS le garde en mémoire), s'il diffuse des logiciels publicitaires.
+    private static func adwareOrigin(_ u: URL, sig: Signatures) -> String? {
+        let attr = "com.apple.metadata:kMDItemWhereFroms"
+        let n = getxattr(u.path, attr, nil, 0, 0, 0)
+        guard n > 0 else { return nil }
+        var data = Data(count: n)
+        let got = data.withUnsafeMutableBytes { getxattr(u.path, attr, $0.baseAddress, n, 0, 0) }
+        guard got > 0, let list = (try? PropertyListSerialization.propertyList(from: data, options: [], format: nil)) as? [String] else { return nil }
+        for s in list {
+            guard let host = URL(string: s)?.host?.lowercased() else { continue }
+            if adwareHosts.contains(where: { host.contains($0) }) || sig.domains.contains(where: { host == $0 || host.hasSuffix("." + $0) }) { return host }
+        }
+        return nil
+    }
+
+    private static func inspect(_ u: URL, _ v: URLResourceValues, zone: Zone, full: Bool, sig: Signatures, queue: ContentQueue) -> Threat? {
         let name = u.lastPathComponent
         let lname = name.lowercased()
         let ext = u.pathExtension.lowercased()
         let size = v.fileSize ?? 0
         if Whitelist.contains(u.path) { return nil }
+        if ContentQueue.eligible(ext: ext, size: size, executable: v.isExecutable == true) { queue.add(u.path) }
 
-        // Faux installateurs téléchargés
+        // Installateurs téléchargés : leur contenu est ouvert et analysé à la fin (voir content)
         if zone == .loose, installerExts.contains(ext) {
+            queue.addContainer(u)
             if isAdware(lname) {
                 return fileThreat(u, name, .high, "Installateur d'un logiciel publicitaire ou d'un faux optimiseur connu.", type: "Installateur dangereux")
             }
             if lname.contains("flash") && (lname.contains("player") || lname.contains("install")) {
                 return fileThreat(u, name, .high, "Flash Player n'existe plus depuis 2020 : ce fichier est un faux installateur.", type: "Faux installateur")
+            }
+            if let host = adwareOrigin(u, sig: sig) {
+                return fileThreat(u, name, .high, "Téléchargé depuis « \(host) », un site qui diffuse des logiciels publicitaires.", type: "Installateur dangereux")
+            }
+            if !sig.hashes.isEmpty, size <= 300_000_000, let hash = Signatures.sha256(u), let known = sig.hashes[hash] {
+                return fileThreat(u, name, .high, "Malware connu : \(known).", type: "Malware")
             }
             return nil
         }
@@ -205,7 +252,7 @@ enum ThreatEngine {
         }
         let isScript = isScriptExt || head.starts(with: [0x23, 0x21])
         guard isMach || isScript else { try? h.close(); return nil }
-        let body = (try? h.read(upToCount: isMach ? 1_000_000 : 256_000)) ?? Data()
+        let body = isScript ? ((try? h.read(upToCount: 256_000)) ?? Data()) : Data()
         try? h.close()
 
         // Empreinte connue
@@ -227,12 +274,15 @@ enum ThreatEngine {
             return nil
         }
 
-        // Programme (Mach-O) isolé, hors application : signature et contenu
+        // Programme (Mach-O) isolé, hors application : signature et site d'origine
         if u.path.contains(".app/Contents/") || u.path.contains(".framework/") { return nil }
-        guard !isSigned(u.path) else { return nil }
-        let text = String(decoding: body, as: UTF8.self).lowercased()
-        if let fam = adwareFamilies.first(where: { text.contains($0) }) {
-            return fileThreat(u, name, .high, "Programme non signé de la famille d'adwares « \(fam) ».", type: "Adware")
+        let s = signature(u.path)
+        if s.revoked {
+            return fileThreat(u, name, .high, "Apple a révoqué le certificat de l'éditeur de ce programme : il est considéré comme dangereux.", type: "Malware")
+        }
+        guard !s.signed else { return nil }
+        if let host = adwareOrigin(u, sig: sig) {
+            return fileThreat(u, name, .high, "Programme non signé téléchargé depuis « \(host) », un site qui diffuse des logiciels publicitaires.", type: "Adware")
         }
         let p = u.path
         if p.hasPrefix("/private/tmp/") || p.hasPrefix("/private/var/tmp/") || p.hasPrefix("/Users/Shared/") {
@@ -242,6 +292,93 @@ enum ThreatEngine {
             return fileThreat(u, name, .check, "Programme sans signature d'un éditeur. Supprimez-le si vous ne savez pas d'où il vient.", type: "Programme non signé")
         }
         return nil
+    }
+
+    // MARK: Contenu des fichiers et des installateurs
+
+    /// Élément à signaler pour un fichier reconnu : l'application entière s'il est dedans,
+    /// l'agent de lancement s'il est démarré automatiquement, sinon le fichier lui-même.
+    private static func target(of path: String, queue: ContentQueue) -> (url: URL, kind: Threat.Kind, paths: [URL], admin: Bool) {
+        if let l = queue.launchers[path] {
+            return (l.plist, .launchItem, [l.plist, URL(fileURLWithPath: path)], l.admin)
+        }
+        if let r = path.range(of: ".app/") {
+            let app = URL(fileURLWithPath: String(path[..<r.lowerBound]) + ".app")
+            return (app, .app, [app], needsAdmin(app))
+        }
+        let u = URL(fileURLWithPath: path)
+        return (u, .file, [u], needsAdmin(u))
+    }
+
+    /// Compare le contenu des fichiers rassemblés aux bases de règles, puis ouvre les installateurs téléchargés.
+    private static func content(_ queue: ContentQueue, full: Bool, sig: Signatures, progress: ScanProgress, cancelled: () -> Bool) -> [Threat] {
+        let sets = ContentScan.ruleSets()
+        guard !sets.isEmpty, !cancelled() else { return [] }
+        var out: [Threat] = []
+        var done = Set<String>()
+
+        /// Les règles propres à OptiMac ne s'appliquent pas aux programmes d'un éditeur identifié
+        /// (un antivirus contient lui aussi les noms des malwares qu'il recherche).
+        func accepted(_ m: ContentScan.Match, signedPath: String) -> Bool {
+            m.namespace != "om" || publisher(signedPath).isEmpty
+        }
+
+        progress.set(local: 0.75, label: "Comparaison aux bases de malwares connus")
+        let matches = ContentScan.scan(queue.files, sets: sets, cancelled: cancelled) { f in
+            progress.set(local: 0.75 + 0.15 * f)
+        }
+        for m in matches.sorted(by: { ($0.namespace == "om" ? 1 : 0) < ($1.namespace == "om" ? 1 : 0) }) {
+            let t = target(of: m.path, queue: queue)
+            guard !Whitelist.contains(t.url.path), !done.contains(t.url.path), accepted(m, signedPath: t.kind == .app ? t.url.path : m.path) else { continue }
+            done.insert(t.url.path)
+            let d = ContentScan.describe(m)
+            let name = t.kind == .app ? t.url.deletingPathExtension().lastPathComponent : URL(fileURLWithPath: m.path).lastPathComponent
+            out.append(Threat(id: t.url.path, name: name, type: d.type, location: shortPath(t.url), severity: d.severity,
+                              kind: t.kind, paths: t.paths, needsAdmin: t.admin, detail: d.detail))
+        }
+
+        // Installateurs : les plus récents d'abord (analyse rapide : les 12 derniers)
+        let recent = queue.containers.sorted { (FS.modDate($0) ?? .distantPast) > (FS.modDate($1) ?? .distantPast) }
+        let chosen = Array(recent.prefix(full ? 150 : 12))
+        for (i, file) in chosen.enumerated() {
+            if cancelled() { break }
+            progress.set(local: 0.9 + 0.1 * Double(i) / Double(chosen.count), label: "Ouverture des installateurs : \(file.lastPathComponent)")
+            progress.tick(file.path)
+            guard !done.contains(file.path), let opened = Containers.open(file) else { continue }
+            var inside = Containers.contents(opened.dirs)
+            // Paquets (.pkg) rangés dans une image disque : ouverts eux aussi
+            var nested: [Containers.Opened] = []
+            for pkg in inside.packages.prefix(3) {
+                guard let o = Containers.open(pkg) else { continue }
+                nested.append(o)
+                let more = Containers.contents(o.dirs)
+                inside.files += more.files
+                inside.apps += more.apps
+            }
+            var why: (type: String, detail: String, severity: Threat.Severity)?
+            if let app = inside.apps.lazy.compactMap({ appThreat($0, verify: true, unsigned: false) }).first {
+                why = (type: "Installateur dangereux", detail: "Contient « \(app.name) » : \(app.detail.isEmpty ? app.type : app.detail)", severity: .high)
+            } else if let m = ContentScan.scan(inside.files, sets: sets, cancelled: cancelled).first(where: { accepted($0, signedPath: $0.path) }) {
+                let d = ContentScan.describe(m)
+                why = (type: "Installateur dangereux", detail: "Contient un fichier dangereux (\(URL(fileURLWithPath: m.path).lastPathComponent)) — \(d.type) : \(d.detail)", severity: d.severity)
+            }
+            nested.forEach { $0.close() }
+            opened.close()
+            if let why {
+                done.insert(file.path)
+                out.append(fileThreat(file, file.lastPathComponent, why.severity, why.detail, type: why.type))
+            }
+        }
+        return out
+    }
+
+    /// Analyse d'un seul dossier, sans interface : sert au contrôle automatique de la détection à la compilation.
+    static func scanFolder(_ dir: URL) -> [Threat] {
+        let sig = Signatures.load()
+        let queue = ContentQueue()
+        let progress = ScanProgress()
+        let found = files(Root(label: "Test", url: dir, zone: .loose, depth: nil), full: true, sig: sig, queue: queue, progress: progress, cancelled: { false })
+        return content(queue, full: true, sig: sig, progress: progress, cancelled: { false }) + found
     }
 
     // MARK: Agents et démons de lancement
@@ -259,7 +396,7 @@ enum ThreatEngine {
         return (label, program)
     }
 
-    private static func launchItems(full: Bool, sig: Signatures, progress: ScanProgress) -> [Threat] {
+    private static func launchItems(sig: Signatures, queue: ContentQueue, progress: ScanProgress) -> [Threat] {
         var out: [Threat] = []
         for (dir, admin) in launchDirs {
             for plist in FS.children(dir) where plist.pathExtension == "plist" {
@@ -268,6 +405,14 @@ enum ThreatEngine {
                 if label.hasPrefix("com.apple.") || Whitelist.contains(label, program, plist.lastPathComponent) { continue }
                 let both = label + " " + program + " " + plist.lastPathComponent
                 let command = ((NSDictionary(contentsOf: plist)?["ProgramArguments"] as? [String]) ?? []).joined(separator: " ").lowercased()
+                let external = !program.isEmpty && FS.fm.fileExists(atPath: program) && !program.hasPrefix("/System")
+                    && !program.hasPrefix("/usr/bin") && !program.hasPrefix("/usr/sbin") && !program.hasPrefix("/usr/libexec")
+                    && !program.hasPrefix("/bin") && !program.hasPrefix("/sbin")
+                if external {
+                    // Le programme lancé est comparé aux bases de règles avec les autres fichiers
+                    queue.add(program)
+                    queue.launchers[program] = (plist, admin)
+                }
                 var sev: Threat.Severity?
                 var why = ""
                 if isAdware(both) {
@@ -278,15 +423,19 @@ enum ThreatEngine {
                     sev = .high; why = "Programme lancé depuis un dossier temporaire"
                 } else if program.split(separator: "/").contains(where: { $0.hasPrefix(".") && $0.count > 1 }) {
                     sev = .high; why = "Programme caché"
-                } else if !program.isEmpty, FS.fm.fileExists(atPath: program), !program.hasPrefix("/System"), !program.hasPrefix("/usr/bin"),
-                          !program.hasPrefix("/bin"), !isSigned(program) {
-                    sev = .check; why = "Programme non signé lancé automatiquement"
+                } else if external {
+                    let s = signature(program)
+                    if s.revoked {
+                        sev = .high; why = "Certificat de l'éditeur révoqué par Apple"
+                    } else if !s.signed {
+                        sev = .check; why = "Programme non signé lancé automatiquement"
+                    } else if isAdwarePublisher(publisher(program)) {
+                        sev = .high; why = "Programme d'un éditeur de logiciels publicitaires"
+                    }
                 }
                 if let sev {
                     var paths = [plist]
-                    if !program.isEmpty, FS.fm.fileExists(atPath: program), !program.hasPrefix("/System"), !program.hasPrefix("/usr"), !program.hasPrefix("/bin") {
-                        paths.append(URL(fileURLWithPath: program))
-                    }
+                    if external, !program.hasPrefix("/usr") { paths.append(URL(fileURLWithPath: program)) }
                     out.append(Threat(id: plist.path, name: label, type: plist.path.contains("LaunchDaemons") ? "Démon système" : "Agent de lancement",
                                       location: plist.path.replacingOccurrences(of: FS.home.path, with: "~"),
                                       severity: sev, kind: .launchItem, paths: paths, needsAdmin: admin, detail: why))
@@ -296,12 +445,57 @@ enum ThreatEngine {
         return out
     }
 
-    static func isSigned(_ path: String) -> Bool {
-        let r = Shell.run("/usr/bin/codesign", ["-v", path], timeout: 20)
-        return !r.err.contains("not signed at all")
+    // MARK: Signature des programmes
+
+    /// Vérification de la signature : absente, ou certificat de l'éditeur révoqué par Apple.
+    static func signature(_ path: String) -> (signed: Bool, revoked: Bool) {
+        let r = Shell.run("/usr/bin/codesign", ["-v", path], timeout: 30)
+        return (!r.err.contains("not signed at all"), r.err.contains("CERT_REVOKED"))
+    }
+
+    /// Éditeur inscrit dans le certificat (en minuscules). Vide pour un programme non signé ou signé sans éditeur.
+    static func publisher(_ path: String) -> String {
+        let r = Shell.run("/usr/bin/codesign", ["-dvv", path], timeout: 20)
+        for line in r.err.components(separatedBy: .newlines) where line.hasPrefix("Authority=") {
+            return String(line.dropFirst("Authority=".count)).lowercased()
+        }
+        return ""
     }
 
     // MARK: Applications
+
+    /// Application reconnue par son nom, son identifiant, son éditeur ou un certificat révoqué par Apple.
+    /// `verify` contrôle le certificat (plus lent) ; `unsigned` signale aussi l'absence de signature.
+    private static func appThreat(_ app: URL, verify: Bool, unsigned: Bool) -> Threat? {
+        let name = app.deletingPathExtension().lastPathComponent
+        let bid = Bundle(url: app)?.bundleIdentifier ?? ""
+        if Whitelist.contains(name, bid) || bid.hasPrefix("com.apple.") { return nil }
+        func make(_ type: String, _ sev: Threat.Severity, _ detail: String) -> Threat {
+            Threat(id: app.path, name: name, type: type, location: shortPath(app), severity: sev, kind: .app, paths: [app],
+                   needsAdmin: needsAdmin(app), detail: detail)
+        }
+        if isAdware(name + " " + bid) {
+            return make("Faux optimiseur / adware", .high, "Logiciel connu pour afficher de fausses alertes ou de la publicité")
+        }
+        if isAdwarePublisher(publisher(app.path)) {
+            return make("Adware", .high, "Application signée par un éditeur de logiciels publicitaires")
+        }
+        guard verify else { return nil }
+        let s = signature(app.path)
+        if s.revoked {
+            return make("Malware", .high, "Apple a révoqué le certificat de l'éditeur de cette application : elle est considérée comme dangereuse")
+        }
+        if unsigned, !s.signed {
+            return make("Application non signée", .check, "Aucun éditeur n'a signé cette application. Supprimez-la si vous ne savez pas d'où elle vient.")
+        }
+        return nil
+    }
+
+    /// Dossiers où les adwares déposent leurs fichiers sous leur propre nom.
+    private static var adwareFolders: [URL] {
+        [FS.lib("Application Support"), URL(fileURLWithPath: "/Library/Application Support"), URL(fileURLWithPath: "/Library/Frameworks"),
+         FS.lib("Internet Plug-Ins"), URL(fileURLWithPath: "/Library/Internet Plug-Ins")]
+    }
 
     private static func apps(full: Bool, progress: ScanProgress, cancelled: () -> Bool) -> [Threat] {
         var out: [Threat] = []
@@ -309,25 +503,14 @@ enum ThreatEngine {
             for app in FS.children(dir) where app.pathExtension == "app" {
                 if cancelled() { return out }
                 progress.tick(app.path)
-                let name = app.deletingPathExtension().lastPathComponent
-                let bid = Bundle(url: app)?.bundleIdentifier ?? ""
-                if Whitelist.contains(name, bid) || bid.hasPrefix("com.apple.") { continue }
-                if isAdware(name + " " + bid) {
-                    out.append(Threat(id: app.path, name: name, type: "Faux optimiseur / adware", location: app.path,
-                                      severity: .high, kind: .app, paths: [app], needsAdmin: false,
-                                      detail: "Logiciel connu pour afficher de fausses alertes ou de la publicité"))
-                } else if full, !isSigned(app.path) {
-                    out.append(Threat(id: app.path, name: name, type: "Application non signée", location: app.path,
-                                      severity: .check, kind: .app, paths: [app], needsAdmin: false,
-                                      detail: "Aucun éditeur n'a signé cette application. Supprimez-la si vous ne savez pas d'où elle vient."))
-                }
+                if let t = appThreat(app, verify: full, unsigned: true) { out.append(t) }
             }
         }
-        // Dossiers d'adwares typiques dans Application Support
-        for d in FS.children(FS.lib("Application Support")) where isAdware(d.lastPathComponent) && !Whitelist.contains(d.lastPathComponent) {
-            out.append(Threat(id: d.path, name: d.lastPathComponent, type: "Fichiers d'adware",
-                              location: d.path.replacingOccurrences(of: FS.home.path, with: "~"),
-                              severity: .high, kind: .app, paths: [d], needsAdmin: false))
+        for dir in adwareFolders {
+            for d in FS.children(dir) where isAdware(d.lastPathComponent) && !Whitelist.contains(d.lastPathComponent) {
+                out.append(Threat(id: d.path, name: d.lastPathComponent, type: "Fichiers d'adware", location: shortPath(d),
+                                  severity: .high, kind: .app, paths: [d], needsAdmin: needsAdmin(d)))
+            }
         }
         return out
     }
@@ -386,6 +569,45 @@ enum ThreatEngine {
                 }
             }
         }
+        // Safari : anciennes extensions (.safariextz), puis extensions livrées dans des applications
+        for ext in FS.children(FS.lib("Safari/Extensions")) where ext.pathExtension == "safariextz" {
+            let name = ext.deletingPathExtension().lastPathComponent
+            if Whitelist.contains(name) { continue }
+            out.append(Threat(id: ext.path, name: name, type: "Extension Safari", location: "Safari › Extensions",
+                              severity: isAdware(name) ? .high : .check, kind: .extensionItem, paths: [ext], needsAdmin: false,
+                              detail: isAdware(name) ? "Extension publicitaire connue" : "Ancienne extension que Safari n'utilise plus : les adwares en laissent souvent derrière eux"))
+        }
+        for point in ["com.apple.Safari.extension", "com.apple.Safari.web-extension"] {
+            let r = Shell.run("/usr/bin/pluginkit", ["-mAvvv", "-p", point], timeout: 20)
+            for block in r.out.components(separatedBy: "\n\n") {
+                func field(_ key: String) -> String {
+                    for line in block.components(separatedBy: .newlines) {
+                        if let range = line.range(of: key + " = ") { return String(line[range.upperBound...]).trimmingCharacters(in: .whitespaces) }
+                    }
+                    return ""
+                }
+                let path = field("Path"), name = field("Display Name")
+                guard !path.isEmpty, isAdware(name + " " + path), !Whitelist.contains(name, path) else { continue }
+                let u = URL(fileURLWithPath: field("Parent Bundle").isEmpty ? path : field("Parent Bundle"))
+                out.append(Threat(id: u.path, name: name.isEmpty ? u.lastPathComponent : name, type: "Extension Safari", location: shortPath(u),
+                                  severity: .high, kind: .app, paths: [u], needsAdmin: needsAdmin(u), detail: "Extension publicitaire connue"))
+            }
+        }
+        // Firefox : extensions publicitaires, ou ajoutées par un autre programme sans passer par Firefox
+        for profile in FS.children(FS.lib("Application Support/Firefox/Profiles")) {
+            guard let data = try? Data(contentsOf: profile.appendingPathComponent("extensions.json")),
+                  let j = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+                  let addons = j["addons"] as? [[String: Any]] else { continue }
+            for a in addons where (a["type"] as? String) == "extension" && (a["location"] as? String) == "app-profile" {
+                let name = ((a["defaultLocale"] as? [String: Any])?["name"] as? String) ?? (a["id"] as? String ?? "")
+                guard let path = a["path"] as? String, !Whitelist.contains(name) else { continue }
+                let foreign = (a["foreignInstall"] as? Bool) == true && (a["active"] as? Bool) == true
+                guard isAdware(name) || foreign else { continue }
+                out.append(Threat(id: path, name: name, type: "Extension Firefox", location: "Firefox › Extensions",
+                                  severity: isAdware(name) ? .high : .check, kind: .extensionItem, paths: [URL(fileURLWithPath: path)], needsAdmin: false,
+                                  detail: isAdware(name) ? "Extension publicitaire connue" : "Extension ajoutée par un autre programme, sans passer par Firefox"))
+            }
+        }
         return out
     }
 
@@ -435,7 +657,7 @@ enum ThreatEngine {
                        detail: "Toute la navigation passe par un intermédiaire. Normal en entreprise, anormal chez un particulier.")]
     }
 
-    private static func processes() -> [Threat] {
+    private static func processes(queue: ContentQueue) -> [Threat] {
         let r = Shell.run("/bin/ps", ["-axo", "pid=,comm="], timeout: 15)
         var out: [Threat] = []
         for line in r.out.components(separatedBy: .newlines) {
@@ -443,6 +665,9 @@ enum ThreatEngine {
             guard let sp = t.firstIndex(of: " ") else { continue }
             let path = String(t[sp...]).trimmingCharacters(in: .whitespaces)
             if Whitelist.contains(path) { continue }
+            // Les programmes en cours d'exécution (hors macOS) sont comparés aux bases de règles
+            if path.hasPrefix("/"), !path.hasPrefix("/System/"), !path.hasPrefix("/usr/"), !path.hasPrefix("/bin/"),
+               !path.hasPrefix("/sbin/"), !path.hasPrefix("/Library/Apple/") { queue.add(path) }
             if isAdware(path) || path.hasPrefix("/tmp/") || path.hasPrefix("/private/tmp/") {
                 out.append(Threat(id: "proc:" + path, name: URL(fileURLWithPath: path).lastPathComponent, type: "Processus suspect",
                                   location: path, severity: .high, kind: .process, paths: [URL(fileURLWithPath: path)], needsAdmin: false))

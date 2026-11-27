@@ -4,7 +4,22 @@ import AppKit
 /// OptiMac ne peut ni apparaître dans les Applications ni se relancer au démarrage du Mac :
 /// il propose donc de s'installer lui-même, puis redémarre depuis Applications.
 enum SelfInstall {
-    static let target = URL(fileURLWithPath: "/Applications/OptiMac.app")
+    /// Dossier Applications du Mac, sinon celui de l'utilisateur : OptiMac ne demande jamais le mot de passe pour s'installer.
+    static var targets: [URL] {
+        [URL(fileURLWithPath: "/Applications/OptiMac.app"), FS.home.appendingPathComponent("Applications/OptiMac.app")]
+    }
+
+    /// Copie OptiMac à l'emplacement donné. Renvoie vrai si la copie est complète.
+    private static func copy(_ source: URL, to target: URL) -> Bool {
+        let fm = FileManager.default
+        FS.ensureDir(target.deletingLastPathComponent())
+        try? fm.removeItem(at: target)
+        if (try? fm.copyItem(at: source, to: target)) == nil {
+            try? fm.removeItem(at: target)
+            Shell.run("/usr/bin/ditto", [source.path, target.path], timeout: 120)
+        }
+        return fm.fileExists(atPath: target.appendingPathComponent("Contents/MacOS/OptiMac").path)
+    }
 
     static var isInstalled: Bool {
         let path = Bundle.main.bundleURL.resolvingSymlinksInPath().path
@@ -23,15 +38,7 @@ enum SelfInstall {
         guard a.runModal() == .alertFirstButtonReturn else { return false }
 
         let source = Bundle.main.bundleURL
-        let fm = FileManager.default
-        try? fm.removeItem(at: target)
-        if (try? fm.copyItem(at: source, to: target)) == nil {
-            // Dossier Applications protégé : même copie avec le mot de passe du Mac.
-            Shell.admin(["rm -rf \(Shell.quote(target.path))", "cp -R \(Shell.quote(source.path)) \(Shell.quote(target.path))",
-                         "chown -R \(getuid()) \(Shell.quote(target.path))"],
-                        prompt: "OptiMac s'installe dans le dossier Applications.")
-        }
-        guard fm.fileExists(atPath: target.appendingPathComponent("Contents/MacOS/OptiMac").path) else {
+        guard let target = targets.first(where: { copy(source, to: $0) }) else {
             let e = NSAlert()
             e.messageText = "Installation impossible"
             e.informativeText = "Glissez l'icône OptiMac sur le dossier Applications, puis ouvrez OptiMac depuis Applications."

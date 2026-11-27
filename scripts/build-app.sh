@@ -10,7 +10,35 @@ swift build -c release --arch arm64 --arch x86_64 2>&1 | tee build.log
 BIN="$(swift build -c release --arch arm64 --arch x86_64 --show-bin-path)/OptiMac"
 
 APP="dist/OptiMac.app"
-rm -rf dist && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
+rm -rf dist && mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks" "$APP/Contents/Helpers"
+
+# Moteur de détection YARA : compilé pour Intel et Apple Silicon, compatible macOS 11, sans dépendance extérieure.
+# (gardé dans .cache/ entre deux compilations)
+YARA_VERSION="4.5.4"
+YARA_BIN="$ROOT/.cache/yara-$YARA_VERSION/yara"
+if [ ! -x "$YARA_BIN" ]; then
+  command -v autoconf >/dev/null && command -v automake >/dev/null && command -v glibtoolize >/dev/null || brew install autoconf automake libtool pkg-config
+  W="$(mktemp -d)"
+  git clone -q --depth 1 -b "v$YARA_VERSION" https://github.com/VirusTotal/yara "$W/yara"
+  (cd "$W/yara" && ./bootstrap.sh >/dev/null)
+  for A in arm64 x86_64; do
+    mkdir "$W/$A"
+    H="$A"; [ "$A" = arm64 ] && H=aarch64
+    (cd "$W/$A" && "$W/yara/configure" --host="$H-apple-darwin" --disable-shared --enable-static --enable-macho \
+        CFLAGS="-arch $A -mmacosx-version-min=11.0 -O2" LDFLAGS="-arch $A -mmacosx-version-min=11.0" >configure.log \
+      && make -j4 >make.log 2>&1) || { tail -40 "$W/$A/configure.log" "$W/$A/make.log"; echo "ERREUR : compilation de YARA ($A)"; exit 1; }
+  done
+  mkdir -p "$(dirname "$YARA_BIN")"
+  lipo -create "$W/arm64/yara" "$W/x86_64/yara" -output "$YARA_BIN"
+  rm -rf "$W"
+fi
+cp "$YARA_BIN" "$APP/Contents/Helpers/yara"
+lipo -info "$APP/Contents/Helpers/yara"
+if otool -L "$APP/Contents/Helpers/yara" | tail -n +2 | grep -v -E '^[[:space:]]*(/usr/lib/|/System/)' | grep -v ':$'; then
+  echo "ERREUR : le moteur YARA dépend d'une bibliothèque absente des Mac des clients"; exit 1
+fi
+mkdir -p "$APP/Contents/Resources/rules"
+cp Resources/rules/*.yar Resources/rules/LICENCE-elastic.txt "$APP/Contents/Resources/rules/"
 cp "$BIN" "$APP/Contents/MacOS/OptiMac"
 sed -e "s/__VERSION__/$VERSION/" -e "s/__BUILD__/$BUILD/" Resources/Info.plist > "$APP/Contents/Info.plist"
 cp Resources/logo.png "$APP/Contents/Resources/logo.png"
@@ -34,6 +62,7 @@ if [ -n "$CONC" ]; then cp "$CONC" "$APP/Contents/Frameworks/"; echo "Concurrenc
 if [ -n "${SIGN_IDENTITY:-}" ]; then
   echo "Signature Developer ID : $SIGN_IDENTITY"
   find "$APP/Contents/Frameworks" -name '*.dylib' -exec codesign --force --timestamp --options runtime --sign "$SIGN_IDENTITY" {} \;
+  codesign --force --timestamp --options runtime --sign "$SIGN_IDENTITY" "$APP/Contents/Helpers/yara"
   codesign --force --timestamp --options runtime --sign "$SIGN_IDENTITY" "$APP"
   codesign --verify --deep --strict --verbose=2 "$APP"
 else
@@ -45,6 +74,27 @@ lipo -info "$APP/Contents/MacOS/OptiMac"
 # Contrôle de compatibilité : version minimale de macOS inscrite dans le programme (attendu : 11.0).
 for A in arm64 x86_64; do echo "minos $A : $(vtool -arch $A -show-build "$APP/Contents/MacOS/OptiMac" | awk '/minos/{print $2}')"; done
 otool -L "$APP/Contents/MacOS/OptiMac" | grep -i concurrency || true
+
+# Contrôle de la détection : un faux adware (les octets de la règle MaxOfferDeal, sans aucun code) doit être reconnu
+# seul, puis à l'intérieur d'un .zip et d'un .dmg. La compilation échoue si OptiMac ne le voit pas.
+T="/private/tmp/essai-detection"; rm -rf "$T" && mkdir -p "$T/seul" "$T/zip" "$T/dmg" "$T/sain" "$T/src"
+printf '\xcf\xfa\xed\xfe\x07\x00\x00\x01 essai \xBF\xBF\xBF\xE6\xAF\xA7\xA7\xAF\xA4\xAD\xE6\xAB\xA7\xA5\xC8\xAC\xAD\xAE\xA9\xBD\xA4\xBC\x97 fin' > "$T/src/Installer"
+chmod +x "$T/src/Installer"
+cp "$T/src/Installer" "$T/seul/Installer"
+(cd "$T/src" && zip -q "$T/zip/Lecteur video.zip" Installer)
+hdiutil create -quiet -volname "Lecteur" -srcfolder "$T/src" -ov -format UDZO "$T/dmg/Lecteur video.dmg"
+cp /bin/ls "$T/sain/outil" && printf '#!/bin/sh\necho bonjour\n' > "$T/sain/script.sh"
+rm -rf "$T/src"
+XP="/Library/Apple/System/Library/CoreServices/XProtect.bundle/Contents/Resources/XProtect.yara"
+if [ -f "$XP" ] && "$APP/Contents/Helpers/yara" -w "$XP" "$T/sain/outil" >/dev/null 2>"$T/xprotect.log"; then echo "Règles XProtect d'Apple : lues par le moteur"; else echo "ATTENTION : règles XProtect illisibles sur cette machine"; cat "$T/xprotect.log" 2>/dev/null | head -5; fi
+for CAS in seul zip dmg; do
+  "$APP/Contents/MacOS/OptiMac" --analyse "$T/$CAS" | tee "$T/$CAS.txt"
+  grep -qi "^MENACE.*maxofferdeal" "$T/$CAS.txt" || { echo "ERREUR : adware d'essai non reconnu par son contenu ($CAS)"; exit 1; }
+done
+"$APP/Contents/MacOS/OptiMac" --analyse "$T/sain" | tee "$T/sain.txt"
+if grep -q "^MENACE" "$T/sain.txt"; then echo "ERREUR : fichier sain signalé à tort"; exit 1; fi
+echo "Détection : 3 cas reconnus, aucun faux positif"
+rm -rf "$T"
 
 # Image disque avec raccourci vers Applications
 STAGE="dist/dmg"; mkdir -p "$STAGE"

@@ -34,6 +34,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, UNUs
             runTour(into: URL(fileURLWithPath: CommandLine.arguments[i + 1]))
             return
         }
+        // Contrôle automatique de la détection (utilisé par la compilation GitHub) : analyse un dossier et affiche le résultat.
+        if let i = CommandLine.arguments.firstIndex(of: "--analyse"), i + 1 < CommandLine.arguments.count {
+            for t in ThreatEngine.scanFolder(URL(fileURLWithPath: CommandLine.arguments[i + 1])) {
+                print("MENACE\t\(t.type)\t\(t.location)\t\(t.detail)")
+            }
+            exit(0)
+        }
         NSApp.setActivationPolicy(.regular)
         settings.applyAppearance()
         if SelfInstall.offerIfNeeded() {
