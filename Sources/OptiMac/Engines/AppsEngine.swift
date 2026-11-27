@@ -36,14 +36,26 @@ struct ExtensionItem: Identifiable, Hashable {
 /// Applications : liste, désinstallation complète (avec les restes), suppression forcée
 /// des logiciels récalcitrants (y compris ceux affichés près de l'horloge), mises à jour, extensions.
 enum AppsEngine {
+    /// Application qu'on ne peut pas retirer : protégée par macOS (Safari et les applications du système).
+    private static func isSystemProtected(_ app: URL, _ bid: String) -> Bool {
+        if bid == "com.apple.Safari" || app.resolvingSymlinksInPath().path.hasPrefix("/System/") { return true }
+        var st = stat()
+        return lstat(app.path, &st) == 0 && (st.st_flags & UInt32(SF_RESTRICTED)) != 0
+    }
+
     static func list() -> [AppItem] {
         var out: [AppItem] = []
         let menuBarIDs = Set(NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .accessory }.compactMap { $0.bundleIdentifier })
-        for dir in [URL(fileURLWithPath: "/Applications"), FS.home.appendingPathComponent("Applications"), URL(fileURLWithPath: "/Applications/Utilities")] {
+        // Dossier Applications, ses sous-dossiers (Utilitaires, suites de logiciels) et celui de l'utilisateur
+        let main = URL(fileURLWithPath: "/Applications")
+        let folders = FS.children(main, includeHidden: false).filter { $0.pathExtension != "app" && FS.isDir($0) }
+        for dir in [main, FS.home.appendingPathComponent("Applications")] + folders {
             for app in FS.children(dir, includeHidden: false) where app.pathExtension == "app" {
                 guard let b = Bundle(url: app) else { continue }
                 let bid = b.bundleIdentifier ?? ""
-                if bid.hasPrefix("com.apple.") || bid == Bundle.main.bundleIdentifier { continue }
+                if bid == Bundle.main.bundleIdentifier { continue }
+                // Applications d'Apple : celles qui se désinstallent sont listées (iMovie, GarageBand, iPhoto, iDVD…)
+                if bid.hasPrefix("com.apple."), isSystemProtected(app, bid) { continue }
                 // Liste blanche : les logiciels SecureeTech et l'assistance ne se désinstallent pas depuis OptiMac.
                 if Whitelist.contains(app.lastPathComponent, bid) { continue }
                 let info = b.infoDictionary ?? [:]
