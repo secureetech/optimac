@@ -111,6 +111,7 @@ final class Model: ObservableObject {
     @Published var menuBarApps: [AppsEngine.MenuBarApp] = []
     @Published var startup: [StartupItem] = []
     @Published var extensions: [ExtensionItem] = []
+    @Published var selectedExtensions: Set<String> = []
     @Published var processes: [ProcessInfoItem] = []
     @Published var maintenance: [MaintenanceTask] = []
     @Published var quarantine: [QuarantineItem] = []
@@ -541,7 +542,7 @@ final class Model: ObservableObject {
             menuBarApps = AppsEngine.menuBarApps()
             startup = await runInBackground { StartupEngine.list() }
             startupDenied = StartupEngine.loginItemsDenied
-            extensions = await runInBackground { AppsEngine.extensions() }
+            await reloadExtensions()
             appsLoading = false
         }
     }
@@ -607,10 +608,28 @@ final class Model: ObservableObject {
         }
     }
 
+    /// Recharge les extensions ; celles qui posent problème sont cochées d'avance.
+    private func reloadExtensions() async {
+        let list = await runInBackground { AppsEngine.extensions() }
+        extensions = list
+        selectedExtensions = Set(list.filter { $0.warning != nil }.map(\.id))
+    }
+
     func removeExtension(_ e: ExtensionItem) {
         Task {
             await runInBackground { AppsEngine.removeExtension(e) }
-            extensions = await runInBackground { AppsEngine.extensions() }
+            await reloadExtensions()
+        }
+    }
+
+    func removeSelectedExtensions() {
+        let list = extensions.filter { selectedExtensions.contains($0.id) }
+        guard !list.isEmpty else { return }
+        working = "Suppression des extensions…"
+        Task {
+            await runInBackground { list.forEach { AppsEngine.removeExtension($0) } }
+            working = nil
+            await reloadExtensions()
         }
     }
 

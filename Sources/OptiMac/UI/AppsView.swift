@@ -322,13 +322,38 @@ struct AppsView: View {
     private var extensionsTab: some View {
         VStack(spacing: 8) {
             if model.extensions.isEmpty { GlassCard { Muted("Aucune extension trouvée.") } }
+            else {
+                HStack(spacing: 8) {
+                    let all = model.selectedExtensions.count == model.extensions.count
+                    Button(all ? "Tout désélectionner" : "Tout sélectionner") {
+                        model.selectedExtensions = all ? [] : Set(model.extensions.map(\.id))
+                    }
+                    .buttonStyle(GlassButtonStyle())
+                    Muted("\(model.selectedExtensions.count) sélectionnée(s)", size: 12)
+                    Spacer()
+                    Button("Supprimer la sélection") {
+                        if Confirm.ask("Supprimer \(model.selectedExtensions.count) extension(s) ?", "Elles seront retirées de vos navigateurs.", ok: "Supprimer", danger: true) {
+                            model.removeSelectedExtensions()
+                        }
+                    }
+                    .buttonStyle(GlassButtonStyle(danger: true))
+                    .disabled(model.selectedExtensions.isEmpty)
+                }
+            }
             ForEach(model.extensions) { e in
                 GlassCard(padding: 12) {
                     HStack(spacing: 12) {
-                        IconBubble(symbol: "puzzlepiece.fill", color: Palette.purple, size: 30)
+                        Button(action: {
+                            if model.selectedExtensions.contains(e.id) { model.selectedExtensions.remove(e.id) } else { model.selectedExtensions.insert(e.id) }
+                        }) { CheckCircle(on: model.selectedExtensions.contains(e.id)) }.buttonStyle(PlainHover())
+                        IconBubble(symbol: e.warning == nil ? "puzzlepiece.fill" : "exclamationmark.triangle.fill",
+                                   color: e.warning == nil ? Palette.purple : Palette.danger, size: 30)
                         VStack(alignment: .leading, spacing: 2) {
-                            Strong(e.name, size: 13.5)
-                            Muted(e.browser, size: 11.5)
+                            HStack(spacing: 6) {
+                                Strong(e.name, size: 13.5)
+                                if e.warning != nil { Tag(text: "Suspecte", color: Palette.danger) }
+                            }
+                            Muted(e.warning.map { e.browser + " · " + $0 } ?? e.browser, size: 11.5)
                         }
                         Spacer()
                         Button("Supprimer") {

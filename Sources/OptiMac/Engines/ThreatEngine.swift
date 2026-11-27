@@ -588,13 +588,9 @@ enum ThreatEngine {
                       let m = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] else { continue }
                 let name = AppsEngine.resolveExtName(m["name"] as? String ?? ext.lastPathComponent, dir: ver)
                 if Whitelist.contains(name) { continue }
-                let overrides = m["chrome_settings_overrides"] != nil || (m["chrome_url_overrides"] as? [String: Any])?["newtab"] != nil
-                if isAdware(name) || overrides {
-                    out.append(Threat(id: ext.path, name: name, type: "Extension \(browser)",
-                                      location: browser + " › Extensions", severity: isAdware(name) ? .high : .medium,
-                                      kind: .extensionItem, paths: [ext], needsAdmin: false,
-                                      detail: overrides ? "Modifie la page d'accueil, le nouvel onglet ou la recherche" : "Extension publicitaire connue"))
-                }
+                guard let w = AppsEngine.extensionWarning(name: name, manifest: m) else { continue }
+                out.append(Threat(id: ext.path, name: name, type: "Extension \(browser)", location: browser + " › Extensions",
+                                  severity: w.fake ? .high : .medium, kind: .extensionItem, paths: [ext], needsAdmin: false, detail: w.text))
             }
         }
         // Safari : anciennes extensions (.safariextz), puis extensions livrées dans des applications
@@ -621,20 +617,13 @@ enum ThreatEngine {
                                   severity: .high, kind: .app, paths: [u], needsAdmin: needsAdmin(u), detail: "Extension publicitaire connue"))
             }
         }
-        // Firefox : extensions publicitaires, ou ajoutées par un autre programme sans passer par Firefox
-        for profile in FS.children(FS.lib("Application Support/Firefox/Profiles")) {
-            guard let data = try? Data(contentsOf: profile.appendingPathComponent("extensions.json")),
-                  let j = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
-                  let addons = j["addons"] as? [[String: Any]] else { continue }
-            for a in addons where (a["type"] as? String) == "extension" && (a["location"] as? String) == "app-profile" {
-                let name = ((a["defaultLocale"] as? [String: Any])?["name"] as? String) ?? (a["id"] as? String ?? "")
-                guard let path = a["path"] as? String, !Whitelist.contains(name) else { continue }
-                let foreign = (a["foreignInstall"] as? Bool) == true && (a["active"] as? Bool) == true
-                guard isAdware(name) || foreign else { continue }
-                out.append(Threat(id: path, name: name, type: "Extension Firefox", location: "Firefox › Extensions",
-                                  severity: isAdware(name) ? .high : .check, kind: .extensionItem, paths: [URL(fileURLWithPath: path)], needsAdmin: false,
-                                  detail: isAdware(name) ? "Extension publicitaire connue" : "Extension ajoutée par un autre programme, sans passer par Firefox"))
-            }
+        // Firefox : fausses extensions de recherche, extensions publicitaires, ou ajoutées par un autre programme
+        for a in AppsEngine.firefoxAddons() where !Whitelist.contains(a.name) {
+            let w = AppsEngine.extensionWarning(name: a.name, manifest: a.manifest)
+            guard w != nil || a.foreign else { continue }
+            out.append(Threat(id: a.path.path, name: a.name, type: "Extension Firefox", location: "Firefox › Extensions",
+                              severity: w.map { $0.fake ? Threat.Severity.high : Threat.Severity.medium } ?? .check, kind: .extensionItem, paths: [a.path], needsAdmin: false,
+                              detail: w?.text ?? "Extension ajoutée par un autre programme, sans passer par Firefox"))
         }
         return out
     }

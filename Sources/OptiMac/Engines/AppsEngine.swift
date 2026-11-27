@@ -31,6 +31,17 @@ struct ExtensionItem: Identifiable, Hashable {
     let browser: String
     let path: URL?
     let pluginID: String?
+    /// Motif d'alerte (extension publicitaire, fausse extension de recherche…), ou nil.
+    var warning: String? = nil
+}
+
+/// Extension Firefox installée : nom affiché par Firefox, fichier, contenu de son manifeste.
+struct FirefoxAddon {
+    let name: String
+    let path: URL
+    let manifest: [String: Any]
+    /// Ajoutée par un autre programme, sans passer par Firefox.
+    let foreign: Bool
 }
 
 /// Applications : liste, désinstallation complète (avec les restes), suppression forcée
@@ -240,6 +251,48 @@ enum AppsEngine {
         return raw
     }
 
+    /// Moteurs de recherche choisis volontairement : leurs extensions ne sont pas de fausses extensions de recherche.
+    private static let knownSearch = ["duckduckgo", "ecosia", "qwant", "startpage", "lilo", "kagi", "brave"]
+
+    /// Motif d'alerte d'une extension de navigateur, ou nil si rien d'anormal.
+    /// `fake` : fausse extension de recherche ou extension publicitaire (à supprimer), et non simple changement de réglage.
+    static func extensionWarning(name: String, manifest: [String: Any]) -> (text: String, fake: Bool)? {
+        if ThreatEngine.isAdware(name) { return ("Extension publicitaire connue", true) }
+        let overrides = manifest["chrome_settings_overrides"] != nil || (manifest["chrome_url_overrides"] as? [String: Any])?["newtab"] != nil
+        guard overrides else { return nil }
+        let l = name.lowercased()
+        let fake = l.contains("search") && !knownSearch.contains(where: { l.contains($0) })
+        return (fake ? "Fausse extension de recherche : elle détourne vos recherches et votre page d'accueil"
+                     : "Change la recherche, la page d'accueil ou le nouvel onglet", fake)
+    }
+
+    static func firefoxAddons() -> [FirefoxAddon] {
+        var out: [FirefoxAddon] = []
+        for profile in FS.children(FS.lib("Application Support/Firefox/Profiles")) {
+            var names: [String: String] = [:]
+            var foreign = Set<String>()
+            if let data = try? Data(contentsOf: profile.appendingPathComponent("extensions.json")),
+               let j = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
+               let addons = j["addons"] as? [[String: Any]] {
+                for a in addons {
+                    guard let id = a["id"] as? String else { continue }
+                    if let n = (a["defaultLocale"] as? [String: Any])?["name"] as? String { names[id] = n }
+                    if (a["foreignInstall"] as? Bool) == true { foreign.insert(id) }
+                }
+            }
+            for x in FS.children(profile.appendingPathComponent("extensions")) where x.pathExtension == "xpi" {
+                let id = x.deletingPathExtension().lastPathComponent
+                // Le manifeste est lu dans le fichier de l'extension (archive .xpi)
+                let raw = Shell.run("/usr/bin/unzip", ["-p", x.path, "manifest.json"], timeout: 15).out
+                let m = ((try? JSONSerialization.jsonObject(with: Data(raw.utf8))) as? [String: Any]) ?? [:]
+                let own = (m["name"] as? String).flatMap { $0.hasPrefix("__MSG_") ? nil : $0 }
+                out.append(FirefoxAddon(name: names[id] ?? own ?? id, path: x, manifest: m, foreign: foreign.contains(id)))
+            }
+        }
+        return out
+    }
+
+    /// Extensions installées ; celles qui posent problème sont placées en tête.
     static func extensions() -> [ExtensionItem] {
         var out: [ExtensionItem] = []
         // Safari
@@ -265,14 +318,14 @@ enum AppsEngine {
                       let m = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any] else { continue }
                 let n = resolveExtName(m["name"] as? String ?? ext.lastPathComponent, dir: ver)
                 if ext.lastPathComponent == "nmmhkkegccagdldgiimedpiccmgmieda" || ext.lastPathComponent == "ghbmnnjooekpmoecnnnilnnbdlolhkhi" { continue }
-                out.append(ExtensionItem(id: ext.path, name: n, browser: browser, path: ext, pluginID: nil))
+                out.append(ExtensionItem(id: ext.path, name: n, browser: browser, path: ext, pluginID: nil,
+                                         warning: extensionWarning(name: n, manifest: m)?.text))
             }
         }
         // Firefox
-        for p in FS.children(FS.lib("Application Support/Firefox/Profiles")) {
-            for x in FS.children(p.appendingPathComponent("extensions")) where x.pathExtension == "xpi" {
-                out.append(ExtensionItem(id: x.path, name: x.deletingPathExtension().lastPathComponent, browser: "Firefox", path: x, pluginID: nil))
-            }
+        for a in firefoxAddons() {
+            out.append(ExtensionItem(id: a.path.path, name: a.name, browser: "Firefox", path: a.path, pluginID: nil,
+                                     warning: extensionWarning(name: a.name, manifest: a.manifest)?.text))
         }
         // Modules des Réglages Système
         for d in [FS.lib("PreferencePanes"), URL(fileURLWithPath: "/Library/PreferencePanes")] {
@@ -280,7 +333,7 @@ enum AppsEngine {
                 out.append(ExtensionItem(id: x.path, name: x.deletingPathExtension().lastPathComponent, browser: "Réglages Système", path: x, pluginID: nil))
             }
         }
-        return out
+        return out.filter { $0.warning != nil } + out.filter { $0.warning == nil }
     }
 
     static func removeExtension(_ e: ExtensionItem) {
