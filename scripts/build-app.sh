@@ -45,6 +45,10 @@ cp Resources/logo.png "$APP/Contents/Resources/logo.png"
 cp -R Resources/Sounds "$APP/Contents/Resources/Sounds"
 cp Resources/signatures.json "$APP/Contents/Resources/signatures.json"
 
+# Agent de démarrage (macOS 13+ via SMAppService) : il doit être dans Contents/Library/LaunchAgents.
+mkdir -p "$APP/Contents/Library/LaunchAgents"
+cp Resources/LaunchAgent.plist "$APP/Contents/Library/LaunchAgents/com.secureetech.optimac.plist"
+
 # Icône de l'application à partir du logo
 ICONSET="dist/AppIcon.iconset"; mkdir -p "$ICONSET"
 for s in 16 32 128 256 512; do

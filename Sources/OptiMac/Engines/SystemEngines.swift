@@ -2,6 +2,7 @@ import Foundation
 import AppKit
 import Darwin
 import Security
+import ServiceManagement
 
 // MARK: - Démarrage
 
@@ -156,16 +157,60 @@ enum StartupEngine {
         try? FS.fm.removeItem(at: origin)
     }
 
-    // MARK: OptiMac toujours actif (agent launchd, compatible macOS 11)
+    // MARK: OptiMac toujours actif
+    // macOS 13 Ventura et + : SMAppService — l'inscription est liée à la signature de l'app,
+    //   macOS ne la purge pas et OptiMac réapparaît proprement dans Réglages > Général > Ouverture.
+    // macOS 11/12 (ou si la signature manque) : agent launchd écrit à la main dans ~/Library/LaunchAgents.
+    // L'agent fourni dans le bundle (Contents/Library/LaunchAgents) et celui écrit à la main portent
+    // le même Label, donc un seul OptiMac tourne quelle que soit la voie utilisée.
 
     static let selfLabel = "com.secureetech.optimac"
     static var selfAgent: URL { FS.lib("LaunchAgents/\(selfLabel).plist") }
     private static var selfTarget: String { "gui/\(getuid())/\(selfLabel)" }
 
-    /// Écrit (ou retire) l'agent qui lance OptiMac à l'ouverture de session et le relance s'il s'arrête.
-    /// Renvoie vrai si le fichier a changé (nouvelle version, nouvel emplacement).
+    @available(macOS 13, *)
+    private static var smAgent: SMAppService { SMAppService.agent(plistName: "\(selfLabel).plist") }
+
+    /// Inscrit (ou retire) OptiMac au démarrage de session, et le relance s'il s'arrête.
+    /// Renvoie vrai si l'état a changé (première inscription, nouvelle version, nouvel emplacement).
     @discardableResult
     static func setLaunchAtLogin(_ on: Bool) -> Bool {
+        if #available(macOS 13, *) {
+            let marker = "\(SystemInfo.appVersion)-\(Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "")"
+            let d = UserDefaults.standard
+            do {
+                if on {
+                    let status = smAgent.status
+                    let stale = d.string(forKey: "smAgentBuild") != marker
+                    if status == .enabled && !stale { return false }
+                    // Nouvelle version/emplacement, ou inscription périmée : on repart propre pour que RunAtLoad relance la bonne app.
+                    if status != .notRegistered { try? smAgent.unregister() }
+                    try smAgent.register()
+                    d.set(marker, forKey: "smAgentBuild")
+                    // On retire l'ancien agent écrit à la main (versions < 13) pour ne pas lancer OptiMac deux fois.
+                    try? FS.fm.removeItem(at: selfAgent)
+                    if smAgent.status == .requiresApproval {
+                        Notifier.post("Autoriser OptiMac au démarrage",
+                                      "Activez OptiMac dans Réglages > Général > Ouverture pour qu'il veille sur votre Mac.")
+                    }
+                    return true
+                } else {
+                    d.removeObject(forKey: "smAgentBuild")
+                    guard smAgent.status != .notRegistered else { return false }
+                    try smAgent.unregister()
+                    return true
+                }
+            } catch {
+                // App non signée correctement, ou refus système : on retombe sur l'agent écrit à la main.
+                NSLog("OptiMac SMAppService (\(on ? "register" : "unregister")) : \(error.localizedDescription) — repli agent launchd")
+            }
+        }
+        return legacySetLaunchAtLogin(on)
+    }
+
+    /// Agent launchd écrit directement dans ~/Library/LaunchAgents (macOS 11/12, ou repli si SMAppService échoue).
+    @discardableResult
+    private static func legacySetLaunchAtLogin(_ on: Bool) -> Bool {
         guard on, let exe = Bundle.main.executableURL?.path else {
             let existed = FS.exists(selfAgent)
             try? FS.fm.removeItem(at: selfAgent)
@@ -184,12 +229,19 @@ enum StartupEngine {
 
     /// Démarre l'agent tout de suite (sans attendre la prochaine ouverture de session).
     static func startAgent(reload: Bool) {
+        if #available(macOS 13, *), smAgent.status == .enabled {
+            // Agent géré par macOS : SMAppService le lance déjà à l'inscription (RunAtLoad).
+            // On force juste un (re)démarrage immédiat dans la session courante.
+            Shell.run("/bin/launchctl", reload ? ["kickstart", "-k", selfTarget] : ["kickstart", selfTarget], timeout: 15)
+            return
+        }
         if reload { Shell.run("/bin/launchctl", ["bootout", selfTarget], timeout: 15) }
         Shell.run("/bin/launchctl", ["enable", selfTarget], timeout: 15)
         Shell.run("/bin/launchctl", ["bootstrap", "gui/\(getuid())", selfAgent.path], timeout: 15)
     }
 
-    /// Arrêt complet : macOS ne relance plus OptiMac avant la prochaine ouverture de session.
+    /// Arrêt complet : macOS ne relance plus OptiMac avant la prochaine ouverture de session
+    /// (l'inscription reste en place : OptiMac repart au prochain démarrage du Mac).
     static func stopAgent() {
         Shell.run("/bin/launchctl", ["bootout", selfTarget], timeout: 15)
     }
