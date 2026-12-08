@@ -12,6 +12,7 @@ let package = Package(
                 .linkedFramework("IOKit"),
                 .linkedFramework("Security"),
                 .linkedFramework("UserNotifications"),
+                .linkedFramework("ServiceManagement"),
                 // macOS 11 n'a pas encore le moteur « async/await » de Swift :
                 // il est livré dans OptiMac.app/Contents/Frameworks.
                 .unsafeFlags(["-Xlinker", "-rpath", "-Xlinker", "@executable_path/../Frameworks"])
