@@ -34,6 +34,7 @@ jobs:
           rm -f "$RUNNER_TEMP/cert.p12"
           ID="$(security find-identity -v -p codesigning "$KC" | awk -F'"' '/Developer ID Application/{print $2; exit}')"
           [ -n "$ID" ] || { echo "Certificat Developer ID introuvable dans le trousseau"; exit 1; }
+          case "$ID" in *"ELITE ASSISTANCE SL"*) ;; *) echo "ERREUR : le certificat n'est pas celui d'ELITE ASSISTANCE SL ($ID)"; exit 1;; esac
           echo "identity=$ID" >> "$GITHUB_OUTPUT"
 
       - name: Moteur de détection (repris de la compilation précédente)
@@ -48,9 +49,9 @@ jobs:
           VERSION: "1.3.3"
           BUILD: ${{ github.run_number }}
           SIGN_IDENTITY: ${{ steps.cert.outputs.identity }}
-          APPLE_ID: contact@secureetech.com
-          APPLE_TEAM_ID: HY2LAK3454
-          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+          NOTARY_KEY: ${{ secrets.NOTARY_KEY_P8 }}
+          NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+          NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER_ID }}
         run: ./scripts/build-app.sh
 
       # Branche de test : le .dmg est seulement joint à la compilation, la version publique ne change pas.

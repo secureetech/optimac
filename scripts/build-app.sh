@@ -115,17 +115,20 @@ hdiutil create -volname "OptiMac" -srcfolder "$STAGE" -ov -format UDZO "dist/Opt
 # Validation par Apple (notarisation) : sans elle, macOS bloque l'ouverture d'un logiciel téléchargé.
 if [ -n "${SIGN_IDENTITY:-}" ]; then
   codesign --force --timestamp --sign "$SIGN_IDENTITY" "dist/OptiMac.dmg"
-  if [ -n "${APPLE_APP_PASSWORD:-}" ]; then
-    xcrun notarytool submit "dist/OptiMac.dmg" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" \
-      --password "$APPLE_APP_PASSWORD" --wait --timeout 30m | tee notarisation.log
+  if [ -n "${NOTARY_KEY:-}" ]; then
+    # Clé API App Store Connect « Notarisation Assistance » (équipe ELITE ASSISTANCE SL)
+    KEYF="${RUNNER_TEMP:-/tmp}/notary.p8"; printf '%s' "$NOTARY_KEY" > "$KEYF"
+    K=(--key "$KEYF" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER")
+    xcrun notarytool submit "dist/OptiMac.dmg" "${K[@]}" --wait --timeout 45m 2>&1 | tee notarisation.log || true
     grep -q "status: Accepted" notarisation.log || {
       ID="$(awk '/^ *id:/{print $2; exit}' notarisation.log)"
-      [ -n "$ID" ] && xcrun notarytool log "$ID" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" || true
-      echo "ERREUR : Apple a refusé la validation"; exit 1; }
+      [ -n "$ID" ] && xcrun notarytool log "$ID" "${K[@]}" || true
+      rm -f "$KEYF"; echo "ERREUR : validation Apple refusée ou trop longue"; exit 1; }
+    rm -f "$KEYF"
     xcrun stapler staple "dist/OptiMac.dmg"
-    spctl --assess --type open --context context:primary-signature --verbose=2 "dist/OptiMac.dmg" || true
+    spctl --assess --type open --context context:primary-signature --verbose=2 "dist/OptiMac.dmg"
   else
-    echo "ATTENTION : pas de mot de passe de validation Apple, le .dmg est signé mais pas validé (notarisé)"
+    echo "ATTENTION : clé de validation Apple absente, le .dmg est signé mais pas validé (notarisé)"
   fi
 fi
 # Ancien nom conservé : les liens de téléchargement déjà diffusés continuent de fonctionner.
