@@ -1,0 +1,5 @@
+Listes de blocage (publicités et traqueurs) issues des filtres AdGuard
+(AdGuard Base, AdGuard Tracking Protection, AdGuard French), converties au format
+declarativeNetRequest par @adguard/dnr-rulesets, puis réduites pour Safari
+(règles simples uniquement, 90 000 règles au maximum).
+Licence des listes : GPL-3.0 — https://github.com/AdguardTeam/AdguardFilters

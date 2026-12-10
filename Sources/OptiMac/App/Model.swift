@@ -101,6 +101,8 @@ final class Model: ObservableObject {
     @Published var threatStep = ""
     @Published var lastThreatScan: Date?
     @Published var browsers: [BrowserStatus] = []
+    /// Extension Safari SecureeTech Protection : activée / pas activée / inconnu
+    @Published var safariProtection: Bool?
     @Published var privacy: [PrivacyItem] = []
     @Published var security: SecurityStatus?
     @Published var cameraApps: [String] = []
@@ -495,6 +497,20 @@ final class Model: ObservableObject {
 
     func loadBrowsers() {
         Task { browsers = await runInBackground { BrowserEngine.scan() } }
+        refreshSafariProtection()
+    }
+
+    func refreshSafariProtection() {
+        SafariProtection.state { [weak self] on in self?.safariProtection = on }
+    }
+
+    /// Ouvre le réglage de l'extension dans Safari, puis relit son état quelques secondes plus tard.
+    func enableSafariProtection() {
+        SafariProtection.openSettings { [weak self] in
+            for delay in [3.0, 8.0, 20.0] {
+                DispatchQueue.main.asyncAfter(deadline: .now() + delay) { self?.refreshSafariProtection() }
+            }
+        }
     }
 
     func repairBrowsers() {

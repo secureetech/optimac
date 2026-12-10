@@ -1,0 +1,25 @@
+/* SecureeTech Protection v2 - pastille discrete de verification des liens.
+   Vert = verifie, rien de signale ; rouge = domaine signale comme frauduleux. */
+
+a.st-link-ok,
+a.st-link-bad { position: relative; }
+
+a.st-link-ok::after,
+a.st-link-bad::after {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-left: 4px;
+  border-radius: 50%;
+  vertical-align: middle;
+  flex: none;
+}
+
+a.st-link-ok::after  { background-color: #2FB56B; }   /* vert SecureeTech */
+a.st-link-bad::after { background-color: #E24B4A; }    /* rouge alerte */
+
+/* leger halo rouge pour attirer l'oeil sur un lien signale, sans etre intrusif */
+a.st-link-bad::after {
+  box-shadow: 0 0 0 2px rgba(226, 75, 74, 0.18);
+}

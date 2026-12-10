@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site bloqué — SecureeTech Protection</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    font-family: -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+    color: #3A2630;
+    background: linear-gradient(165deg, #F9D8BE 0%, #F6CBC9 45%, #EBD3E8 80%, #E2D6F0 100%);
+    display: flex; align-items: center; justify-content: center; padding: 24px;
+  }
+  .panel {
+    width: 100%; max-width: 480px; text-align: center; padding: 40px 32px;
+    background: rgba(255, 255, 255, 0.5);
+    -webkit-backdrop-filter: blur(24px) saturate(1.4); backdrop-filter: blur(24px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 28px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 16px 48px rgba(170, 90, 70, 0.22);
+  }
+  .logo { width: 60px; height: auto; margin-bottom: 20px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.2)); }
+  .alert-ring {
+    width: 84px; height: 84px; margin: 0 auto 22px; border-radius: 50%;
+    background: linear-gradient(135deg, #F0602B, #D8332A);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 20px rgba(216, 51, 42, 0.35);
+  }
+  .alert-ring svg { width: 44px; height: 44px; }
+  h1 { font-size: 22px; font-weight: 600; color: #8A2B22; margin-bottom: 12px; }
+  p { font-size: 15px; line-height: 1.6; color: #6E4038; margin-bottom: 8px; }
+  .site {
+    display: inline-block; margin: 16px 0 22px; padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.65); border: 1px solid rgba(216, 74, 58, 0.4);
+    border-radius: 12px; font-size: 14px; color: #8A2B22; font-weight: 600; word-break: break-all;
+  }
+  .warn-box {
+    background: rgba(216, 74, 58, 0.1); border: 1px solid rgba(216, 74, 58, 0.3);
+    border-radius: 14px; padding: 14px 16px; font-size: 13px; color: #8A2B22;
+    line-height: 1.5; margin-bottom: 24px; text-align: left;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; cursor: pointer; border: none;
+    padding: 13px 26px; border-radius: 14px; font-size: 15px; font-weight: 600; color: #fff;
+    font-family: inherit; background: linear-gradient(135deg, #F7A01E, #F0602B);
+    box-shadow: 0 6px 16px rgba(240, 96, 43, 0.4);
+  }
+  .btn:active { transform: scale(0.97); }
+  .safe { margin-top: 20px; font-size: 12px; color: #1E7A48; }
+  .brand { margin-top: 10px; font-size: 12px; color: #C15A1E; }
+</style>
+</head>
+<body>
+  <div class="panel">
+    <img src="../icons/logo.png" alt="SecureeTech" class="logo">
+    <div class="alert-ring">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4"/><circle cx="12" cy="17.2" r="0.4" fill="#fff" stroke="none"/>
+      </svg>
+    </div>
+    <h1>Attention — site bloqué</h1>
+    <p id="lead">Ce site a été bloqué pour votre sécurité.</p>
+    <div class="site" id="site">—</div>
+    <div class="warn-box" id="warn"></div>
+    <button class="btn" id="backBtn">Revenir en sécurité</button>
+    <div class="safe">Votre technicien SecureeTech reste autorisé à vous aider.</div>
+    <div class="brand">SecureeTech Protection</div>
+  </div>
+
+<script src="block.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="popup.css">
+  <title>SecureeTech Protection</title>
+</head>
+<body>
+  <div class="app">
+
+    <header class="glass header">
+      <img src="../icons/logo.png" alt="SecureeTech" class="logo">
+      <div class="header-txt">
+        <div class="title">SecureeTech Protection</div>
+        <div class="subtitle" id="statusLine">Vous êtes protégé</div>
+      </div>
+      <label class="switch master" title="Protection globale">
+        <input type="checkbox" id="tg-enabled" checked>
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <section class="glass card toggles">
+      <div class="row" data-key="blockAds">
+        <span class="label"><i class="ico ico-ban"></i>Bloqueur de publicités</span>
+        <label class="switch"><input type="checkbox" id="tg-blockAds"><span class="slider"></span></label>
+      </div>
+      <div class="row" data-key="blockCookies">
+        <span class="label"><i class="ico ico-cookie"></i>Bannières cookies</span>
+        <label class="switch"><input type="checkbox" id="tg-blockCookies"><span class="slider"></span></label>
+      </div>
+      <div class="row" data-key="checkLinks">
+        <span class="label"><i class="ico ico-check"></i>Vérification des liens</span>
+        <label class="switch"><input type="checkbox" id="tg-checkLinks"><span class="slider"></span></label>
+      </div>
+      <div class="row highlight" data-key="blockRemote">
+        <span class="label"><i class="ico ico-shield"></i>Blocage connexion à distance</span>
+        <label class="switch"><input type="checkbox" id="tg-blockRemote"><span class="slider"></span></label>
+      </div>
+    </section>
+
+    <section class="glass card blacklist">
+      <div class="bl-head"><i class="ico ico-list"></i>Blacklist de sites</div>
+      <form class="bl-add" id="blForm">
+        <input type="text" id="blInput" placeholder="exemple-arnaque.com" autocomplete="off" spellcheck="false">
+        <button type="submit" id="blAdd" aria-label="Ajouter"><i class="ico ico-plus"></i></button>
+      </form>
+      <div class="bl-error" id="blError"></div>
+      <ul class="bl-list" id="blList"></ul>
+      <div class="bl-note"><i class="ico ico-shieldok"></i>AnyDesk, TeamViewer &amp; co bloqués d'office — votre technicien reste autorisé</div>
+    </section>
+
+    <footer class="counter">
+      <span id="counter">0</span> menace(s) bloquée(s) aujourd'hui
+    </footer>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

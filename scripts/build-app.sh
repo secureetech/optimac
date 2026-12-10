@@ -45,6 +45,9 @@ cp Resources/logo.png "$APP/Contents/Resources/logo.png"
 cp -R Resources/Sounds "$APP/Contents/Resources/Sounds"
 cp Resources/signatures.json "$APP/Contents/Resources/signatures.json"
 
+# Extension Safari « SecureeTech Protection » (anti-pub, cookies, liens frauduleux, prise en main à distance)
+VERSION="$VERSION" BUILD="$BUILD" ./scripts/build-safari-ext.sh "$APP/Contents/PlugIns"
+
 # Agent de démarrage (macOS 13+ via SMAppService) : il doit être dans Contents/Library/LaunchAgents.
 mkdir -p "$APP/Contents/Library/LaunchAgents"
 cp Resources/LaunchAgent.plist "$APP/Contents/Library/LaunchAgents/com.secureetech.optimac.plist"
@@ -67,11 +70,16 @@ if [ -n "${SIGN_IDENTITY:-}" ]; then
   echo "Signature Developer ID : $SIGN_IDENTITY"
   find "$APP/Contents/Frameworks" -name '*.dylib' -exec codesign --force --timestamp --options runtime --sign "$SIGN_IDENTITY" {} \;
   codesign --force --timestamp --options runtime --sign "$SIGN_IDENTITY" "$APP/Contents/Helpers/yara"
+  codesign --force --timestamp --options runtime --entitlements Resources/SafariExtension.entitlements \
+    --sign "$SIGN_IDENTITY" "$APP/Contents/PlugIns/SecureeTech Protection.appex"
   codesign --force --timestamp --options runtime --sign "$SIGN_IDENTITY" "$APP"
   codesign --verify --deep --strict --verbose=2 "$APP"
 else
   echo "Pas de certificat : signature ad hoc"
-  codesign --force --deep --sign - "$APP"
+  find "$APP/Contents/Frameworks" -name '*.dylib' -exec codesign --force --sign - {} \;
+  codesign --force --sign - "$APP/Contents/Helpers/yara"
+  codesign --force --entitlements Resources/SafariExtension.entitlements --sign - "$APP/Contents/PlugIns/SecureeTech Protection.appex"
+  codesign --force --sign - "$APP"
   codesign --verify --verbose "$APP"
 fi
 lipo -info "$APP/Contents/MacOS/OptiMac"

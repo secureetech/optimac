@@ -164,6 +164,27 @@ struct ProtectView: View {
 
     // MARK: Navigateurs détournés
 
+    /// Extension Safari SecureeTech Protection livrée avec OptiMac
+    private var safariProtectionCard: some View {
+        let on = model.safariProtection == true
+        return GlassCard(padding: 14, tint: on ? Palette.success : nil) {
+            HStack(spacing: 14) {
+                IconBubble(symbol: on ? "checkmark.shield.fill" : "shield.lefthalf.filled", color: on ? Palette.success : Palette.accent, size: 40)
+                VStack(alignment: .leading, spacing: 4) {
+                    Strong(on ? "Protection Safari activée" : "Protection Safari à activer")
+                    Muted("Bloque les publicités et les bannières de cookies, signale les liens frauduleux et les sites de prise en main à distance.")
+                }
+                Spacer()
+                if on {
+                    Tag(text: "Activée", color: Palette.success)
+                } else {
+                    Button("Activer dans Safari") { model.enableSafariProtection() }.buttonStyle(PrimaryButtonStyle())
+                }
+            }
+        }
+        .onAppear { model.refreshSafariProtection() }
+    }
+
     private var browsersTab: some View {
         VStack(spacing: 12) {
             GlassCard(tint: model.hijackedCount > 0 ? Palette.danger : nil) {
@@ -184,6 +205,7 @@ struct ProtectView: View {
                     }
                 }
             }
+            if SafariProtection.bundled { safariProtectionCard }
             ForEach(model.browsers.filter(\.installed)) { b in
                 GlassCard(padding: 14) {
                     VStack(alignment: .leading, spacing: 8) {
