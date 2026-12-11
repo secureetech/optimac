@@ -5,8 +5,13 @@ let package = Package(
     name: "OptiMac",
     platforms: [.macOS(.v11)],
     targets: [
+        // Partagé entre OptiMac et son assistant système (protocole + liste des commandes autorisées)
+        .target(name: "OptiMacHelperShared", path: "Sources/OptiMacHelperShared"),
+        // Assistant système : installé une seule fois avec le mot de passe, il fait ensuite les actions protégées
+        .executableTarget(name: "OptiMacHelper", dependencies: ["OptiMacHelperShared"], path: "Sources/OptiMacHelper"),
         .executableTarget(
             name: "OptiMac",
+            dependencies: ["OptiMacHelperShared"],
             path: "Sources/OptiMac",
             linkerSettings: [
                 .linkedFramework("IOKit"),

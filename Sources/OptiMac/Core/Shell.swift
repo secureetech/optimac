@@ -57,11 +57,19 @@ enum Shell {
         run("/bin/sh", ["-c", command], timeout: timeout)
     }
 
-    /// Exécute des commandes avec les droits administrateur : macOS affiche sa fenêtre
-    /// de mot de passe habituelle. Une seule demande pour toute la liste.
+    /// Exécute des commandes avec les droits administrateur. Par l'assistant système d'OptiMac s'il est installé
+    /// (aucun mot de passe) ; sinon il est installé à cette occasion (mot de passe une seule fois) ;
+    /// en dernier recours, fenêtre de mot de passe habituelle de macOS.
     @discardableResult
     static func admin(_ commands: [String], prompt: String = "OptiMac a besoin de votre mot de passe pour terminer cette opération.") -> Result {
         guard !commands.isEmpty else { return Result(status: 0, out: "", err: "") }
+        if let r = SystemHelper.run(commands) { return r }
+        return passwordWindow(commands, prompt: prompt)
+    }
+
+    /// Fenêtre de mot de passe de macOS. Une seule demande pour toute la liste.
+    @discardableResult
+    static func passwordWindow(_ commands: [String], prompt: String) -> Result {
         let joined = commands.map { "(\($0)) || true" }.joined(separator: "; ")
         let escaped = joined
             .replacingOccurrences(of: "\\", with: "\\\\")

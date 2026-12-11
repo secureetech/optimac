@@ -78,6 +78,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
 
         // Démarrage silencieux : au démarrage du Mac, seule l'icône près de l'horloge apparaît.
         if atLogin { NSApp.setActivationPolicy(.accessory) } else { showWindow() }
+        // Assistant système : installé une seule fois (mot de passe) à la première ouverture, mis à jour ensuite sans mot de passe.
+        if atLogin { SystemHelper.updateIfInstalled() } else { SystemHelper.offerAtFirstLaunch() }
 
         Task {
             await license.bootstrap()

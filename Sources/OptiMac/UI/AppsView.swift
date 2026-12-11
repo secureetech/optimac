@@ -99,7 +99,7 @@ struct AppsView: View {
         let list = pickedApps
         let names = list.prefix(6).map(\.name).joined(separator: ", ") + (list.count > 6 ? "…" : "")
         let title = force ? "Suppression forcée de \(list.count) application(s) ?" : "Désinstaller \(list.count) application(s) ?"
-        if Confirm.ask(title, "\(names)\n\nLes applications et tous leurs fichiers seront supprimés. Un seul mot de passe sera demandé.",
+        if Confirm.ask(title, "\(names)\n\nLes applications et tous leurs fichiers seront supprimés.",
                        ok: force ? "Forcer la suppression" : "Désinstaller", danger: true) {
             model.uninstall(list, force: force)
             picked = []
@@ -292,7 +292,7 @@ struct AppsView: View {
                         model.selectedStartup = all ? [] : Set(active.map(\.id))
                     }
                     .buttonStyle(GlassButtonStyle())
-                    Muted("\(model.selectedStartup.count) sélectionné(s) · un seul mot de passe pour toute la sélection", size: 12)
+                    Muted("\(model.selectedStartup.count) sélectionné(s)", size: 12)
                     Spacer()
                     Button("Désactiver la sélection") {
                         model.setStartup(active.filter { model.selectedStartup.contains($0.id) }, enabled: false)

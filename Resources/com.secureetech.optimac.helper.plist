@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key><string>com.secureetech.optimac.helper</string>
+	<key>Program</key><string>/Library/PrivilegedHelperTools/com.secureetech.optimac.helper</string>
+	<key>MachServices</key><dict><key>com.secureetech.optimac.helper</key><true/></dict>
+	<key>AssociatedBundleIdentifiers</key><array><string>com.secureetech.optimac</string></array>
+</dict>
+</plist>

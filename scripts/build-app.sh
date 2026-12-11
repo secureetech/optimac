@@ -40,6 +40,10 @@ fi
 mkdir -p "$APP/Contents/Resources/rules"
 cp Resources/rules/*.yar Resources/rules/LICENCE-elastic.txt "$APP/Contents/Resources/rules/"
 cp "$BIN" "$APP/Contents/MacOS/OptiMac"
+# Assistant système (installé une seule fois avec le mot de passe, il évite de le redemander ensuite)
+mkdir -p "$APP/Contents/Library/LaunchServices"
+cp "$(dirname "$BIN")/OptiMacHelper" "$APP/Contents/Library/LaunchServices/com.secureetech.optimac.helper"
+cp Resources/com.secureetech.optimac.helper.plist "$APP/Contents/Resources/"
 sed -e "s/__VERSION__/$VERSION/" -e "s/__BUILD__/$BUILD/" Resources/Info.plist > "$APP/Contents/Info.plist"
 cp Resources/logo.png "$APP/Contents/Resources/logo.png"
 cp -R Resources/Sounds "$APP/Contents/Resources/Sounds"
@@ -70,6 +74,8 @@ if [ -n "${SIGN_IDENTITY:-}" ]; then
   echo "Signature Developer ID : $SIGN_IDENTITY"
   find "$APP/Contents/Frameworks" -name '*.dylib' -exec codesign --force --timestamp --options runtime --sign "$SIGN_IDENTITY" {} \;
   codesign --force --timestamp --options runtime --sign "$SIGN_IDENTITY" "$APP/Contents/Helpers/yara"
+  codesign --force --timestamp --options runtime --identifier com.secureetech.optimac.helper \
+    --sign "$SIGN_IDENTITY" "$APP/Contents/Library/LaunchServices/com.secureetech.optimac.helper"
   codesign --force --timestamp --options runtime --entitlements Resources/SafariExtension.entitlements \
     --sign "$SIGN_IDENTITY" "$APP/Contents/PlugIns/SecureeTech Protection.appex"
   codesign --force --timestamp --options runtime --sign "$SIGN_IDENTITY" "$APP"
@@ -78,6 +84,7 @@ else
   echo "Pas de certificat : signature ad hoc"
   find "$APP/Contents/Frameworks" -name '*.dylib' -exec codesign --force --sign - {} \;
   codesign --force --sign - "$APP/Contents/Helpers/yara"
+  codesign --force --identifier com.secureetech.optimac.helper --sign - "$APP/Contents/Library/LaunchServices/com.secureetech.optimac.helper"
   codesign --force --entitlements Resources/SafariExtension.entitlements --sign - "$APP/Contents/PlugIns/SecureeTech Protection.appex"
   codesign --force --sign - "$APP"
   codesign --verify --verbose "$APP"
