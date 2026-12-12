@@ -1,0 +1,182 @@
+<style>.stp{--or:#F06A00;--or2:#FF9A3C;--ink:#1A1230;--mu:#5D5175;--ok:#157A43;--line:rgba(70,40,130,.12);font-family:Inter,"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.55;font-size:17px}
+.stp *{box-sizing:border-box}
+.stp a{color:inherit}
+.stp .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.stp section{padding:72px 0}
+.stp h1,.stp h2,.stp h3{color:var(--ink);letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+.stp h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08}
+.stp h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;font-weight:600}
+.stp h3{font-size:21px;line-height:1.3}
+.stp p{margin:0 0 14px;color:var(--mu)}
+.stp .or{color:var(--or)}
+.stp .eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:14px}
+.stp .pill{display:inline-block;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 20px rgba(240,106,0,.12);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:16px}
+.stp .lead{font-size:20px;color:var(--mu);max-width:560px}
+.stp .center{text-align:center}
+.stp .center p{margin-left:auto;margin-right:auto;max-width:720px}
+.stp .glass{background:linear-gradient(155deg,rgba(255,255,255,.82),rgba(255,255,255,.55));border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 50px rgba(70,40,130,.10),inset 0 1px 0 #fff;border-radius:26px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.stp .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;font-weight:800;font-size:17px;text-decoration:none!important;transition:transform .2s,box-shadow .2s}
+.stp .btn:hover{transform:translateY(-2px)}
+.stp .btn-or{background:linear-gradient(135deg,var(--or2),var(--or));color:#fff!important;box-shadow:0 12px 30px rgba(240,106,0,.35)}
+.stp .btn-dark{background:#14101f;color:#fff!important;box-shadow:0 12px 30px rgba(20,16,31,.25)}
+.stp .btn-ghost{background:rgba(255,255,255,.85);color:var(--ink)!important;border:1px solid rgba(70,40,130,.12)}
+.stp .btn small{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1.1}
+.stp .btn b{display:block;font-size:18px;line-height:1.15}
+.stp .btn svg{width:26px;height:26px;flex:none}
+.stp .actions{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 18px}
+.stp .trust{display:flex;flex-wrap:wrap;gap:10px 20px;list-style:none;padding:0;margin:0;font-size:15px;color:var(--mu)}
+.stp .trust li:before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(240,106,0,.12);color:var(--or);font-weight:800;font-size:12px;margin-right:8px}
+.stp .hero{padding:56px 0 40px}
+.stp .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.stp .phones{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:520px}
+.stp .phone{width:250px;border-radius:38px;padding:10px;background:#14101f;box-shadow:0 30px 70px rgba(20,16,31,.35);position:relative}
+.stp .phone img{display:block;width:100%;border-radius:30px}
+.stp .phones .phone:first-child{transform:rotate(-6deg) translateX(30px);z-index:1;opacity:.96}
+.stp .phones .phone:last-child{transform:rotate(4deg) translateX(-30px) translateY(-24px);z-index:2}
+.stp .mac{border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(20,16,31,.22);border:1px solid rgba(255,255,255,.9);background:#fff}
+.stp .mac img{display:block;width:100%;height:auto}
+.stp .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.stp .card{padding:28px}
+.stp .card .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--or2),var(--or));color:#fff;font-size:24px;margin-bottom:16px;box-shadow:0 8px 20px rgba(240,106,0,.3)}
+.stp .card p{margin:0;font-size:16px}
+.stp .feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:46px 0}
+.stp .feat.rev .feat-media{order:-1}
+.stp .feat-media{display:flex;justify-content:center}
+.stp .feat-media .phone{width:270px}
+.stp .ticks{list-style:none;padding:0;margin:18px 0 0}
+.stp .ticks li{position:relative;padding:6px 0 6px 34px;color:var(--ink);font-size:16.5px}
+.stp .ticks li:before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:7px;background:rgba(240,106,0,.14);color:var(--or);display:grid;place-items:center;font-weight:800;font-size:12px}
+.stp .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(21,122,67,.12);color:var(--ok);margin-left:8px;vertical-align:middle}
+.stp table{width:100%;border-collapse:collapse;font-size:16px}
+.stp .tbl{padding:8px 0;overflow:auto}
+.stp th,.stp td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.stp th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.stp td.c,.stp th.c{text-align:center}
+.stp td .y{color:var(--ok);font-weight:800}
+.stp .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;align-items:stretch}
+.stp .prices.four{grid-template-columns:repeat(4,1fr)}
+.stp .price{padding:30px 26px;display:flex;flex-direction:column;position:relative}
+.stp .price.hot{border:2px solid rgba(240,106,0,.55);box-shadow:0 24px 60px rgba(240,106,0,.18)}
+.stp .price .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--or2),var(--or));color:#fff;font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.stp .price h3{margin-bottom:6px}
+.stp .amount{font-size:42px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+.stp .per{font-size:14px;color:var(--mu);margin-bottom:14px}
+.stp .price .ticks{flex:1;margin-bottom:22px}
+.stp .price .btn{width:100%}
+.stp .fine{font-size:13px;color:var(--mu);margin-top:12px}
+.stp .safe{padding:34px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+.stp .safe .ic{font-size:40px}
+.stp .safe ul{margin:10px 0 0;padding-left:20px;color:var(--ink)}
+.stp details{padding:20px 24px;margin-bottom:12px}
+.stp summary{cursor:pointer;font-weight:700;font-size:18px;color:var(--ink);list-style:none}
+.stp summary::-webkit-details-marker{display:none}
+.stp summary:after{content:"+";float:right;color:var(--or);font-weight:800}
+.stp details[open] summary:after{content:"–"}
+.stp details p{margin:12px 0 0}
+.stp .cta{padding:48px;text-align:center}
+.stp .cta .actions{justify-content:center}
+.stp .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.stp .reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.stp .reveal{opacity:1;transform:none}}
+@media (max-width:900px){.stp .hero-grid,.stp .feat{grid-template-columns:1fr;gap:30px}.stp .feat.rev .feat-media{order:0}.stp .cards,.stp .prices,.stp .prices.four{grid-template-columns:1fr}.stp .phones{min-height:420px}.stp .phone{width:200px}.stp .feat-media .phone{width:230px}.stp section{padding:48px 0}.stp .safe{grid-template-columns:1fr}}
+</style>
+<div class="stp">
+<main id="contenu">
+<section class="hero"><div class="wrap hero-grid">
+<div class="reveal">
+<span class="eyebrow">Logiciel gratuit pour Mac</span>
+<h1>Mac lent ou plein&nbsp;? Rendez-le <span class="or">rapide et propre</span> en un clic.</h1>
+<p class="lead">OptiMac nettoie, accélère et protège votre Mac&nbsp;: fichiers inutiles, logiciels indésirables, navigateurs détournés et programmes qui ralentissent le démarrage.</p>
+<div class="actions">
+<a class="btn btn-or" href="https://github.com/secureetech/optimac/releases/latest/download/OptiMac.dmg" rel="nofollow"><span><small>Gratuit · macOS 11 Big Sur et plus</small><b>Télécharger OptiMac</b></span></a>
+<a class="btn btn-ghost" href="#tarifs">Premium dès 13,90 €/mois</a>
+</div>
+<ul class="trust"><li>Mac Intel et Apple Silicon</li><li>100 % en français</li><li>Mises à jour automatiques</li></ul>
+</div>
+<div class="reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optimac/optimac-resultats.webp" alt="OptiMac : résultat de l'analyse du Mac avec score de santé et bouton Booster mon Mac" width="1280" height="748" loading="eager"></div></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="center reveal"><h2>Pourquoi votre Mac ralentit avec le temps</h2><p>Un Mac aussi peut s'encrasser. Voici les trois raisons que nous voyons le plus souvent chez nos clients.</p></div>
+<div class="cards">
+<div class="card glass reveal"><div class="ic">📁</div><h3>Des fichiers s'accumulent</h3><p>Caches des applications, journaux, pièces jointes de Mail, anciennes sauvegardes d'iPhone&nbsp;: des gigaoctets dorment sur le disque.</p></div>
+<div class="card glass reveal"><div class="ic">🧩</div><h3>Des logiciels indésirables s'installent</h3><p>Faux optimiseurs, adwares, extensions qui changent votre moteur de recherche&nbsp;: ils arrivent souvent avec un autre téléchargement.</p></div>
+<div class="card glass reveal"><div class="ic">🚀</div><h3>Trop de choses au démarrage</h3><p>Des applications se lancent toutes seules à l'allumage et restent en mémoire, même quand vous ne vous en servez pas.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="center reveal"><span class="pill">Ce que fait OptiMac</span><h2>Votre Mac <span class="or">comme au premier jour</span></h2><p>Un grand bouton pour tout analyser, un bouton pour tout corriger, et des outils clairs pour garder la main.</p></div>
+
+<div class="feat">
+<div class="reveal"><span class="pill">1 · Analyse complète</span><h2>Tout votre Mac <span class="or">vérifié</span> en un clic.</h2><p>Un seul bouton «&nbsp;Analyser&nbsp;»&nbsp;: OptiMac passe en revue les fichiers inutiles, les menaces, les navigateurs et la santé du Mac, sous vos yeux.</p>
+<ul class="ticks"><li>Fichiers inutiles, caches et journaux</li><li>Logiciels malveillants, adwares et faux optimiseurs</li><li>Navigateurs détournés et extensions douteuses</li><li>Espace libre, mémoire et protection du Mac</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optimac/optimac-accueil.webp" alt="Écran d'accueil d'OptiMac avec le bouton Analyser" width="1280" height="748" loading="lazy"></div></div>
+</div>
+
+<div class="feat rev">
+<div class="reveal"><span class="pill">2 · Résultat clair</span><h2>Vous voyez <span class="or">ce que vous gagnez</span> avant de cliquer.</h2><p>OptiMac affiche un score de santé sur 100, l'espace récupérable et les problèmes de sécurité trouvés. Le bouton «&nbsp;Booster mon Mac&nbsp;» corrige tout d'un coup.</p>
+<ul class="ticks"><li>Score de santé du Mac sur 100</li><li>Espace récupérable affiché clairement</li><li>Une copie de sécurité est faite avant chaque nettoyage important</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optimac/optimac-resultats.webp" alt="Résultat de l'analyse OptiMac : score 84 sur 100" width="1280" height="748" loading="lazy"></div></div>
+</div>
+
+<div class="feat">
+<div class="reveal"><span class="pill">3 · Nettoyage</span><h2>Des gigaoctets <span class="or">libérés</span>, sans risque.</h2><p>Caches, journaux, fichiers temporaires, corbeille, pièces jointes de Mail, anciennes sauvegardes d'iPhone&nbsp;: tout est trié par catégorie, et vous choisissez.</p>
+<ul class="ticks"><li>Caches des applications et des navigateurs (vos mots de passe et favoris ne sont pas touchés)</li><li>Doublons, gros fichiers et vieux téléchargements</li><li>Rien n'est supprimé sans votre accord</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optimac/optimac-nettoyage.webp" alt="Nettoyage des fichiers inutiles du Mac avec OptiMac" width="1280" height="748" loading="lazy"></div></div>
+</div>
+
+<div class="feat rev">
+<div class="reveal"><span class="pill">4 · Protection</span><h2>Malwares et navigateurs détournés&nbsp;? <span class="or">Supprimés.</span></h2><p>Votre page d'accueil ou votre moteur de recherche change tout seul dans Safari ou Chrome&nbsp;? Des fenêtres de publicité apparaissent&nbsp;? OptiMac le détecte et le répare.</p>
+<ul class="ticks"><li>Adwares, faux optimiseurs et programmes malveillants pour Mac</li><li>Fausses extensions de navigateur, supprimées en une fois</li><li>Mise en quarantaine réversible</li><li>Extension Safari SecureeTech Protection incluse&nbsp;: anti-pub et liens dangereux</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optimac/optimac-mode-sombre.webp" alt="OptiMac en mode sombre : analyse et protection du Mac" width="1280" height="748" loading="lazy"></div></div>
+</div>
+
+<div class="feat">
+<div class="reveal"><span class="pill">5 · Applications et démarrage</span><h2>Désinstallez <span class="or">vraiment</span>, même les récalcitrants.</h2><p>Tous vos logiciels sont classés du plus gros au plus petit. Désinstallez-en plusieurs d'un coup, résidus compris, ou supprimez de force ceux qui refusent de partir.</p>
+<ul class="ticks"><li>Désinstallation complète, plusieurs logiciels à la fois</li><li>Suppression forcée, y compris les icônes près de l'horloge</li><li>Applications au démarrage désactivées en un clic</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optimac/optimac-outils.webp" alt="Outils d'OptiMac : suppression forcée et maintenance du Mac" width="1280" height="748" loading="lazy"></div></div>
+</div>
+
+<div class="feat rev">
+<div class="reveal"><span class="pill">6 · Santé et réseau</span><h2>Disque, mémoire, Wi-Fi&nbsp;: <span class="or">tout sous contrôle</span>.</h2><p>Un coup d'œil suffit pour savoir si votre disque, votre batterie et votre mémoire vont bien, qui est connecté à votre Wi-Fi et à quelle vitesse va votre connexion.</p>
+<ul class="ticks"><li>État du disque, de la batterie et de la mémoire</li><li>Appareils connectés à votre Wi-Fi</li><li>Test de vitesse et réparation de la connexion</li><li>Maintenance&nbsp;: réparer internet, libérer l'espace purgeable, réindexer Spotlight…</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optimac/optimac-sante.webp" alt="Santé du Mac dans OptiMac : processeur, mémoire, disque" width="1280" height="748" loading="lazy"></div></div>
+</div>
+</div></section>
+
+<section id="tarifs"><div class="wrap">
+<div class="center reveal"><h2>Nos tarifs</h2><p>Le téléchargement et l'analyse sont gratuits. Premium débloque le nettoyage sans limite, la suppression des menaces et l'assistance prioritaire.</p></div>
+<div class="prices four">
+<div class="price glass reveal"><h3>Gratuit</h3><div class="amount">0 €</div><div class="per">à vie</div><ul class="ticks"><li>Analyse complète du Mac</li><li>Nettoyage jusqu'à 500 Mo</li><li>Détection des menaces</li></ul><a class="btn btn-ghost" href="https://github.com/secureetech/optimac/releases/latest/download/OptiMac.dmg" rel="nofollow">Télécharger</a></div>
+<div class="price glass reveal"><h3>Mensuel</h3><div class="amount">13,90 €</div><div class="per">TTC par mois, sans engagement</div><ul class="ticks"><li>Toutes les fonctions Premium</li><li>Résiliable à tout moment</li></ul><a class="btn btn-ghost" href="https://buy.stripe.com/14A28sgml0TScvy1j67AL2C" target="_blank" rel="noopener">Choisir le mensuel</a></div>
+<div class="price glass hot reveal"><span class="tag">Le plus choisi</span><h3>Annuel</h3><div class="amount">99,80 €</div><div class="per">TTC par an, soit 8,32 € par mois</div><ul class="ticks"><li>Toutes les fonctions Premium</li><li>40 % d'économie par rapport au mensuel</li></ul><a class="btn btn-or" href="https://buy.stripe.com/eVq8wQ1rr7ig2UY0f27AL2D" target="_blank" rel="noopener">Choisir l'annuel</a></div>
+<div class="price glass reveal"><h3>2 produits</h3><div class="amount">179,90 €</div><div class="per">TTC par an, 2 licences Premium</div><ul class="ticks"><li>Au choix&nbsp;: OptiMac, OptiPC, OptiPhone, SecureeTech PDF, SecureeTech Recovery</li><li>Ou 2 ordinateurs</li></ul><a class="btn btn-ghost" href="https://buy.stripe.com/5kQ28s3zz320brue5S7AL2E" target="_blank" rel="noopener">Choisir 2 produits</a></div>
+</div>
+<div class="glass reveal" style="margin-top:26px;padding:26px 30px"><h3>Inclus dans Premium, quelle que soit la formule</h3><ul class="ticks" style="columns:2;column-gap:40px"><li>Nettoyage complet, sans limite</li><li>Suppression et quarantaine des menaces</li><li>Réparation des navigateurs en un clic</li><li>Suppression forcée des logiciels récalcitrants</li><li>Nettoyage automatique et maintenance avancée</li><li>Assistance prioritaire SecureeTech</li></ul></div>
+<p class="fine center reveal">Prix TTC. Renouvellement automatique par tacite reconduction, résiliable à tout moment avant l'échéance. Un abonnement par ordinateur. La clé de licence est envoyée par e-mail dès le paiement.</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="safe glass reveal"><div class="ic">🛡️</div><div><h3>Votre sécurité, avant tout</h3><p>Beaucoup de personnes ont déjà été démarchées par de faux techniciens informatiques. Voici ce que nous ne ferons jamais&nbsp;:</p><ul><li>vous demander votre mot de passe&nbsp;;</li><li>vous demander les codes de votre carte bancaire par téléphone&nbsp;;</li><li>vous demander de payer par carte cadeau.</li></ul><p style="margin-top:12px">Si quelqu'un vous appelle au nom d'OptiMac ou de SecureeTech et vous semble suspect, raccrochez et contactez-nous vous-même via notre <a href="https://secureetech.com/contact/">page Contact</a>.</p></div></div>
+</div></section>
+
+<section><div class="wrap" style="max-width:900px">
+<div class="center reveal"><h2>Questions fréquentes</h2></div>
+<details class="glass reveal"><summary>OptiMac est-il vraiment gratuit&nbsp;?</summary><p>Oui. Le téléchargement, l'analyse complète et un premier nettoyage (jusqu'à 500 Mo) sont gratuits, sans limite de temps. Premium ajoute le nettoyage sans limite, la suppression des menaces, la réparation des navigateurs et l'assistance prioritaire.</p></details>
+<details class="glass reveal"><summary>Est-ce que ça marche sur mon Mac&nbsp;?</summary><p>OptiMac fonctionne sur les Mac équipés de macOS 11 Big Sur ou plus récent, avec processeur Intel ou Apple (M1, M2, M3, M4…). Il est pensé aussi pour les Mac un peu anciens.</p></details>
+<details class="glass reveal"><summary>Comment l'installer&nbsp;?</summary><p>Téléchargez le fichier OptiMac.dmg, ouvrez-le et glissez OptiMac dans le dossier Applications. Au premier lancement, OptiMac vous demande une seule fois l'autorisation nécessaire à son fonctionnement. Besoin d'aide&nbsp;? Nos techniciens peuvent l'installer pour vous.</p></details>
+<details class="glass reveal"><summary>Est-ce que ça remplace un antivirus&nbsp;?</summary><p>OptiMac détecte et supprime les adwares, faux optimiseurs et programmes malveillants les plus répandus sur Mac, et complète les protections intégrées à macOS. Il ne les remplace pas.</p></details>
+<details class="glass reveal"><summary>Puis-je résilier quand je veux&nbsp;?</summary><p>Oui, à tout moment et sans frais. Votre abonnement reste actif jusqu'à la fin de la période déjà payée.</p></details>
+<details class="glass reveal"><summary>J'ai aussi un PC Windows, comment faire&nbsp;?</summary><p>Pour Windows, utilisez <a href="/logiciel-optimisation-pc/">OptiPC</a>, le même logiciel pensé pour les PC. La formule «&nbsp;2 produits&nbsp;» couvre un Mac et un PC.</p></details>
+</div></section>
+
+<section><div class="wrap">
+<div class="cta glass reveal"><h2>Redonnez un coup de neuf <span class="or">à votre Mac</span></h2><p>Gratuit, en français, analyse en un clic.</p>
+<div class="actions"><a class="btn btn-or" href="https://github.com/secureetech/optimac/releases/latest/download/OptiMac.dmg" rel="nofollow"><span><small>macOS 11 Big Sur et plus</small><b>Télécharger OptiMac</b></span></a></div>
+<p class="fine">Découvrez aussi <a href="/optiphone/">OptiPhone</a> pour votre iPhone ou Android, et nos <a href="/nos-logiciels/">autres logiciels</a>.</p></div>
+</div></section>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OptiMac","operatingSystem":"macOS 11 et plus","applicationCategory":"UtilitiesApplication","description":"Logiciel de nettoyage, d'optimisation et de protection pour Mac : fichiers inutiles, malwares et adwares, navigateurs détournés, désinstallation forcée, démarrage.","offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR"},{"@type":"Offer","price":"13.90","priceCurrency":"EUR","description":"Premium mensuel"},{"@type":"Offer","price":"99.80","priceCurrency":"EUR","description":"Premium annuel"}],"publisher":{"@type":"Organization","name":"SecureeTech","url":"https://secureetech.com"}}</script>
+<script>(function(){var els=document.querySelectorAll('.stp .reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();</script>
+</div>

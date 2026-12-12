@@ -1,0 +1,200 @@
+<style>.stp{--or:#F06A00;--or2:#FF9A3C;--ink:#1A1230;--mu:#5D5175;--ok:#157A43;--line:rgba(70,40,130,.12);font-family:Inter,"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.55;font-size:17px}
+.stp *{box-sizing:border-box}
+.stp a{color:inherit}
+.stp .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.stp section{padding:72px 0}
+.stp h1,.stp h2,.stp h3{color:var(--ink);letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+.stp h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08}
+.stp h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;font-weight:600}
+.stp h3{font-size:21px;line-height:1.3}
+.stp p{margin:0 0 14px;color:var(--mu)}
+.stp .or{color:var(--or)}
+.stp .eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:14px}
+.stp .pill{display:inline-block;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 20px rgba(240,106,0,.12);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:16px}
+.stp .lead{font-size:20px;color:var(--mu);max-width:560px}
+.stp .center{text-align:center}
+.stp .center p{margin-left:auto;margin-right:auto;max-width:720px}
+.stp .glass{background:linear-gradient(155deg,rgba(255,255,255,.82),rgba(255,255,255,.55));border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 50px rgba(70,40,130,.10),inset 0 1px 0 #fff;border-radius:26px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.stp .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;font-weight:800;font-size:17px;text-decoration:none!important;transition:transform .2s,box-shadow .2s}
+.stp .btn:hover{transform:translateY(-2px)}
+.stp .btn-or{background:linear-gradient(135deg,var(--or2),var(--or));color:#fff!important;box-shadow:0 12px 30px rgba(240,106,0,.35)}
+.stp .btn-dark{background:#14101f;color:#fff!important;box-shadow:0 12px 30px rgba(20,16,31,.25)}
+.stp .btn-ghost{background:rgba(255,255,255,.85);color:var(--ink)!important;border:1px solid rgba(70,40,130,.12)}
+.stp .btn small{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1.1}
+.stp .btn b{display:block;font-size:18px;line-height:1.15}
+.stp .btn svg{width:26px;height:26px;flex:none}
+.stp .actions{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 18px}
+.stp .trust{display:flex;flex-wrap:wrap;gap:10px 20px;list-style:none;padding:0;margin:0;font-size:15px;color:var(--mu)}
+.stp .trust li:before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(240,106,0,.12);color:var(--or);font-weight:800;font-size:12px;margin-right:8px}
+.stp .hero{padding:56px 0 40px}
+.stp .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.stp .phones{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:520px}
+.stp .phone{width:250px;border-radius:38px;padding:10px;background:#14101f;box-shadow:0 30px 70px rgba(20,16,31,.35);position:relative}
+.stp .phone img{display:block;width:100%;border-radius:30px}
+.stp .phones .phone:first-child{transform:rotate(-6deg) translateX(30px);z-index:1;opacity:.96}
+.stp .phones .phone:last-child{transform:rotate(4deg) translateX(-30px) translateY(-24px);z-index:2}
+.stp .mac{border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(20,16,31,.22);border:1px solid rgba(255,255,255,.9);background:#fff}
+.stp .mac img{display:block;width:100%;height:auto}
+.stp .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.stp .card{padding:28px}
+.stp .card .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--or2),var(--or));color:#fff;font-size:24px;margin-bottom:16px;box-shadow:0 8px 20px rgba(240,106,0,.3)}
+.stp .card p{margin:0;font-size:16px}
+.stp .feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:46px 0}
+.stp .feat.rev .feat-media{order:-1}
+.stp .feat-media{display:flex;justify-content:center}
+.stp .feat-media .phone{width:270px}
+.stp .ticks{list-style:none;padding:0;margin:18px 0 0}
+.stp .ticks li{position:relative;padding:6px 0 6px 34px;color:var(--ink);font-size:16.5px}
+.stp .ticks li:before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:7px;background:rgba(240,106,0,.14);color:var(--or);display:grid;place-items:center;font-weight:800;font-size:12px}
+.stp .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(21,122,67,.12);color:var(--ok);margin-left:8px;vertical-align:middle}
+.stp table{width:100%;border-collapse:collapse;font-size:16px}
+.stp .tbl{padding:8px 0;overflow:auto}
+.stp th,.stp td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.stp th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.stp td.c,.stp th.c{text-align:center}
+.stp td .y{color:var(--ok);font-weight:800}
+.stp .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;align-items:stretch}
+.stp .prices.four{grid-template-columns:repeat(4,1fr)}
+.stp .price{padding:30px 26px;display:flex;flex-direction:column;position:relative}
+.stp .price.hot{border:2px solid rgba(240,106,0,.55);box-shadow:0 24px 60px rgba(240,106,0,.18)}
+.stp .price .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--or2),var(--or));color:#fff;font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.stp .price h3{margin-bottom:6px}
+.stp .amount{font-size:42px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+.stp .per{font-size:14px;color:var(--mu);margin-bottom:14px}
+.stp .price .ticks{flex:1;margin-bottom:22px}
+.stp .price .btn{width:100%}
+.stp .fine{font-size:13px;color:var(--mu);margin-top:12px}
+.stp .safe{padding:34px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+.stp .safe .ic{font-size:40px}
+.stp .safe ul{margin:10px 0 0;padding-left:20px;color:var(--ink)}
+.stp details{padding:20px 24px;margin-bottom:12px}
+.stp summary{cursor:pointer;font-weight:700;font-size:18px;color:var(--ink);list-style:none}
+.stp summary::-webkit-details-marker{display:none}
+.stp summary:after{content:"+";float:right;color:var(--or);font-weight:800}
+.stp details[open] summary:after{content:"–"}
+.stp details p{margin:12px 0 0}
+.stp .cta{padding:48px;text-align:center}
+.stp .cta .actions{justify-content:center}
+.stp .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.stp .reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.stp .reveal{opacity:1;transform:none}}
+@media (max-width:900px){.stp .hero-grid,.stp .feat{grid-template-columns:1fr;gap:30px}.stp .feat.rev .feat-media{order:0}.stp .cards,.stp .prices,.stp .prices.four{grid-template-columns:1fr}.stp .phones{min-height:420px}.stp .phone{width:200px}.stp .feat-media .phone{width:230px}.stp section{padding:48px 0}.stp .safe{grid-template-columns:1fr}}
+</style>
+<div class="stp">
+<main id="contenu">
+<section class="hero"><div class="wrap hero-grid">
+<div class="reveal">
+<span class="eyebrow">Application gratuite pour iPhone et Android</span>
+<h1>Téléphone plein, démarchage, SMS d'arnaque&nbsp;? <span class="or">OptiPhone</span> s'en occupe.</h1>
+<p class="lead">Libérez de la place en triant vos photos d'un simple glissement, bloquez les appels de démarchage et vérifiez un SMS douteux avant de cliquer. Simple, clair, en français.</p>
+<div class="actions">
+<a class="btn btn-dark" href="https://apps.apple.com/app/id6846027541" target="_blank" rel="noopener"><span><small>Télécharger pour iPhone</small><b>App Store</b></span></a>
+<a class="btn btn-or" href="https://play.google.com/store/apps/details?id=com.secureetech.optiphone" target="_blank" rel="noopener"><span><small>Télécharger pour Android</small><b>Google Play</b></span></a>
+</div>
+<ul class="trust"><li>iPhone (iOS 16 et plus)</li><li>Android 8 et plus</li><li>100 % en français</li><li>Vos données restent sur le téléphone</li></ul>
+</div>
+<div class="phones reveal">
+<div class="phone"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optiphone/optiphone-accueil.webp" alt="Écran d'accueil d'OptiPhone : analyse du téléphone, nettoyage, protection, démarchage et anti-pub" width="540" height="1080" loading="eager"></div>
+<div class="phone"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optiphone/optiphone-tri-photo.webp" alt="Tri Photo d'OptiPhone : glisser une photo à gauche pour la supprimer" width="540" height="1080" loading="eager"></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="center reveal"><h2>Pourquoi votre téléphone vous complique la vie</h2><p>Ce n'est pas de votre faute. Voici les trois soucis que nous rencontrons le plus souvent chez nos clients.</p></div>
+<div class="cards">
+<div class="card glass reveal"><div class="ic">📸</div><h3>Le stockage est plein</h3><p>Photos en double, captures d'écran, vidéos reçues sur WhatsApp : en quelques mois, elles prennent des gigaoctets sans qu'on s'en rende compte.</p></div>
+<div class="card glass reveal"><div class="ic">📵</div><h3>Le démarchage n'arrête pas</h3><p>Isolation, compte personnel de formation, énergie… Les appels commerciaux tombent à toute heure, souvent depuis des numéros masqués.</p></div>
+<div class="card glass reveal"><div class="ic">⚠️</div><h3>Les arnaques par SMS se multiplient</h3><p>Colis bloqué, amende à payer, faux conseiller bancaire : les faux messages imitent très bien les vrais.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="center reveal"><span class="pill">Ce que fait OptiPhone</span><h2>Un téléphone <span class="or">propre et protégé</span>, sans y penser</h2><p>De gros boutons, des explications simples, et rien n'est jamais supprimé sans votre accord.</p></div>
+
+<div class="feat">
+<div class="reveal"><span class="pill">1 · Tri Photo</span><h2>Triez vos photos <span class="or">d'un simple glissement</span>.</h2><p>Vos photos défilent une par une&nbsp;: glissez à gauche pour supprimer, à droite pour garder. C'est rapide, et même plutôt amusant.</p>
+<ul class="ticks"><li>Piles toutes prêtes&nbsp;: photos presque identiques, floues, captures d'écran, vidéos</li><li>Mode « Cocher » pour sélectionner plusieurs photos d'un coup</li><li>Bouton « Annuler » si vous changez d'avis</li><li>Corbeille de 30 jours&nbsp;: une photo supprimée par erreur se récupère</li></ul></div>
+<div class="feat-media reveal"><div class="phone"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optiphone/optiphone-tri-photo.webp" alt="Tri Photo OptiPhone : photo glissée vers Supprimer" width="540" height="1080" loading="lazy"></div></div>
+</div>
+
+<div class="feat rev">
+<div class="reveal"><span class="pill">2 · Analyse et nettoyage</span><h2>Voyez en un coup d'œil <span class="or">ce qui prend la place</span>.</h2><p>Une seule analyse vérifie tout votre téléphone et vous donne un score clair. Ensuite, vous nettoyez ce que vous voulez, catégorie par catégorie.</p>
+<ul class="ticks"><li>Photos en double, l'originale est toujours gardée</li><li>Vidéos lourdes, gros fichiers et fichiers WhatsApp (photos, vidéos, vocaux)</li><li>Contacts en double ou sans numéro, supprimés en les cochant</li><li>Scanner de documents&nbsp;: une facture ou un courrier devient un PDF propre</li></ul></div>
+<div class="feat-media reveal"><div class="phone"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optiphone/optiphone-accueil.webp" alt="Analyse du téléphone avec score dans OptiPhone" width="540" height="1080" loading="lazy"></div></div>
+</div>
+
+<div class="feat">
+<div class="reveal"><span class="pill">3 · Protection</span><h2>Les applis à risque <span class="or">repérées</span>.</h2><p>OptiPhone vérifie les applications installées et les réglages importants du téléphone, et vous montre quoi corriger avec un bouton pour le faire.</p>
+<ul class="ticks"><li>Applis installées hors du Play Store ou qui demandent des accès sensibles <span class="badge">Android</span></li><li>Alerte quand une appli à risque vient d'être installée <span class="badge">Android</span></li><li>Verrouillage de l'écran, mises à jour de sécurité, Wi-Fi non sécurisé</li><li>Fuites de mots de passe, vérifiées sans jamais envoyer le mot de passe</li></ul></div>
+<div class="feat-media reveal"><div class="phone"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optiphone/optiphone-protection.webp" alt="Écran Protection d'OptiPhone : antivirus et arnaques" width="540" height="1080" loading="lazy"></div></div>
+</div>
+
+<div class="feat rev">
+<div class="reveal"><span class="pill">4 · Stop démarchage</span><h2>Le téléphone <span class="or">ne sonne plus</span> pour eux.</h2><p>Sur Android, OptiPhone bloque automatiquement les numéros réservés au démarchage, et si vous le voulez les numéros masqués ou inconnus. Sur iPhone, vous bloquez les numéros qui vous dérangent.</p>
+<ul class="ticks"><li>Tranches officielles réservées au démarchage bloquées automatiquement <span class="badge">Android</span></li><li>Numéros masqués ou hors contacts, selon vos choix <span class="badge">Android</span></li><li>Liste de numéros bloqués à votre main <span class="badge">iPhone et Android</span></li><li>« Signaler comme démarchage » après un appel inconnu</li></ul></div>
+<div class="feat-media reveal"><div class="phone"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optiphone/optiphone-demarchage.webp" alt="Blocage du démarchage téléphonique dans OptiPhone" width="540" height="1080" loading="lazy"></div></div>
+</div>
+
+<div class="feat">
+<div class="reveal"><span class="pill">5 · Arnaques</span><h2>Un SMS douteux&nbsp;? <span class="or">Vérifiez-le</span> avant de cliquer.</h2><p>Partagez le message vers OptiPhone ou collez-le&nbsp;: en une seconde, vous savez s'il ressemble à une arnaque, et pourquoi.</p>
+<ul class="ticks"><li>Faux colis, fausse amende, faux conseiller bancaire</li><li>Liens douteux repérés avant de les ouvrir</li><li>Vérification d'un numéro avant de rappeler</li><li>Des conseils simples sur ce qu'il faut faire</li></ul></div>
+<div class="feat-media reveal"><div class="phone"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optiphone/optiphone-sms.webp" alt="Vérification d'un SMS d'arnaque au colis dans OptiPhone" width="540" height="1080" loading="lazy"></div></div>
+</div>
+
+<div class="feat rev">
+<div class="reveal"><span class="pill">6 · Anti-pub et cookies</span><h2>Des pages web <span class="or">plus propres</span> et plus rapides.</h2><p>Les publicités, les pisteurs et les bannières de cookies disparaissent des sites que vous visitez. Le filtrage se fait sur le téléphone&nbsp;: OptiPhone ne voit pas les sites que vous consultez.</p>
+<ul class="ticks"><li>Dans Safari <span class="badge">iPhone</span></li><li>Dans Samsung Internet <span class="badge">Android</span></li><li>Activation guidée en trois étapes</li></ul></div>
+<div class="feat-media reveal"><div class="phone"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@1f664ea/optiphone/optiphone-antipub.webp" alt="Anti-pub et anti-cookies d'OptiPhone" width="540" height="1080" loading="lazy"></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="center reveal"><h2>Gratuit ou Premium&nbsp;: ce qui change</h2><p>La version gratuite analyse tout votre téléphone et vous permet de découvrir chaque fonction. Premium débloque tout, sans limite.</p></div>
+<div class="glass tbl reveal" style="margin-top:28px"><table>
+<thead><tr><th>Fonction</th><th class="c">Gratuit</th><th class="c">Premium</th></tr></thead>
+<tbody>
+<tr><td>Analyse complète du téléphone avec score</td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td></tr>
+<tr><td>Tri Photo, doublons, vidéos, fichiers WhatsApp</td><td class="c">40 % offerts</td><td class="c">Illimité</td></tr>
+<tr><td>Contrôle des réglages de sécurité</td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td></tr>
+<tr><td>Vérification d'un SMS, d'un lien ou d'un numéro</td><td class="c">3 essais</td><td class="c">Illimitée</td></tr>
+<tr><td>Blocage automatique du démarchage</td><td class="c">–</td><td class="c"><span class="y">✓</span></td></tr>
+<tr><td>Anti-pub et anti-cookies</td><td class="c">–</td><td class="c"><span class="y">✓</span></td></tr>
+<tr><td>Fuites de mots de passe</td><td class="c">–</td><td class="c"><span class="y">✓</span></td></tr>
+<tr><td>Scanner de documents en PDF</td><td class="c">3 scans</td><td class="c">Illimité</td></tr>
+</tbody></table></div>
+
+<div class="prices">
+<div class="price glass reveal"><h3>Gratuit</h3><div class="amount">0 €</div><div class="per">à vie</div><ul class="ticks"><li>Analyse complète</li><li>Découverte de toutes les fonctions</li><li>Aucune carte bancaire</li></ul><a class="btn btn-ghost" href="#telecharger">Télécharger</a></div>
+<div class="price glass hot reveal"><span class="tag">3 jours d'essai gratuit</span><h3>Premium mensuel</h3><div class="amount">6,99 €</div><div class="per">TTC par mois, sans engagement</div><ul class="ticks"><li>Toutes les fonctions, sans limite</li><li>3 jours gratuits pour les nouveaux abonnés</li><li>Résiliable à tout moment dans l'App Store ou Google Play</li></ul><a class="btn btn-or" href="#telecharger">Essayer gratuitement</a></div>
+<div class="price glass reveal"><h3>Premium annuel</h3><div class="amount">49,99 €</div><div class="per">TTC par an, soit 4,17 € par mois</div><ul class="ticks"><li>Toutes les fonctions, sans limite</li><li>Le plus économique</li><li>Résiliable à tout moment</li></ul><a class="btn btn-ghost" href="#telecharger">Choisir l'annuel</a></div>
+</div>
+<p class="fine center reveal">L'abonnement se prend dans l'application, avec votre compte Apple ou Google. Il se renouvelle automatiquement sauf résiliation avant la fin de la période. Pendant l'essai gratuit, vous ne payez rien si vous résiliez avant la fin des 3 jours. Vous êtes déjà client d'une formule d'assistance SecureeTech&nbsp;? Premium est inclus&nbsp;: saisissez votre clé dans « J'ai déjà une clé SecureeTech ».</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="safe glass reveal"><div class="ic">🛡️</div><div><h3>Votre vie privée, avant tout</h3><p>Vos photos, vos contacts, vos appels et vos documents sont analysés uniquement sur votre téléphone. Ils ne sont jamais envoyés à SecureeTech ni à personne d'autre. Pas de publicité, pas de pistage.</p>
+<p style="margin-top:14px"><b style="color:var(--ink)">Ce que nous ne ferons jamais&nbsp;:</b></p><ul><li>vous demander votre mot de passe ou les codes de votre carte bancaire&nbsp;;</li><li>vous demander de payer par carte cadeau&nbsp;;</li><li>vous appeler pour vous dire que votre téléphone est infecté.</li></ul><p style="margin-top:12px">Un doute sur un appel au nom de SecureeTech&nbsp;? Raccrochez et contactez-nous vous-même via notre <a href="/contact/">page Contact</a>.</p></div></div>
+</div></section>
+
+<section><div class="wrap" style="max-width:900px">
+<div class="center reveal"><h2>Questions fréquentes</h2></div>
+<details class="glass reveal"><summary>OptiPhone est-il vraiment gratuit&nbsp;?</summary><p>Oui. Le téléchargement et l'analyse sont gratuits, sans limite de temps. La version gratuite vous fait découvrir toutes les fonctions&nbsp;; Premium les débloque sans limite.</p></details>
+<details class="glass reveal"><summary>Comment fonctionne l'essai gratuit de 3 jours&nbsp;?</summary><p>Il est proposé aux nouveaux abonnés du Premium mensuel. Vous profitez de tout pendant 3 jours sans payer. Si vous ne résiliez pas avant la fin de l'essai, l'abonnement de 6,99 € par mois démarre automatiquement. La résiliation se fait en deux clics dans les réglages de votre compte Apple ou dans Google Play.</p></details>
+<details class="glass reveal"><summary>Est-ce que ça marche sur mon téléphone&nbsp;?</summary><p>OptiPhone fonctionne sur iPhone avec iOS 16 ou plus récent, et sur les téléphones Android 8 ou plus récents (Samsung, Xiaomi, Oppo, Google Pixel…). Certaines fonctions, comme le blocage automatique du démarchage ou l'analyse des applis, ne sont possibles que sur Android.</p></details>
+<details class="glass reveal"><summary>Est-ce que je risque de supprimer des photos importantes&nbsp;?</summary><p>Non. OptiPhone ne supprime rien sans votre accord, et les photos et vidéos supprimées vont d'abord dans la corbeille, où elles restent récupérables 30 jours.</p></details>
+<details class="glass reveal"><summary>OptiPhone remplace-t-il un antivirus&nbsp;?</summary><p>OptiPhone repère les applications à risque, les réglages dangereux et les arnaques, et complète les protections déjà intégrées à votre téléphone. Il ne les remplace pas.</p></details>
+<details class="glass reveal"><summary>Je suis client SecureeTech, dois-je payer l'abonnement&nbsp;?</summary><p>Non&nbsp;: si votre formule d'assistance SecureeTech inclut OptiPhone, vous avez reçu une clé. Dans l'application, touchez « J'ai déjà une clé SecureeTech » et saisissez-la.</p></details>
+</div></section>
+
+<section id="telecharger"><div class="wrap">
+<div class="cta glass reveal"><h2>Libérez votre téléphone <span class="or">dès aujourd'hui</span></h2><p>Gratuit, en français, sans publicité.</p>
+<div class="actions">
+<a class="btn btn-dark" href="https://apps.apple.com/app/id6846027541" target="_blank" rel="noopener"><span><small>Télécharger pour iPhone</small><b>App Store</b></span></a>
+<a class="btn btn-or" href="https://play.google.com/store/apps/details?id=com.secureetech.optiphone" target="_blank" rel="noopener"><span><small>Télécharger pour Android</small><b>Google Play</b></span></a>
+</div>
+<p class="fine">Conditions et confidentialité&nbsp;: <a href="/optiphone-iphone-conditions-confidentialite/">iPhone</a> · <a href="/optiphone-android-conditions-confidentialite/">Android</a></p></div>
+</div></section>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OptiPhone by SecureeTech","operatingSystem":"iOS 16, Android 8","applicationCategory":"UtilitiesApplication","description":"Application de nettoyage et de protection pour iPhone et Android : Tri Photo, doublons, fichiers WhatsApp, blocage du démarchage, vérification des SMS d'arnaque, anti-pub.","offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR"},{"@type":"Offer","price":"6.99","priceCurrency":"EUR","description":"Premium mensuel, 3 jours d'essai gratuit"},{"@type":"Offer","price":"49.99","priceCurrency":"EUR","description":"Premium annuel"}],"publisher":{"@type":"Organization","name":"SecureeTech","url":"https://secureetech.com"}}</script>
+<script>(function(){var els=document.querySelectorAll('.stp .reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();</script>
+</div>
