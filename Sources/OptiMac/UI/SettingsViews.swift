@@ -501,7 +501,7 @@ struct SupportSheet: View {
                 field("Votre e-mail", $email)
                 Muted("Votre âge", size: 11.5)
                 HStack(spacing: 6) { ForEach(ages, id: \.0) { a in pill(a.1, on: age == a.0) { age = a.0 } } }
-                if senior { field("Votre téléphone, un technicien vous rappelle", $phone) }
+                if senior { field("Votre numéro de téléphone", $phone) }
                 Muted("Sujet", size: 11.5)
                 ForEach(0..<subjects.count, id: \.self) { r in
                     HStack(spacing: 6) { ForEach(subjects[r], id: \.0) { s in pill(s.1, on: subject == s.0) { subject = s.0 } } }
