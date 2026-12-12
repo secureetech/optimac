@@ -1,0 +1,213 @@
+<style>.stp{--or:#F06A00;--or2:#FF9A3C;--ink:#1A1230;--mu:#5D5175;--ok:#157A43;--line:rgba(70,40,130,.12);font-family:Inter,"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.55;font-size:17px}
+.stp *{box-sizing:border-box}
+.stp a{color:inherit}
+.stp .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.stp section{padding:72px 0}
+.stp h1,.stp h2,.stp h3{color:var(--ink);letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+.stp h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08}
+.stp h2{font-size:clamp(28px,3.4vw,40px);line-height:1.15;font-weight:600}
+.stp h3{font-size:21px;line-height:1.3}
+.stp p{margin:0 0 14px;color:var(--mu)}
+.stp .or{color:var(--or)}
+.stp .eyebrow{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:14px}
+.stp .pill{display:inline-block;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.9);box-shadow:0 6px 20px rgba(240,106,0,.12);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--or);margin-bottom:16px}
+.stp .lead{font-size:20px;color:var(--mu);max-width:560px}
+.stp .center{text-align:center}
+.stp .center p{margin-left:auto;margin-right:auto;max-width:720px}
+.stp .glass{background:linear-gradient(155deg,rgba(255,255,255,.82),rgba(255,255,255,.55));border:1px solid rgba(255,255,255,.9);box-shadow:0 18px 50px rgba(70,40,130,.10),inset 0 1px 0 #fff;border-radius:26px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.stp .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:16px;font-weight:800;font-size:17px;text-decoration:none!important;transition:transform .2s,box-shadow .2s}
+.stp .btn:hover{transform:translateY(-2px)}
+.stp .btn-or{background:linear-gradient(135deg,var(--or2),var(--or));color:#fff!important;box-shadow:0 12px 30px rgba(240,106,0,.35)}
+.stp .btn-dark{background:#14101f;color:#fff!important;box-shadow:0 12px 30px rgba(20,16,31,.25)}
+.stp .btn-ghost{background:rgba(255,255,255,.85);color:var(--ink)!important;border:1px solid rgba(70,40,130,.12)}
+.stp .btn small{display:block;font-size:11px;font-weight:600;opacity:.8;line-height:1.1}
+.stp .btn b{display:block;font-size:18px;line-height:1.15}
+.stp .btn svg{width:26px;height:26px;flex:none}
+.stp .actions{display:flex;flex-wrap:wrap;gap:14px;margin:26px 0 18px}
+.stp .trust{display:flex;flex-wrap:wrap;gap:10px 20px;list-style:none;padding:0;margin:0;font-size:15px;color:var(--mu)}
+.stp .trust li:before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(240,106,0,.12);color:var(--or);font-weight:800;font-size:12px;margin-right:8px}
+.stp .hero{padding:56px 0 40px}
+.stp .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.stp .phones{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:520px}
+.stp .phone{width:250px;border-radius:38px;padding:10px;background:#14101f;box-shadow:0 30px 70px rgba(20,16,31,.35);position:relative}
+.stp .phone img{display:block;width:100%;border-radius:30px}
+.stp .phones .phone:first-child{transform:rotate(-6deg) translateX(30px);z-index:1;opacity:.96}
+.stp .phones .phone:last-child{transform:rotate(4deg) translateX(-30px) translateY(-24px);z-index:2}
+.stp .mac{border-radius:18px;overflow:hidden;box-shadow:0 30px 70px rgba(20,16,31,.22);border:1px solid rgba(255,255,255,.9);background:#fff}
+.stp .mac img{display:block;width:100%;height:auto}
+.stp .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+.stp .card{padding:28px}
+.stp .card .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--or2),var(--or));color:#fff;font-size:24px;margin-bottom:16px;box-shadow:0 8px 20px rgba(240,106,0,.3)}
+.stp .card p{margin:0;font-size:16px}
+.stp .feat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;padding:46px 0}
+.stp .feat.rev .feat-media{order:-1}
+.stp .feat-media{display:flex;justify-content:center}
+.stp .feat-media .phone{width:270px}
+.stp .ticks{list-style:none;padding:0;margin:18px 0 0}
+.stp .ticks li{position:relative;padding:6px 0 6px 34px;color:var(--ink);font-size:16.5px}
+.stp .ticks li:before{content:"✓";position:absolute;left:0;top:8px;width:22px;height:22px;border-radius:7px;background:rgba(240,106,0,.14);color:var(--or);display:grid;place-items:center;font-weight:800;font-size:12px}
+.stp .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(21,122,67,.12);color:var(--ok);margin-left:8px;vertical-align:middle}
+.stp table{width:100%;border-collapse:collapse;font-size:16px}
+.stp .tbl{padding:8px 0;overflow:auto}
+.stp th,.stp td{padding:14px 18px;text-align:left;border-bottom:1px solid var(--line)}
+.stp th{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.stp td.c,.stp th.c{text-align:center}
+.stp td .y{color:var(--ok);font-weight:800}
+.stp .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px;align-items:stretch}
+.stp .prices.four{grid-template-columns:repeat(4,1fr)}
+.stp .prices.two{grid-template-columns:repeat(2,1fr);max-width:820px;margin-left:auto;margin-right:auto}
+.stp .price{padding:30px 26px;display:flex;flex-direction:column;position:relative}
+.stp .price.hot{border:2px solid rgba(240,106,0,.55);box-shadow:0 24px 60px rgba(240,106,0,.18)}
+.stp .price .tag:not(#lg0):not(#lg1){position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--or2),var(--or))!important;color:#fff!important;-webkit-text-fill-color:#fff!important;box-shadow:0 8px 18px -10px rgba(240,120,0,.8);font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;white-space:nowrap}
+.stp .price h3{margin-bottom:6px}
+.stp .amount{font-size:42px;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1.1}
+.stp .per{font-size:14px;color:var(--mu);margin-bottom:14px}
+.stp .price .ticks{flex:1;margin-bottom:22px}
+.stp .price .btn{width:100%}
+.stp .fine{font-size:13px;color:var(--mu);margin-top:12px}
+.stp .safe{padding:34px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
+.stp .safe .ic{font-size:40px}
+.stp .safe ul{margin:10px 0 0;padding-left:20px;color:var(--ink)}
+.stp details{padding:20px 24px;margin-bottom:12px}
+.stp summary{cursor:pointer;font-weight:700;font-size:18px;color:var(--ink);list-style:none}
+.stp summary::-webkit-details-marker{display:none}
+.stp summary:after{content:"+";float:right;color:var(--or);font-weight:800}
+.stp details[open] summary:after{content:"–"}
+.stp details p{margin:12px 0 0}
+.stp .cta{padding:48px;text-align:center}
+.stp .cta .actions{justify-content:center}
+.stp .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.stp .reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.stp .reveal{opacity:1;transform:none}}
+@media (max-width:900px){.stp .hero-grid,.stp .feat{grid-template-columns:1fr;gap:30px}.stp .feat.rev .feat-media{order:0}.stp .cards,.stp .prices,.stp .prices.four,.stp .prices.two{grid-template-columns:1fr}.stp .phones{min-height:420px}.stp .phone{width:200px}.stp .feat-media .phone{width:230px}.stp section{padding:48px 0}.stp .safe{grid-template-columns:1fr}}
+
+.stp .vframe{max-width:960px;margin:34px auto 0;border-radius:24px;overflow:hidden;background:#0b1a33;box-shadow:0 30px 70px -30px rgba(11,27,63,.55);border:1px solid rgba(255,255,255,.6)}
+.stp .vframe video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0b1a33}
+</style>
+<div class="stp">
+<main id="contenu">
+<section class="hero"><div class="wrap hero-grid">
+<div class="reveal">
+<span class="eyebrow">Logiciel d'optimisation PC gratuit pour Windows</span>
+<h1>PC lent ou plein&nbsp;? Rendez-le <span class="or">rapide et protégé</span> en un clic.</h1>
+<p class="lead">OptiPC nettoie, accélère et protège votre ordinateur&nbsp;: fichiers inutiles, doublons, programmes au démarrage, logiciels récalcitrants et navigateurs détournés.</p>
+<div class="actions">
+<a class="btn btn-or" href="https://api.secureetech.com/v1/optipc/download" rel="nofollow"><span><small>Gratuit · Windows 10 et 11</small><b>Télécharger OptiPC</b></span></a>
+<a class="btn btn-ghost" href="#tarifs">Premium 49,90 €/an</a>
+</div>
+<ul class="trust"><li>5 jours de Premium offerts</li><li>100 % en français</li><li>Logiciel signé numériquement</li></ul>
+</div>
+<div class="reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@8030935/optipc/optipc-resultats.webp" alt="OptiPC, logiciel d'optimisation PC : résultat de l'analyse avec score de santé et bouton Booster mon PC" width="1280" height="800" loading="eager"></div></div>
+</div></section>
+
+<!--VIDEO-->
+
+<section><div class="wrap">
+<div class="center reveal"><h2>Pourquoi votre ordinateur ralentit avec le temps</h2><p>Ce n'est pas une fatalité, et ce n'est pas de votre faute. Voici les trois raisons les plus fréquentes.</p></div>
+<div class="cards">
+<div class="card glass reveal"><div class="ic">📁</div><h3>Des fichiers s'accumulent</h3><p>Chaque navigation, chaque mise à jour, chaque photo ouverte laisse des fichiers derrière elle. Avec les années, ils remplissent le disque et ralentissent le PC.</p></div>
+<div class="card glass reveal"><div class="ic">🚀</div><h3>Trop de programmes au démarrage</h3><p>Des logiciels se lancent avec Windows sans que vous l'ayez demandé et occupent la mémoire en permanence.</p></div>
+<div class="card glass reveal"><div class="ic">🧩</div><h3>Des logiciels indésirables</h3><p>En installant un programme, on accepte parfois sans le voir un autre logiciel, qui change votre moteur de recherche ou reste actif en arrière-plan.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="center reveal"><span class="pill">Ce que fait OptiPC</span><h2>Un logiciel d'optimisation PC <span class="or">simple et complet</span></h2><p>Un grand bouton pour tout analyser, un bouton pour tout corriger, et des outils clairs pour garder la main sur votre ordinateur.</p></div>
+
+<div class="feat">
+<div class="reveal"><span class="pill">1 · Analyse complète</span><h2>Tout votre PC <span class="or">vérifié</span> en une minute.</h2><p>Un seul bouton «&nbsp;Analyser&nbsp;»&nbsp;: OptiPC vérifie votre ordinateur de fond en comble, étape par étape, sous vos yeux.</p>
+<ul class="ticks"><li>Fichiers inutiles, caches et corbeille</li><li>Doublons, dossiers et fichiers vides</li><li>Programmes qui ralentissent le démarrage</li><li>Antivirus, pare-feu, santé des disques et navigateurs</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@8030935/optipc/optipc-accueil.webp" alt="Écran d'accueil d'OptiPC avec le bouton Analyser" width="1280" height="800" loading="lazy"></div></div>
+</div>
+
+<div class="feat rev">
+<div class="reveal"><span class="pill">2 · Booster mon PC</span><h2>Vous voyez <span class="or">ce que vous gagnez</span>, puis un clic suffit.</h2><p>OptiPC affiche l'espace récupérable et un score de santé sur 100. Le bouton «&nbsp;Booster mon PC&nbsp;» nettoie, optimise et sécurise tout d'un coup.</p>
+<ul class="ticks"><li>Espace récupérable affiché en Go</li><li>Score de santé du PC sur 100</li><li>Point de restauration créé avant toute modification&nbsp;: vous pouvez toujours revenir en arrière</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@8030935/optipc/optipc-pleine-forme.webp" alt="OptiPC après optimisation : votre PC est en pleine forme" width="1280" height="800" loading="lazy"></div></div>
+</div>
+
+<div class="feat">
+<div class="reveal"><span class="pill">3 · Espace disque</span><h2>Doublons, gros fichiers&nbsp;: <span class="or">des gigaoctets libérés</span>.</h2><p>Voyez enfin ce qui remplit votre disque, classé par catégorie, et libérez de la place en toute sérénité.</p>
+<ul class="ticks"><li>Fichiers en double repérés automatiquement</li><li>Gros fichiers et vieux téléchargements oubliés</li><li>Dossiers et fichiers vides</li><li>Rien n'est supprimé sans votre accord&nbsp;: tout passe par la Corbeille</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@8030935/optipc/optipc-espace-disque.webp" alt="Espace disque dans OptiPC : doublons, gros fichiers et vieux téléchargements" width="1280" height="800" loading="lazy"></div></div>
+</div>
+
+<div class="feat rev">
+<div class="reveal"><span class="pill">4 · Applications</span><h2>Désinstallez ou <span class="or">supprimez de force</span>.</h2><p>Tous vos logiciels au même endroit. Désinstallez proprement, résidus compris, ou supprimez de force ceux qui refusent de partir.</p>
+<ul class="ticks"><li>Désinstallation propre, plusieurs logiciels à la fois</li><li>Suppression forcée, aussi par clic droit sur un fichier</li><li>Logiciels du fabricant repérés, composants Windows protégés</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@8030935/optipc/optipc-applications.webp" alt="Applications dans OptiPC : désinstaller ou supprimer de force" width="1280" height="800" loading="lazy"></div></div>
+</div>
+
+<div class="feat">
+<div class="reveal"><span class="pill">5 · Démarrage</span><h2>Un PC qui <span class="or">démarre plus vite</span>.</h2><p>OptiPC repère les programmes inutiles qui se lancent avec Windows et les désactive en un clic, sans toucher à l'essentiel.</p>
+<ul class="ticks"><li>Programmes inutiles signalés clairement</li><li>Désactivation en un clic, réactivation tout aussi simple</li><li>Temps de démarrage suivi dans le temps</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@8030935/optipc/optipc-demarrage.webp" alt="Programmes au démarrage de Windows dans OptiPC" width="1280" height="800" loading="lazy"></div></div>
+</div>
+
+<div class="feat rev">
+<div class="reveal"><span class="pill">6 · Protection</span><h2>Navigateurs détournés&nbsp;? <span class="or">Réparés en un clic.</span></h2><p>Votre page d'accueil ou votre moteur de recherche change tout seul dans Chrome, Edge ou Firefox&nbsp;? Vous voyez «&nbsp;Géré par votre organisation&nbsp;»&nbsp;? OptiPC le détecte et le répare.</p>
+<ul class="ticks"><li>Page d'accueil, moteur de recherche et extensions imposées détectés</li><li>Analyse anti-spyware et logiciels indésirables, avec quarantaine</li><li>Antivirus, pare-feu et protections Windows vérifiés</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@8030935/optipc/optipc-protection.webp" alt="Protection dans OptiPC : réparation des navigateurs détournés" width="1280" height="800" loading="lazy"></div></div>
+</div>
+
+<div class="feat">
+<div class="reveal"><span class="pill">7 · Santé et réseau</span><h2>Disques, batterie, Wi-Fi&nbsp;: <span class="or">tout sous contrôle</span>.</h2><p>Un coup d'œil suffit pour savoir si vos disques et votre batterie vont bien, et qui est connecté à votre Wi-Fi.</p>
+<ul class="ticks"><li>État et température des disques, usure de la batterie</li><li>Appareils connectés à votre Wi-Fi, alerte si un inconnu apparaît</li><li>Processeur, mémoire et carte graphique en direct</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@8030935/optipc/optipc-sante.webp" alt="Santé du PC dans OptiPC : disques et batterie" width="1280" height="800" loading="lazy"></div></div>
+</div>
+
+<div class="feat rev">
+<div class="reveal"><span class="pill">8 · Outils</span><h2>Des outils <span class="or">pour aller plus loin</span>.</h2><p>Pour ceux qui veulent plus de contrôle, tout est rangé dans Outils, avec des explications simples.</p>
+<ul class="ticks"><li>Suppression forcée et broyeur de fichiers</li><li>Réparations de Windows et de la connexion internet</li><li>Optimisations de Windows, points de restauration, mises à jour</li><li>Nettoyage automatique tous les mois (Premium)</li></ul></div>
+<div class="feat-media reveal"><div class="mac"><img src="https://cdn.jsdelivr.net/gh/secureetech/optimac@8030935/optipc/optipc-outils.webp" alt="Outils avancés d'OptiPC" width="1280" height="800" loading="lazy"></div></div>
+</div>
+</div></section>
+
+<section><div class="wrap" style="max-width:980px">
+<div class="center reveal"><h2>Gratuit ou Premium&nbsp;?</h2><p>La version gratuite analyse tout. Premium corrige tout, sans limite.</p></div>
+<div class="glass tbl reveal" style="margin-top:28px"><table>
+<thead><tr><th></th><th class="c">Gratuit</th><th class="c">Premium</th></tr></thead>
+<tbody>
+<tr><td>Analyse complète du PC</td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td></tr>
+<tr><td>Nettoyage des fichiers inutiles</td><td class="c">Limité</td><td class="c">Sans limite</td></tr>
+<tr><td>Espace disque (doublons, gros fichiers)</td><td class="c">20 % des résultats</td><td class="c">Tout voir, tout libérer</td></tr>
+<tr><td>Programmes au démarrage</td><td class="c"><span class="y">✓</span></td><td class="c"><span class="y">✓</span></td></tr>
+<tr><td>Navigateurs détournés</td><td class="c">Détection</td><td class="c">Réparation en un clic</td></tr>
+<tr><td>Menaces et logiciels indésirables</td><td class="c">Détection</td><td class="c">Suppression et quarantaine</td></tr>
+<tr><td>Nettoyage automatique tous les mois</td><td class="c">—</td><td class="c"><span class="y">✓</span></td></tr>
+<tr><td>Assistance prioritaire SecureeTech</td><td class="c">—</td><td class="c"><span class="y">✓</span></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="tarifs"><div class="wrap">
+<div class="center reveal"><h2>Nos tarifs</h2><p>Téléchargement et analyse gratuits. Au premier lancement, profitez de 5 jours de Premium offerts, sans carte bancaire.</p></div>
+<div class="prices two">
+<div class="price glass reveal"><h3>Gratuit</h3><div class="amount">0 €</div><div class="per">à vie</div><ul class="ticks"><li>Analyse complète du PC</li><li>Nettoyage de base</li><li>Détection des menaces et des navigateurs détournés</li></ul><a class="btn btn-ghost" href="https://api.secureetech.com/v1/optipc/download" rel="nofollow">Télécharger</a></div>
+<div class="price glass hot reveal"><span class="tag">Premium</span><h3>Annuel</h3><div class="amount">49,90 €</div><div class="per">TTC par an, soit 4,16 € par mois</div><ul class="ticks"><li>Nettoyage complet, sans limite</li><li>Suppression des menaces et réparation des navigateurs</li><li>Nettoyage automatique tous les mois</li><li>Assistance prioritaire SecureeTech</li></ul><a class="btn btn-or" href="https://buy.stripe.com/7sY5kE5HHfOM7bebXK7AL2K" target="_blank" rel="noopener">Passer en Premium</a></div>
+</div>
+<p class="fine center reveal">Prix TTC. Renouvellement automatique par tacite reconduction, résiliable à tout moment avant l'échéance. Un abonnement par ordinateur. La clé de licence est envoyée par e-mail dès le paiement.</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="safe glass reveal"><div class="ic">🛡️</div><div><h3>Votre sécurité, avant tout</h3><p>Beaucoup de personnes ont déjà été démarchées par de faux techniciens informatiques. Voici ce que nous ne ferons jamais&nbsp;:</p><ul><li>vous demander votre mot de passe&nbsp;;</li><li>vous demander les codes de votre carte bancaire par téléphone&nbsp;;</li><li>vous demander de payer par carte cadeau.</li></ul><p style="margin-top:12px">Si quelqu'un vous appelle au nom d'OptiPC ou de SecureeTech et vous semble suspect, raccrochez et contactez-nous vous-même via notre <a href="https://secureetech.com/contact/">page Contact</a>.</p></div></div>
+</div></section>
+
+<section><div class="wrap" style="max-width:900px">
+<div class="center reveal"><h2>Questions fréquentes sur OptiPC</h2></div>
+<details class="glass reveal"><summary>OptiPC est-il vraiment gratuit&nbsp;?</summary><p>Oui. Le téléchargement, l'analyse complète et le nettoyage de base sont gratuits, sans limite de temps. Au premier lancement, vous profitez en plus de 5 jours de Premium offerts, sans carte bancaire. Premium ajoute le nettoyage sans limite, la suppression des menaces, la réparation des navigateurs et le nettoyage automatique.</p></details>
+<details class="glass reveal"><summary>Est-ce que ça marche sur mon ordinateur&nbsp;?</summary><p>OptiPC fonctionne sur les PC équipés de Windows 10 ou Windows 11. Il est pensé aussi pour les ordinateurs un peu anciens, avec un mode allégé pour les PC peu puissants.</p></details>
+<details class="glass reveal"><summary>Est-ce sans risque pour mes fichiers&nbsp;?</summary><p>Oui. OptiPC crée un point de restauration avant toute modification importante, et rien n'est supprimé sans votre accord&nbsp;: vos documents et photos passent par la Corbeille.</p></details>
+<details class="glass reveal"><summary>Est-ce que ça remplace un antivirus&nbsp;?</summary><p>Non. OptiPC vérifie que votre antivirus et vos protections Windows sont actifs, détecte les logiciels indésirables et répare les navigateurs détournés. Il complète votre antivirus, il ne le remplace pas.</p></details>
+<details class="glass reveal"><summary>Puis-je résilier quand je veux&nbsp;?</summary><p>Oui, à tout moment et sans frais. Votre abonnement reste actif jusqu'à la fin de la période déjà payée.</p></details>
+<details class="glass reveal"><summary>J'ai aussi un Mac ou un téléphone, comment faire&nbsp;?</summary><p>Pour Mac, utilisez <a href="/optimac/">OptiMac</a>&nbsp;; pour votre téléphone, <a href="/optiphone/">OptiPhone</a> sur iPhone et Android. Même simplicité, même esprit.</p></details>
+</div></section>
+
+<section><div class="wrap">
+<div class="cta glass reveal"><h2>Redonnez un coup de neuf <span class="or">à votre PC</span></h2><p>Gratuit, en français, analyse en un clic.</p>
+<div class="actions"><a class="btn btn-or" href="https://api.secureetech.com/v1/optipc/download" rel="nofollow"><span><small>Windows 10 et 11</small><b>Télécharger OptiPC</b></span></a></div>
+<p class="fine">Découvrez aussi <a href="/optimac/">OptiMac</a> pour Mac, <a href="/optiphone/">OptiPhone</a> pour votre téléphone, et nos <a href="/nos-logiciels/">autres logiciels</a>.</p></div>
+</div></section>
+</main>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OptiPC","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","description":"Logiciel d'optimisation PC gratuit : nettoyage des fichiers inutiles, doublons, programmes au démarrage, désinstallation forcée, réparation des navigateurs détournés, santé des disques.","offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR"},{"@type":"Offer","price":"49.90","priceCurrency":"EUR","description":"Premium annuel"}],"publisher":{"@type":"Organization","name":"SecureeTech","url":"https://secureetech.com"}}</script>
+<script>(function(){var els=document.querySelectorAll('.stp .reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();</script>
+</div>
