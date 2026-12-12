@@ -383,14 +383,12 @@ struct ToolsView: View {
                             .buttonStyle(GlassButtonStyle())
                         }
                     }
-                    if !license.isPremium {
-                        GlassCard {
-                            VStack(alignment: .leading, spacing: 8) {
-                                IconBubble(symbol: "phone.fill", color: Color(hex: 0x14B8A6))
-                                Strong("Assistance SecureeTech")
-                                Muted("Un technicien vous rappelle pour vous aider.")
-                                Button("Être rappelé") { model.showCallback = true }.buttonStyle(PrimaryButtonStyle())
-                            }
+                    GlassCard {
+                        VStack(alignment: .leading, spacing: 8) {
+                            IconBubble(symbol: "envelope.fill", color: Color(hex: 0x14B8A6))
+                            Strong("Assistance SecureeTech")
+                            Muted("Une question ? Un technicien vous répond par e-mail.")
+                            Button("Écrire au support") { model.showSupport = true }.buttonStyle(PrimaryButtonStyle())
                         }
                     }
                 }

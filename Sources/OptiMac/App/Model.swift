@@ -70,7 +70,7 @@ final class Model: ObservableObject {
     @Published var section: Section = .home
     @Published var premiumFeature: PremiumFeature?
     @Published var showPremium = false
-    @Published var showCallback = false
+    @Published var showSupport = false
     @Published var showUpdate = false
     @Published var toast: String?
     @Published var working: String?

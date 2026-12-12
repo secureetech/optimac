@@ -26,7 +26,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     var window: NSWindow?
     private var statusItem: NSStatusItem?
     private var premiumItem: NSMenuItem?
-    private var callbackItem: NSMenuItem?
     private var hourly: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -237,9 +236,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         menu.addItem(withTitle: "Nettoyer maintenant", action: #selector(menuClean), keyEquivalent: "").target = self
         menu.addItem(withTitle: "Libérer la mémoire", action: #selector(menuMemory), keyEquivalent: "").target = self
         menu.addItem(.separator())
-        let callback = menu.addItem(withTitle: "Être rappelé par un technicien", action: #selector(menuCallback), keyEquivalent: "")
-        callback.target = self
-        callbackItem = callback
+        menu.addItem(withTitle: "Écrire au support", action: #selector(menuSupport), keyEquivalent: "").target = self
         let premium = menu.addItem(withTitle: "Passer à Premium", action: #selector(menuPremium), keyEquivalent: "")
         premium.target = self
         premiumItem = premium
@@ -250,11 +247,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         statusItem = item
     }
 
-    /// À chaque ouverture du menu : « Passer à Premium » et « Être rappelé par un technicien »
-    /// disparaissent quand la licence Premium est active.
+    /// À chaque ouverture du menu : « Passer à Premium » disparaît quand la licence Premium est active.
     func menuNeedsUpdate(_ menu: NSMenu) {
         premiumItem?.isHidden = license.isPremium
-        callbackItem?.isHidden = license.isPremium
     }
 
     @objc private func menuQuit() { quitCompletely() }
@@ -262,7 +257,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     @objc private func menuScan() { showWindow(); model.section = .home; model.startScan() }
     @objc private func menuClean() { showWindow(); model.section = .clean; model.loadCleanup() }
     @objc private func menuMemory() { model.freeMemory() }
-    @objc private func menuCallback() { showWindow(); model.showCallback = true }
+    @objc private func menuSupport() { showWindow(); model.showSupport = true }
     @objc private func menuPremium() { showWindow(); model.premiumFeature = nil; model.showPremium = true }
     @objc private func menuAbout() { showWindow(); model.section = .settings }
     @objc private func menuSettings() { showWindow(); model.section = .settings }
