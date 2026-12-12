@@ -935,13 +935,15 @@ enum Support {
         s.trimmingCharacters(in: .whitespaces).range(of: #"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$"#, options: .regularExpression) != nil
     }
 
-    static func send(firstName: String, email: String, subject: String, message: String, premium: Bool) async -> (Bool, String) {
+    static func send(firstName: String, lastName: String, email: String, age: String, phone: String,
+                     subject: String, message: String, premium: Bool) async -> (Bool, String) {
         guard isEmail(email) else { return (false, "Adresse e-mail invalide.") }
         var req = URLRequest(url: URL(string: "https://crm-secureetech.up.railway.app/api/message-support")!)
         req.httpMethod = "POST"
         req.timeoutInterval = 30
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        let body: [String: Any] = ["prenom": firstName, "email": email.trimmingCharacters(in: .whitespaces), "sujet": subject,
+        let body: [String: Any] = ["prenom": firstName, "nom": lastName, "age": age, "telephone": phone,
+                                   "email": email.trimmingCharacters(in: .whitespaces), "sujet": subject,
                                    "message": message, "produit": "optimac", "version": SystemInfo.appVersion,
                                    "machine": SystemInfo.machineID, "premium": premium, "pc": SystemInfo.hostname]
         req.httpBody = try? JSONSerialization.data(withJSONObject: body)

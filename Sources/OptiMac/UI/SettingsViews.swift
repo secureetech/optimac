@@ -462,41 +462,55 @@ struct SupportSheet: View {
     @EnvironmentObject var model: Model
     @EnvironmentObject var license: LicenseManager
     @Environment(\.palette) private var p
-    @State private var name = ""
-    @State private var email = ""
-    @State private var subject = "Mon Mac est lent"
+    // Coordonnées retenues pour le message suivant (moins de saisie)
+    @AppStorage("support.prenom") private var name = ""
+    @AppStorage("support.nom") private var lastName = ""
+    @AppStorage("support.email") private var email = ""
+    @AppStorage("support.age") private var age = ""
+    @AppStorage("support.tel") private var phone = ""
+    @State private var subject = ""
     @State private var message = ""
     @State private var sending = false
     @State private var result: (Bool, String)?
 
-    private let subjects = ["Mon Mac est lent", "Virus ou publicités", "Navigateur détourné", "Ma clé Premium", "Question sur OptiMac", "Autre"]
+    private let ages: [(String, String)] = [("-18", "Moins de 18"), ("18-34", "18 – 34"), ("35-54", "35 – 54"), ("55-64", "55 – 64"), ("65+", "65 et +")]
+    private let subjects: [[(String, String)]] = [
+        [("Mon Mac est lent", "Mac lent"), ("Virus ou publicités", "Virus ou pubs"), ("Navigateur détourné", "Navigateur")],
+        [("Ma clé Premium", "Ma licence"), ("Question sur OptiMac", "Question"), ("Autre", "Autre")]]
+    private var senior: Bool { age == "55-64" || age == "65+" }
+    private var phoneOK: Bool { phone.range(of: #"^\+?[\d\s.\-()]{9,20}$"#, options: .regularExpression) != nil }
     private var valid: Bool {
-        !name.trimmingCharacters(in: .whitespaces).isEmpty && Support.isEmail(email)
-            && message.trimmingCharacters(in: .whitespacesAndNewlines).count >= 5
+        !name.trimmingCharacters(in: .whitespaces).isEmpty && Support.isEmail(email) && !age.isEmpty
+            && (!senior || phoneOK) && message.trimmingCharacters(in: .whitespacesAndNewlines).count >= 5
     }
 
     var body: some View {
-        Modal(width: 500, onClose: { model.showSupport = false }) {
-            VStack(alignment: .leading, spacing: 14) {
+        Modal(width: 520, onClose: { model.showSupport = false }) {
+            VStack(alignment: .leading, spacing: 12) {
                 HStack(spacing: 12) {
                     IconBubble(symbol: "envelope.fill", color: Palette.accent, size: 44)
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Écrire au support").font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundColor(p.text)
-                        Muted("Un technicien SecureeTech vous répond par e-mail, du lundi au vendredi.")
+                        Muted("Un technicien SecureeTech vous répond, du lundi au vendredi.")
                     }
                 }
                 HStack(spacing: 10) {
                     field("Prénom", $name)
-                    field("Votre e-mail", $email)
+                    field("Nom (facultatif)", $lastName)
                 }
-                Picker("Sujet", selection: $subject) {
-                    ForEach(subjects, id: \.self) { Text($0).tag($0) }
+                field("Votre e-mail", $email)
+                Muted("Votre âge", size: 11.5)
+                HStack(spacing: 6) { ForEach(ages, id: \.0) { a in pill(a.1, on: age == a.0) { age = a.0 } } }
+                if senior { field("Votre téléphone, un technicien vous rappelle", $phone) }
+                Muted("Sujet", size: 11.5)
+                ForEach(0..<subjects.count, id: \.self) { r in
+                    HStack(spacing: 6) { ForEach(subjects[r], id: \.0) { s in pill(s.1, on: subject == s.0) { subject = s.0 } } }
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Muted("Votre message", size: 11.5)
                     TextEditor(text: $message)
                         .font(.system(size: 13))
-                        .frame(height: 96)
+                        .frame(height: 80)
                         .padding(6)
                         .background(GlassBackground(radius: 12))
                 }
@@ -505,6 +519,8 @@ struct SupportSheet: View {
                         Image(systemName: r.0 ? "checkmark.circle.fill" : "exclamationmark.triangle.fill").foregroundColor(r.0 ? Palette.success : Palette.warning)
                         Muted(r.1)
                     }
+                } else if senior && !phone.isEmpty && !phoneOK {
+                    Muted("Vérifiez votre numéro de téléphone.", size: 11.5)
                 }
                 HStack {
                     Muted(Links.email, size: 11)
@@ -512,12 +528,14 @@ struct SupportSheet: View {
                     Button(sending ? "Envoi…" : "Envoyer mon message") {
                         sending = true
                         Task {
-                            result = await Support.send(firstName: name, email: email, subject: subject, message: message, premium: license.isPremium)
+                            result = await Support.send(firstName: name, lastName: lastName, email: email, age: age,
+                                                        phone: senior ? phone : "", subject: subject.isEmpty ? "Autre" : subject,
+                                                        message: message, premium: license.isPremium)
                             sending = false
                             if result?.0 == true {
                                 message = ""
                                 model.log("Message envoyé au support")
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) { model.showSupport = false }
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 2.6) { model.showSupport = false }
                             }
                         }
                     }
@@ -527,6 +545,21 @@ struct SupportSheet: View {
                 }
             }
         }
+    }
+
+    private func pill(_ title: String, on: Bool, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(.system(size: 12.5, weight: .bold))
+                .foregroundColor(on ? .white : p.text)
+                .padding(.horizontal, 12).padding(.vertical, 7)
+                .background(
+                    Capsule().fill(on ? Palette.accent : Color.clear)
+                )
+                .overlay(Capsule().stroke(on ? Color.clear : p.text.opacity(0.18), lineWidth: 1))
+                .contentShape(Capsule())
+        }
+        .buttonStyle(PlainButtonStyle())
     }
 
     private func field(_ title: String, _ b: Binding<String>) -> some View {
