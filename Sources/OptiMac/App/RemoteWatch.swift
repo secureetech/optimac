@@ -39,7 +39,7 @@ final class RemoteWatch {
 
         Si un inconnu vous a demandé de l'ouvrir par téléphone (faux Microsoft, faux Apple, fausse banque…), raccrochez : c'est une arnaque.
 
-        Un doute ? Appelez SecureeTech au \(Links.support).
+        Un doute ? Fermez ce logiciel et écrivez à SecureeTech : \(Links.email).
         """
         a.addButton(withTitle: "Fermer \(tool) maintenant")
         a.addButton(withTitle: "C'est moi qui l'ai ouvert")

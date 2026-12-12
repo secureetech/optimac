@@ -217,7 +217,7 @@ struct HomeView: View {
                 HStack(spacing: 10) {
                     Button("Nouvelle analyse") { model.startScan() }.buttonStyle(PrimaryButtonStyle())
                     if !license.isPremium {
-                        Button("Être rappelé par un technicien") { model.showCallback = true }.buttonStyle(GlassButtonStyle())
+                        Button("Écrire au support") { model.showSupport = true }.buttonStyle(GlassButtonStyle())
                     }
                 }
             }
@@ -235,9 +235,7 @@ struct HomeView: View {
             QuickTile(icon: "checkmark.shield", color: Palette.success, title: "Protection", detail: "Malwares, navigateurs") { model.section = .protect }
             QuickTile(icon: "square.grid.2x2", color: Palette.purple, title: "Applications", detail: "Désinstaller, mettre à jour") { model.section = .apps }
             QuickTile(icon: "waveform.path.ecg", color: Color(hex: 0xEC4899), title: "Santé du Mac", detail: "Disque, batterie, mémoire") { model.section = .health }
-            if !license.isPremium {
-                QuickTile(icon: "phone.fill", color: Color(hex: 0x14B8A6), title: "Être rappelé", detail: "Un technicien SecureeTech") { model.showCallback = true }
-            }
+            QuickTile(icon: "envelope.fill", color: Color(hex: 0x14B8A6), title: "Écrire au support", detail: "Réponse par e-mail") { model.showSupport = true }
         }
     }
 }

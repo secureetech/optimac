@@ -34,6 +34,7 @@ struct RootView: View {
             }
             if let t = model.toast {
                 ToastView(text: t)
+                    .id(t)
                     .frame(maxHeight: .infinity, alignment: .bottom)
                     .padding(.bottom, 22)
                     .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -41,8 +42,8 @@ struct RootView: View {
             if model.showPremium {
                 PremiumSheet().transition(.opacity)
             }
-            if model.showCallback {
-                CallbackSheet().transition(.opacity)
+            if model.showSupport {
+                SupportSheet().transition(.opacity)
             }
             if model.showUpdate {
                 UpdateSheet().transition(.opacity)
@@ -54,7 +55,7 @@ struct RootView: View {
         .animation(.spring(response: 0.4, dampingFraction: 0.85), value: model.toast)
         .animation(.easeInOut(duration: 0.25), value: model.working)
         .animation(.spring(response: 0.4, dampingFraction: 0.86), value: model.showPremium)
-        .animation(.spring(response: 0.4, dampingFraction: 0.86), value: model.showCallback)
+        .animation(.spring(response: 0.4, dampingFraction: 0.86), value: model.showSupport)
         .animation(.spring(response: 0.4, dampingFraction: 0.86), value: model.showUpdate)
         .font(.system(size: 13 * settings.textSize.scale))
         .frame(minWidth: 1080, minHeight: 720)
@@ -248,17 +249,47 @@ struct MeterRow: View {
 
 // MARK: - Notifications dans la fenêtre
 
+/// 12/12/2026 : pastille givrée, icône dans un carré dégradé (orange = fait, rouge = souci), barre de temps fine.
 struct ToastView: View {
     @Environment(\.palette) private var p
     let text: String
+    @State private var remaining: CGFloat = 1
+
+    private var isProblem: Bool {
+        let t = text.lowercased()
+        return ["impossible", "refusé", "n'a pas pu", "échec", "erreur"].contains { t.contains($0) }
+    }
+    private var colors: [Color] { isProblem ? [Color(hex: 0xFF7A6E), Color(hex: 0xD63A2E)] : [Color(hex: 0xFF9A3D), Color(hex: 0xE8650C)] }
+
     var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "checkmark.circle.fill").foregroundColor(Palette.success)
+        HStack(spacing: 12) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .fill(LinearGradient(colors: colors, startPoint: .topLeading, endPoint: .bottomTrailing))
+                    .shadow(color: colors[1].opacity(0.5), radius: 6, y: 3)
+                Image(systemName: isProblem ? "xmark" : "checkmark")
+                    .font(.system(size: 12.5, weight: .black))
+                    .foregroundColor(.white)
+            }
+            .frame(width: 28, height: 28)
             Text(text).font(.system(size: 13, weight: .semibold)).foregroundColor(p.text)
+                .lineLimit(3).fixedSize(horizontal: false, vertical: true)
         }
-        .padding(.horizontal, 18)
-        .padding(.vertical, 12)
-        .background(GlassBackground(radius: 20, strong: true))
+        .padding(.leading, 10).padding(.trailing, 18).padding(.vertical, 10)
+        .background(GlassBackground(radius: 16, strong: true))
+        .overlay(
+            GeometryReader { g in
+                Capsule().fill(LinearGradient(colors: colors, startPoint: .leading, endPoint: .trailing))
+                    .frame(width: max(0, (g.size.width - 24) * remaining), height: 2)
+                    .opacity(0.75)
+                    .offset(x: 12, y: g.size.height - 2)
+            }
+            .allowsHitTesting(false),
+            alignment: .topLeading
+        )
+        .shadow(color: .black.opacity(p.isDark ? 0.4 : 0.14), radius: 18, y: 10)
+        .frame(maxWidth: 460)
+        .onAppear { withAnimation(.linear(duration: 4)) { remaining = 0 } }
     }
 }
 

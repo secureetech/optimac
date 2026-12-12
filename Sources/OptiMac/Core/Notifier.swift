@@ -23,8 +23,8 @@ enum Notifier {
 /// Liens et coordonnées SecureeTech utilisés dans le logiciel.
 enum Links {
     static let site = URL(string: "https://secureetech.com")!
-    static let support = "05 54 54 23 43"
-    static let email = "contact@secureetech.com"
+    /// 12/12/2026 : plus aucun numéro de téléphone dans le logiciel, l'assistance se fait par e-mail.
+    static let email = "support@secureetech.com"
     static let fullDiskAccess = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")!
 
     static func open(_ url: URL) { NSWorkspace.shared.open(url) }

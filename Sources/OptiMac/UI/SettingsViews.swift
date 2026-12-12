@@ -187,7 +187,11 @@ struct SettingsView: View {
                             Button("Mentions légales") { legal = .mentions }.buttonStyle(GlassButtonStyle())
                         }
                         HStack(spacing: 14) {
-                            Muted("Assistance : \(Links.support) · \(Links.email)")
+                            Button(action: { model.showSupport = true }) {
+                                HStack(spacing: 6) { Image(systemName: "envelope.fill"); Text("Écrire au support") }
+                            }
+                            .buttonStyle(PrimaryButtonStyle())
+                            Muted("ou directement à \(Links.email)")
                             Spacer()
                             Button("Ouvrir le journal d'erreurs") {
                                 NSWorkspace.shared.open(FS.lib("Logs/OptiMac"))
@@ -241,7 +245,7 @@ enum LegalDoc: String, Identifiable {
             return """
             OptiMac est édité par \(editor).
             Marque : SecureeTech — secureetech.com
-            Contact : \(Links.email) — \(Links.support) (du lundi au vendredi, de 10 h à 17 h).
+            Contact : \(Links.email) (réponse par e-mail, du lundi au vendredi).
             """
         case .cgu:
             return """
@@ -265,7 +269,7 @@ enum LegalDoc: String, Identifiable {
             Pour la licence et les mises à jour, OptiMac envoie au serveur SecureeTech (api.secureetech.com) un identifiant anonyme de ce Mac, son nom, la version de macOS et la version d'OptiMac.
             En cas d'erreur, un rapport technique (sans donnée personnelle) peut être envoyé pour améliorer le logiciel.
             Lorsqu'une licence ou un essai est actif, le résumé des opérations d'entretien effectuées (date, type d'opération, espace libéré, nom des menaces ou des applications retirées) est transmis à SecureeTech pour établir le rapport d'intervention de son service d'assistance.
-            Si vous demandez à être rappelé, votre prénom et votre numéro de téléphone sont transmis à SecureeTech uniquement pour vous rappeler.
+            Si vous écrivez au support depuis OptiMac, votre prénom, votre adresse e-mail et votre message sont transmis à SecureeTech uniquement pour vous répondre.
             Pour toute question ou suppression de vos données : \(Links.email).
             """
         }
@@ -306,7 +310,7 @@ struct PremiumSheet: View {
         ("bolt.fill", "Suppression forcée des logiciels récalcitrants"),
         ("chart.pie.fill", "100 % des résultats : doublons, gros fichiers, photos"),
         ("clock.fill", "Nettoyage automatique et maintenance avancée"),
-        ("phone.fill", "Assistance prioritaire SecureeTech")
+        ("envelope.fill", "Assistance prioritaire par e-mail")
     ]
 
     var body: some View {
@@ -338,13 +342,15 @@ struct PremiumSheet: View {
                 .background(GlassBackground(radius: 18))
 
                 HStack(alignment: .top, spacing: 10) {
-                    ForEach(Offer.all) { o in offerBox(o) }
+                    Spacer(minLength: 0)
+                    offerBox(Offer.annual).frame(maxWidth: 230)
+                    Spacer(minLength: 0)
                 }
-                Muted("Prix TTC. Résiliable à tout moment, renouvellement automatique. Un abonnement par ordinateur. Cliquez sur une formule pour payer en ligne.", size: 11.5)
+                Muted("Prix TTC. Licence annuelle pour 1 Mac, résiliable à tout moment.", size: 11.5)
                     .multilineTextAlignment(.center)
 
-                Button(action: { Offer.all[1].open() }) {
-                    HStack(spacing: 8) { Image(systemName: "crown.fill"); Text("Passer à Premium — \(Offer.all[1].price) par an") }
+                Button(action: { Offer.annual.open() }) {
+                    HStack(spacing: 8) { Image(systemName: "crown.fill"); Text("Passer à Premium — \(Offer.annual.price) par an") }
                 }
                 .buttonStyle(PrimaryButtonStyle(large: true))
 
@@ -367,7 +373,7 @@ struct PremiumSheet: View {
                     .disabled(key.count < 8 || license.busy)
                 }
                 if let m = license.message { Muted(m, size: 12).multilineTextAlignment(.center) }
-                Muted("Une question ? Appelez le \(Links.support) (du lundi au vendredi, de 10 h à 17 h).", size: 11.5)
+                Muted("Une question ? Écrivez-nous depuis Réglages › Écrire au support, ou à \(Links.email).", size: 11.5)
             }
         }
     }
@@ -391,7 +397,8 @@ struct PremiumSheet: View {
     }
 }
 
-/// Formules Premium et liens de paiement Stripe (grille du 12/11/2026).
+/// Formule Premium et lien de paiement Stripe (12/12/2026 : même prix qu'OptiPC, 49,90 € par an ;
+/// la clé OptiMac est une clé OptiPC, le lien de paiement est donc celui d'OptiPC).
 struct Offer: Identifiable {
     let id: String
     let name: String
@@ -406,14 +413,9 @@ struct Offer: Identifiable {
         if let u = URL(string: link) { Links.open(u) }
     }
 
-    static let all = [
-        Offer(id: "mensuel", name: "Mensuel", price: "13,90 €", period: "TTC / mois", detail: "Sans engagement de durée", badge: nil,
-              link: "https://buy.stripe.com/14A28sgml0TScvy1j67AL2C?client_reference_id=src_direct"),
-        Offer(id: "annuel", name: "Annuel", price: "99,80 €", period: "TTC / an", detail: "Soit 8,32 € par mois — économisez 40 %", badge: "Le plus choisi",
-              link: "https://buy.stripe.com/eVq8wQ1rr7ig2UY0f27AL2D?client_reference_id=src_direct"),
-        Offer(id: "duo", name: "2 produits ou 2 postes", price: "179,90 €", period: "TTC / an", detail: "2 licences Premium — soit 14,99 € par mois", badge: nil,
-              link: "https://buy.stripe.com/5kQ28s3zz320brue5S7AL2E?client_reference_id=src_direct")
-    ]
+    static let annual = Offer(id: "annuel", name: "Premium", price: "49,90 €", period: "TTC / an", detail: "Soit 4,16 € par mois", badge: "1 Mac",
+                              link: "https://buy.stripe.com/7sY5kE5HHfOM7bebXK7AL2K?client_reference_id=src_direct")
+    static let all = [annual]
 }
 
 // MARK: - Mise à jour disponible
@@ -454,34 +456,49 @@ struct UpdateSheet: View {
     }
 }
 
-// MARK: - Rappel par un technicien
+// MARK: - Écrire au support (12/12/2026 : remplace « Être rappelé », plus de numéro dans le logiciel)
 
-struct CallbackSheet: View {
+struct SupportSheet: View {
     @EnvironmentObject var model: Model
     @EnvironmentObject var license: LicenseManager
     @Environment(\.palette) private var p
     @State private var name = ""
-    @State private var phone = ""
+    @State private var email = ""
     @State private var subject = "Mon Mac est lent"
+    @State private var message = ""
     @State private var sending = false
     @State private var result: (Bool, String)?
 
-    private let subjects = ["Mon Mac est lent", "Virus ou publicités", "Navigateur détourné", "Problème d'imprimante", "Problème de messagerie", "Autre"]
+    private let subjects = ["Mon Mac est lent", "Virus ou publicités", "Navigateur détourné", "Ma clé Premium", "Question sur OptiMac", "Autre"]
+    private var valid: Bool {
+        !name.trimmingCharacters(in: .whitespaces).isEmpty && Support.isEmail(email)
+            && message.trimmingCharacters(in: .whitespacesAndNewlines).count >= 5
+    }
 
     var body: some View {
-        Modal(width: 480, onClose: { model.showCallback = false }) {
+        Modal(width: 500, onClose: { model.showSupport = false }) {
             VStack(alignment: .leading, spacing: 14) {
                 HStack(spacing: 12) {
-                    IconBubble(symbol: "phone.fill", color: Color(hex: 0x14B8A6), size: 44)
+                    IconBubble(symbol: "envelope.fill", color: Palette.accent, size: 44)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Être rappelé").font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundColor(p.text)
-                        Muted("Un technicien SecureeTech vous rappelle (du lundi au vendredi, de 10 h à 17 h).")
+                        Text("Écrire au support").font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundColor(p.text)
+                        Muted("Un technicien SecureeTech vous répond par e-mail, du lundi au vendredi.")
                     }
                 }
-                field("Prénom", $name)
-                field("Téléphone", $phone)
+                HStack(spacing: 10) {
+                    field("Prénom", $name)
+                    field("Votre e-mail", $email)
+                }
                 Picker("Sujet", selection: $subject) {
                     ForEach(subjects, id: \.self) { Text($0).tag($0) }
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    Muted("Votre message", size: 11.5)
+                    TextEditor(text: $message)
+                        .font(.system(size: 13))
+                        .frame(height: 96)
+                        .padding(6)
+                        .background(GlassBackground(radius: 12))
                 }
                 if let r = result {
                     HStack(spacing: 8) {
@@ -490,20 +507,23 @@ struct CallbackSheet: View {
                     }
                 }
                 HStack {
+                    Muted(Links.email, size: 11)
                     Spacer()
-                    Button(sending ? "Envoi…" : "Envoyer la demande") {
+                    Button(sending ? "Envoi…" : "Envoyer mon message") {
                         sending = true
                         Task {
-                            result = await Callback.send(firstName: name, phone: phone, subject: subject, premium: license.isPremium)
+                            result = await Support.send(firstName: name, email: email, subject: subject, message: message, premium: license.isPremium)
                             sending = false
                             if result?.0 == true {
-                                model.log("Demande de rappel envoyée")
-                                DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { model.showCallback = false }
+                                message = ""
+                                model.log("Message envoyé au support")
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 2.2) { model.showSupport = false }
                             }
                         }
                     }
                     .buttonStyle(PrimaryButtonStyle())
-                    .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty || phone.filter(\.isNumber).count < 9 || sending)
+                    .disabled(!valid || sending)
+                    .opacity(valid ? 1 : 0.55)
                 }
             }
         }

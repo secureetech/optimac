@@ -928,26 +928,30 @@ enum FileTools {
     }
 }
 
-// MARK: - Rappel par un technicien SecureeTech
+// MARK: - Message au support SecureeTech (arrive dans le CRM + copie à support@secureetech.com)
 
-enum Callback {
-    static func send(firstName: String, phone: String, subject: String, premium: Bool) async -> (Bool, String) {
-        let tel = phone.filter { $0.isNumber || $0 == "+" }
-        guard tel.count >= 9 else { return (false, "Numéro de téléphone invalide.") }
-        var req = URLRequest(url: URL(string: "https://crm-secureetech.up.railway.app/api/rappel-optipc")!)
+enum Support {
+    static func isEmail(_ s: String) -> Bool {
+        s.trimmingCharacters(in: .whitespaces).range(of: #"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$"#, options: .regularExpression) != nil
+    }
+
+    static func send(firstName: String, email: String, subject: String, message: String, premium: Bool) async -> (Bool, String) {
+        guard isEmail(email) else { return (false, "Adresse e-mail invalide.") }
+        var req = URLRequest(url: URL(string: "https://crm-secureetech.up.railway.app/api/message-support")!)
         req.httpMethod = "POST"
         req.timeoutInterval = 30
         req.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        let body: [String: Any] = ["prenom": firstName, "telephone": phone, "sujet": subject, "source": "logiciel",
-                                   "machine": SystemInfo.machineID, "version": "OptiMac \(SystemInfo.appVersion)",
-                                   "premium": premium, "pc": SystemInfo.hostname]
+        let body: [String: Any] = ["prenom": firstName, "email": email.trimmingCharacters(in: .whitespaces), "sujet": subject,
+                                   "message": message, "produit": "optimac", "version": SystemInfo.appVersion,
+                                   "machine": SystemInfo.machineID, "premium": premium, "pc": SystemInfo.hostname]
         req.httpBody = try? JSONSerialization.data(withJSONObject: body)
         let (data, code, _) = await HTTP.data(for: req)
         let j = data.flatMap { (try? JSONSerialization.jsonObject(with: $0)) as? [String: Any] } ?? [:]
         if code == 200, j["ok"] as? Bool ?? true {
-            return (true, "Demande envoyée : un technicien SecureeTech vous rappelle rapidement.")
+            return (true, (j["msg"] as? String) ?? "Message envoyé : nous vous répondons par e-mail.")
         }
-        return (false, "La demande n'a pas pu être envoyée. Appelez directement le \(Links.support) (du lundi au vendredi, de 10 h à 17 h).")
+        if let m = j["msg"] as? String, code >= 400, code < 500 { return (false, m) }
+        return (false, "Le message n'a pas pu être envoyé. Écrivez-nous directement à \(Links.email).")
     }
 }
 
