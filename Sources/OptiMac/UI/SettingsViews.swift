@@ -346,7 +346,7 @@ struct PremiumSheet: View {
                     offerBox(Offer.annual).frame(maxWidth: 230)
                     Spacer(minLength: 0)
                 }
-                Muted("Prix TTC. Licence annuelle pour 1 Mac, résiliable à tout moment.", size: 11.5)
+                Muted("Prix TTC. Licence 1 an pour 2 appareils, sans renouvellement automatique.", size: 11.5)
                     .multilineTextAlignment(.center)
 
                 Button(action: { Offer.annual.open() }) {
@@ -397,8 +397,8 @@ struct PremiumSheet: View {
     }
 }
 
-/// Formule Premium et lien de paiement Stripe (12/12/2026 : même prix qu'OptiPC, 49,90 € par an ;
-/// la clé OptiMac est une clé OptiPC, le lien de paiement est donc celui d'OptiPC).
+/// Formule Premium (13/12/2026 : prix lu sur le serveur, 79,90 € par an pour 2 appareils ;
+/// la clé OptiMac est une clé OptiPC, le serveur redirige vers la page de paiement du prix en cours).
 struct Offer: Identifiable {
     let id: String
     let name: String
@@ -413,9 +413,38 @@ struct Offer: Identifiable {
         if let u = URL(string: link) { Links.open(u) }
     }
 
-    static let annual = Offer(id: "annuel", name: "Premium", price: "49,90 €", period: "TTC / an", detail: "Soit 4,16 € par mois", badge: "1 Mac",
-                              link: "https://buy.stripe.com/7sY5kE5HHfOM7bebXK7AL2K?client_reference_id=src_direct")
-    static let all = [annual]
+    static var annual: Offer {
+        Offer(id: "annuel", name: "Premium", price: PrixServeur.prix, period: "TTC / an",
+              detail: "Soit \(PrixServeur.parMois) par mois", badge: "2 appareils",
+              link: "https://api.secureetech.com/v1/acheter/optimac?client_reference_id=src_optimac_app")
+    }
+    static var all: [Offer] { [annual] }
+}
+
+/// Prix public lu sur https://api.secureetech.com/v1/prix au lancement ; sans internet, le dernier reçu.
+enum PrixServeur {
+    private static let cle = "optimac_prix_montant"
+    static var montant: Double {
+        let m = UserDefaults.standard.double(forKey: cle)
+        return (m > 0 && m < 2000) ? m : 79.90
+    }
+    private static func euros(_ v: Double) -> String { String(format: "%.2f", v).replacingOccurrences(of: ".", with: ",") + " €" }
+    static var prix: String { euros(montant) }
+    static var parMois: String { euros(montant / 12) }
+
+    static func charger() {
+        guard let url = URL(string: "https://api.secureetech.com/v1/prix") else { return }
+        var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 10)
+        req.setValue("OptiMac/\(SystemInfo.appVersion)", forHTTPHeaderField: "User-Agent")
+        URLSession.shared.dataTask(with: req) { data, _, _ in
+            guard let data = data,
+                  let j = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let produits = j["produits"] as? [String: Any],
+                  let o = produits["optimac"] as? [String: Any],
+                  let m = (o["montant"] as? NSNumber)?.doubleValue, m > 0, m < 2000 else { return }
+            DispatchQueue.main.async { UserDefaults.standard.set(m, forKey: cle) }
+        }.resume()
+    }
 }
 
 // MARK: - Mise à jour disponible

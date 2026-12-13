@@ -29,6 +29,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
     private var hourly: Timer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        PrixServeur.charger()
         // Mode « visite » : captures d'écran automatiques (utilisé par la compilation GitHub)
         if let i = CommandLine.arguments.firstIndex(of: "--tour"), i + 1 < CommandLine.arguments.count {
             Sound.muted = true
