@@ -346,7 +346,7 @@ struct PremiumSheet: View {
                     offerBox(Offer.annual).frame(maxWidth: 230)
                     Spacer(minLength: 0)
                 }
-                Muted("Prix TTC. Licence 1 an pour 2 appareils, sans renouvellement automatique.", size: 11.5)
+                Muted("Prix TTC. Licence 1 an pour 1 appareil, sans renouvellement automatique.", size: 11.5)
                     .multilineTextAlignment(.center)
 
                 Button(action: { Offer.annual.open() }) {
@@ -397,7 +397,7 @@ struct PremiumSheet: View {
     }
 }
 
-/// Formule Premium (13/12/2026 : prix lu sur le serveur, 79,90 € par an pour 2 appareils ;
+/// Formule Premium (13/12/2026 : prix lu sur le serveur, 79,90 € par an pour 1 appareil ;
 /// la clé OptiMac est une clé OptiPC, le serveur redirige vers la page de paiement du prix en cours).
 struct Offer: Identifiable {
     let id: String
@@ -415,7 +415,7 @@ struct Offer: Identifiable {
 
     static var annual: Offer {
         Offer(id: "annuel", name: "Premium", price: PrixServeur.prix, period: "TTC / an",
-              detail: "Soit \(PrixServeur.parMois) par mois", badge: "2 appareils",
+              detail: "Soit \(PrixServeur.parMois) par mois", badge: "1 appareil",
               link: "https://api.secureetech.com/v1/acheter/optimac?client_reference_id=src_optimac_app")
     }
     static var all: [Offer] { [annual] }
