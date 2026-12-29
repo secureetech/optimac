@@ -20,9 +20,13 @@ enum Aide {
     static func adresse(_ uid: uid_t, _ pid: pid_t) -> String { "/var/run/secureetech-agent-\(uid)-\(pid).sock" }
     private static func demarrer() throws {
         let moi = Bundle.main.executablePath ?? CommandLine.arguments[0], c = "\(cite(moi)) --aide \(getuid()) \(getpid()) >/dev/null 2>&1 &"
-        if ProcessInfo.processInfo.environment["AGENT_SUDO"] != nil { sh("sudo -n " + c, 10) } else {
+        if ProcessInfo.processInfo.environment["AGENT_SUDO"] != nil, ESSAI_AUTO { sh("sudo -n " + c, 10) } else {
             let e = c.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
-            let r = script("do shell script \"\(e)\" with prompt \"L'Agent virtuel SecureeTech a besoin de votre accord pour réparer.\" with administrator privileges", 180)
+            var compte = ""
+            #if ESSAI
+            if let p = ProcessInfo.processInfo.environment["AGENT_COMPTE"] { compte = " user name \"essai\" password \"\(p)\"" }
+            #endif
+            let r = script("do shell script \"\(e)\"\(compte) with prompt \"L'Agent virtuel SecureeTech a besoin de votre accord pour réparer.\" with administrator privileges", 180)
             if !r.ok { noter("accord : \(r.err)"); throw Refus() }
         }
         for _ in 0..<40 { usleep(150_000); let s = prise(adresse(getuid(), getpid())); if s >= 0 { var u: uid_t = 1, g: gid_t = 1; if getpeereid(s, &u, &g) == 0, u == 0 { fd = s; return }; close(s) } }
