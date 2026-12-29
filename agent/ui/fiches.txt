@@ -1,0 +1,715 @@
+## Bien démarrer
+# Où sont les réglages du Mac | ouvrir les reglages systeme; preferences systeme; parametres du mac
+Cliquez sur la pomme, tout en haut à gauche de l'écran.
+Cliquez sur Réglages Système.
+Vous pouvez taper un mot dans la case Rechercher, par exemple « imprimante ».
+@ reg:accueil
+# Faire un clic droit sur un Mac | pas de clic droit; clic secondaire; bouton droit souris apple
+Appuyez sur le pavé tactile avec deux doigts en même temps.
+Ou gardez la touche Contrôle appuyée et cliquez normalement.
+Avec une souris Apple, ouvrez les réglages de la souris et activez le clic secondaire.
+@ reg:souris
+# Passer du PC au Mac, les gestes à connaître | je viens de windows; je ne connais pas le mac; differences pc mac
+La touche Commande (⌘) remplace presque toujours la touche Ctrl.
+Commande et C pour copier, Commande et V pour coller, Commande et Z pour annuler.
+Fermer une fenêtre avec le rond rouge ne quitte pas le logiciel. Pour le quitter : Commande et Q.
+Le Finder, l'icône avec un visage bleu, montre vos fichiers.
+# Chercher un fichier ou un logiciel | spotlight; retrouver un fichier; ou est mon document; chercher sur mon mac
+Appuyez en même temps sur Commande et la barre d'espace.
+Tapez un mot du nom du fichier, ou le nom du logiciel.
+Appuyez sur Entrée pour l'ouvrir.
+@ act:spotlight Réparer la recherche
+# Copier et coller | copier coller sur mac; coller un texte
+Sélectionnez le texte ou le fichier.
+Appuyez sur Commande et C pour copier.
+Cliquez à l'endroit voulu, puis appuyez sur Commande et V.
+Pour un texte sans sa mise en forme : Option, Majuscule, Commande et V.
+# Faire une capture d'écran | photo de l'ecran; capture ecran mac; impression ecran
+Appuyez sur Majuscule, Commande et 3 pour tout l'écran.
+Appuyez sur Majuscule, Commande et 4 pour choisir un morceau.
+L'image se range sur le bureau.
+Majuscule, Commande et 5 ouvre toutes les options, même la vidéo.
+# Quitter un logiciel | fermer completement une application; logiciel reste ouvert; point sous l'icone
+Cliquez sur la fenêtre du logiciel.
+Appuyez sur Commande et Q.
+Le petit point sous son icône, en bas, disparaît quand il est vraiment fermé.
+# Un logiciel est bloqué | roue multicolore; ballon de plage; application ne repond pas; forcer a quitter; roue qui tourne
+Attendez une minute : le Mac travaille peut-être.
+Appuyez en même temps sur Commande, Option et Échap.
+Choisissez le logiciel bloqué, puis Forcer à quitter.
+@ act:forcer Fermer ce qui est bloqué
+# Redémarrer ou éteindre le Mac | eteindre mon mac; redemarrer mon mac; mac ne s'eteint pas
+Enregistrez vos documents.
+Cliquez sur la pomme en haut à gauche, puis Redémarrer ou Éteindre.
+S'il ne répond plus, gardez le bouton d'allumage appuyé dix secondes.
+@ act:redem Redémarrer maintenant
+# Installer un logiciel | ouvrir un dmg; installer une application
+Le plus sûr est l'App Store, l'icône bleue avec un A.
+Pour un logiciel venu d'un site, ouvrez le fichier reçu dans Téléchargements.
+Si une fenêtre montre l'icône et un dossier Applications, faites glisser l'icône sur le dossier.
+Éjectez ensuite le disque qui est apparu sur le bureau.
+@ app:App Store
+# Désinstaller un logiciel | supprimer une application; enlever un logiciel; effacer un programme
+Ouvrez le Finder, puis Applications.
+Faites glisser le logiciel dans la corbeille.
+Il laisse souvent des fichiers derrière lui. Je peux enlever le tout.
+@ act:desin Choisir le logiciel à enlever
+# Le Mac dit que le logiciel vient d'un développeur non identifié | developpeur non identifie; impossible a ouvrir; apple n'a pas pu verifier; logiciel malveillant
+Ne l'ouvrez que si vous l'avez pris sur le site officiel. Sinon, jetez-le.
+Ouvrez Réglages Système, puis Confidentialité et sécurité.
+Descendez tout en bas : cliquez sur Ouvrir quand même, à côté du nom du logiciel.
+@ reg:secu
+# Un logiciel est endommagé et ne peut pas s'ouvrir | est endommage; vous devriez le placer dans la corbeille
+Le téléchargement est souvent abîmé. Jetez ce fichier.
+Reprenez-le sur le site officiel du logiciel.
+Si le message revient, ce logiciel n'est plus fait pour votre version de macOS.
+# Un logiciel n'est pas compatible avec ce Mac | version de macos trop ancienne; necessite macos; n'est plus pris en charge; 32 bits
+Cliquez sur la pomme, puis À propos de ce Mac, pour lire votre version.
+Regardez dans l'App Store ou sur le site du logiciel s'il existe une version plus ancienne.
+Les très vieux logiciels ne s'ouvrent plus depuis macOS 10.15.
+Mettre le Mac à jour règle souvent le souci.
+@ reg:maj
+# Connaître la version de mon Mac | quel mac j'ai; quelle version de macos; a propos de ce mac; age de mon mac; numero de serie
+Cliquez sur la pomme en haut à gauche.
+Cliquez sur À propos de ce Mac.
+Vous lisez le modèle, l'année, la mémoire et la version de macOS.
+@ act:fichemac Me le dire ici
+
+## Bureau et fenêtres
+# Le Dock a disparu | barre du bas a disparu; barre des icones disparue; dock cache
+Descendez la souris tout en bas de l'écran : il remonte s'il est masqué.
+Appuyez sur Commande, Option et D pour l'afficher tout le temps.
+@ act:bureau Le remettre
+# La barre du haut a disparu | barre de menus disparue; plus de menu en haut; heure disparue
+Montez la souris tout en haut de l'écran.
+Si elle apparaît, vous êtes en plein écran : appuyez sur Contrôle, Commande et F.
+Sinon, ouvrez les réglages de la barre des menus et enlevez le masquage automatique.
+@ reg:dock
+# Mes icônes du bureau ont disparu | bureau vide; icones disparues; plus rien sur le bureau
+Cliquez sur le bureau, puis ouvrez le menu Finder, Réglages, Général.
+Cochez les disques et les appareils à montrer.
+Regardez aussi dans le dossier Bureau du Finder. Avec iCloud, il est dans iCloud Drive.
+@ act:bureau Relancer le bureau
+# Une fenêtre est en plein écran et je ne peux plus en sortir | sortir du plein ecran; plein ecran bloque; plus de bouton rouge
+Appuyez sur Contrôle, Commande et F.
+Ou montez la souris tout en haut, puis cliquez sur le rond vert.
+La touche Échap marche aussi pour une vidéo.
+# Mettre deux fenêtres côte à côte | partager l'ecran en deux; split view; deux fenetres
+Gardez la souris sur le rond vert de la fenêtre, sans cliquer.
+Choisissez le côté gauche ou le côté droit.
+Cliquez ensuite sur la deuxième fenêtre.
+# Toutes mes fenêtres se sont écartées | bureau s'affiche tout seul; fenetres disparues sur les cotes; clic sur le fond d'ecran
+Un clic sur le fond d'écran écarte les fenêtres. Cliquez à nouveau dessus pour les faire revenir.
+Pour ne plus l'avoir, ouvrez les réglages Bureau et Dock.
+À « Cliquer sur le fond d'écran pour afficher le bureau », choisissez Seulement dans Stage Manager.
+@ reg:dock
+# Mes fenêtres sont rangées sur le côté gauche | stage manager; miniatures a gauche; organisateur visuel
+C'est l'organisateur visuel.
+Cliquez sur le centre de contrôle, les deux petits interrupteurs en haut à droite.
+Cliquez sur Organisateur visuel pour l'éteindre.
+# Changer le fond d'écran | fond ecran mac; image de fond; changer l'image du bureau
+Ouvrez les réglages du fond d'écran.
+Cliquez sur une image, ou ajoutez une de vos photos.
+@ reg:fond
+# Mettre l'écran en clair ou en sombre | mode sombre; apparence sombre; mode nuit
+Ouvrez les réglages Apparence.
+Choisissez Clair ou Sombre.
+@ act:clair Remettre en clair
+# Agrandir le texte et les icônes | ecrit trop petit; agrandir l'ecran; lettres trop petites; je vois mal
+Ouvrez les réglages Moniteurs.
+Choisissez une taille du côté Texte plus grand.
+Dans Safari ou Mail, Commande et + agrandit seulement la page.
+@ reg:ecran
+# L'écran est zoomé et bouge avec la souris | zoom bloque; ecran agrandi; tout est enorme; loupe
+Appuyez sur Option, Commande et 8 pour enlever le zoom.
+Sinon, gardez Contrôle appuyé et faites glisser deux doigts vers le bas.
+@ reg:zoom
+# Les couleurs de l'écran sont inversées ou grises | couleurs inversees; ecran en noir et blanc; plus de couleurs; negatif
+Ouvrez les réglages Accessibilité, puis Affichage.
+Enlevez Inverser les couleurs et les Filtres de couleur.
+@ reg:affichage
+# L'écran devient jaune le soir | ecran jaune; ecran orange; night shift; couleurs chaudes
+C'est Night Shift, qui repose les yeux le soir.
+Ouvrez les réglages Moniteurs, puis Night Shift.
+Mettez Programmer sur Désactivé.
+@ reg:ecran
+# L'écran s'éteint trop vite | ecran se met en veille; ecran devient noir; veille trop rapide
+Ouvrez les réglages Écran verrouillé.
+Allongez le temps avant l'extinction de l'écran.
+@ reg:veille
+# Enlever ou changer une icône du Dock | ajouter au dock; retirer du dock; raccourci en bas
+Pour enlever une icône, faites-la glisser loin du Dock jusqu'à lire Supprimer.
+Pour en ajouter une, ouvrez le Finder, puis Applications, et faites glisser le logiciel dans le Dock.
+Le logiciel n'est pas effacé : seule l'icône change.
+
+## Fichiers
+# Où sont mes téléchargements | fichier telecharge introuvable; dossier telechargements; ou va ce que je telecharge
+Ouvrez le Finder, l'icône au visage bleu.
+Cliquez sur Téléchargements, à gauche.
+Les plus récents sont en haut si vous triez par date.
+@ dossier:Downloads
+# Retrouver un fichier effacé | fichier supprime; corbeille mac; recuperer un document; document disparu
+Cliquez sur la corbeille, à droite du Dock.
+Faites un clic droit sur le fichier, puis Remettre.
+S'il n'y est plus, ouvrez Time Machine si vous avez un disque de sauvegarde.
+Vos fichiers iCloud effacés restent 30 jours sur icloud.com, dans Récupération des données.
+@ act:tmouvre Ouvrir Time Machine
+# La corbeille ne se vide pas | impossible de vider la corbeille; element en cours d'utilisation; corbeille bloquee
+Fermez les logiciels qui utilisent ces fichiers.
+Redémarrez le Mac, puis videz la corbeille.
+@ act:corbeille Vider la corbeille pour moi
+# Changer le nom d'un fichier | renommer un fichier; changer le nom d'un dossier
+Cliquez une fois sur le fichier.
+Appuyez sur Entrée.
+Tapez le nouveau nom, puis Entrée. Gardez la fin, par exemple .pdf.
+# Créer un dossier | nouveau dossier; ranger mes documents; classer
+Ouvrez l'endroit voulu dans le Finder.
+Appuyez sur Majuscule, Commande et N.
+Tapez le nom, puis Entrée.
+# Envoyer plusieurs fichiers en un seul | faire un zip; compresser; archiver des fichiers
+Sélectionnez les fichiers en gardant Commande appuyée.
+Faites un clic droit, puis Compresser.
+Un fichier Archive.zip apparaît à côté.
+# Un fichier zip ou rar ne s'ouvre pas | ouvrir un rar; zip abime; decompresser; 7z; archive
+Montrez-moi le fichier : je regarde ce qui ne va pas et je l'ouvre.
+@ act:fichier Choisir le fichier
+# Un PDF ne s'ouvre pas | pdf abime; ouvrir un pdf; apercu ne marche pas
+Montrez-moi le fichier : je regarde ce qui ne va pas.
+Vous pouvez aussi faire un clic droit, Ouvrir avec, puis Aperçu.
+@ act:fichier Choisir le fichier
+# Un fichier ne s'ouvre pas | aucune application; ouvrir avec; fichier inconnu; document ne s'ouvre pas
+Montrez-moi le fichier : je vous dis ce que c'est et avec quoi l'ouvrir.
+@ act:fichier Choisir le fichier
+# Ouvrir un fichier EXE | installer un exe; programme windows sur mac; fichier exe
+Un fichier .exe est un programme pour Windows. Il ne marche pas sur un Mac.
+Cherchez la version Mac sur le site officiel, ou dans l'App Store.
+Si vous l'avez reçu par mail, jetez-le : c'est souvent un piège.
+# Remplir et signer un PDF | signer un document; remplir un formulaire pdf; ajouter une signature
+Ouvrez le PDF avec Aperçu.
+Cliquez sur la petite icône de crayon, en haut.
+Cliquez sur la signature, puis Créer une signature. Signez avec le doigt sur le pavé, ou sur une feuille blanche devant la caméra.
+Cliquez dessus pour la poser, puis enregistrez.
+# Réunir plusieurs PDF en un seul | fusionner des pdf; assembler des pdf; combiner
+Ouvrez le premier PDF avec Aperçu.
+Menu Présentation, puis Vignettes.
+Faites glisser l'autre PDF dans la colonne de gauche.
+Menu Fichier, Exporter au format PDF.
+# Enregistrer au format PDF | transformer en pdf; imprimer en pdf; convertir en pdf
+Ouvrez le document, puis appuyez sur Commande et P.
+En bas de la fenêtre, cliquez sur PDF.
+Choisissez Enregistrer au format PDF.
+# Je n'ai pas le droit d'ouvrir ou de modifier un fichier | acces refuse; vous ne disposez pas de l'autorisation; dossier interdit; petit cadenas; sens interdit
+Montrez-moi le dossier : je vous rends les droits dessus.
+@ act:droits Choisir le dossier
+# Un fichier a un petit nuage | nuage icloud; fichier dans icloud; telecharger depuis icloud; fichier pas sur le mac
+Le fichier est sur Internet, dans iCloud, pas sur le Mac.
+Cliquez sur le petit nuage pour le faire revenir.
+Il faut Internet et de la place sur le disque.
+@ reg:icloud
+
+## Place et vitesse
+# Mon Mac est lent | mac lent; mac rame; ordinateur lent; accelerer mon mac; tout est lent
+Quittez les logiciels que vous n'utilisez pas : Commande et Q.
+Redémarrez le Mac s'il est allumé depuis des jours.
+Gardez au moins 20 Go libres sur le disque.
+@ act:accel Accélérer mon Mac
+# Le disque est plein | espace insuffisant; votre disque est presque plein; plus de place; faire de la place; stockage plein
+Videz la corbeille : tant qu'elle est pleine, la place n'est pas rendue.
+Regardez vos plus gros fichiers et jetez ce qui ne sert plus.
+Je peux enlever les fichiers temporaires sans toucher à vos documents.
+@ act:place Faire de la place
+# Données système prend beaucoup de place | donnees systeme; autre stockage; system data; stockage autre
+Ce sont des copies de Time Machine, des caches et des sauvegardes d'iPhone.
+Je peux enlever ce qui est sans danger.
+@ act:place Faire de la place
+# Voir ce qui prend de la place | gros fichiers; plus gros fichiers; qui remplit le disque
+Je peux vous montrer vos plus gros fichiers. Rien n'est supprimé.
+@ act:gros Voir la liste
+# Empêcher un logiciel de s'ouvrir au démarrage | logiciel s'ouvre tout seul; elements d'ouverture; demarrage lent; ouverture automatique
+Ouvrez les réglages Ouverture.
+Choisissez le logiciel, puis cliquez sur le signe moins.
+@ reg:ouverture
+# Le Mac chauffe et souffle fort | ventilateur bruyant; mac chaud; mac souffle; surchauffe
+Posez-le sur une table dure, jamais sur un lit ou un coussin.
+Quittez les onglets et les logiciels ouverts.
+Je peux vous dire quel logiciel travaille trop.
+@ act:occupe Chercher le coupable
+# La batterie se vide vite | batterie mac; autonomie; batterie faible; mac se decharge
+Baissez la lumière de l'écran.
+Quittez les logiciels inutiles et débranchez les clés et disques.
+Je peux regarder l'âge et l'état de la batterie.
+@ act:batterie Contrôler la batterie
+# La batterie ne charge plus | mac ne charge pas; chargeur ne marche pas; branche mais ne charge pas; reste a 80
+Si elle s'arrête à 80 %, c'est normal : le Mac la protège.
+Essayez l'autre prise du Mac, puis un autre câble et une autre prise de courant.
+Regardez s'il y a de la poussière dans la prise.
+Éteignez le Mac, attendez 30 secondes branché, puis rallumez-le.
+@ act:batterie Contrôler la batterie
+# Mon disque est-il en bonne santé | etat du disque; disque dur fait du bruit; disque a changer; disque en panne
+Je peux demander au disque comment il va, et vérifier ses fichiers.
+@ act:disque Contrôler le disque
+# Vérifier et réparer le disque | utilitaire de disque; sos disque; reparer le disque; erreur disque
+Ouvrez Utilitaire de disque.
+Choisissez votre disque à gauche, puis cliquez sur S.O.S.
+@ act:disque Le vérifier pour moi
+
+## Démarrage
+# Le Mac ne s'allume plus | mac ne demarre pas; ecran noir au demarrage; mac mort; rien ne se passe
+Branchez le chargeur et attendez dix minutes.
+Gardez le bouton d'allumage appuyé dix secondes, relâchez, puis appuyez une fois.
+Débranchez tout le reste : clés, disques, imprimante.
+Essayez un autre chargeur ou une autre prise de courant.
+# Le Mac reste sur la pomme | bloque sur la pomme; barre de chargement bloquee; demarrage sans fin; logo apple bloque
+Attendez une heure : une mise à jour peut être longue.
+Débranchez tout sauf le chargeur. Éteignez dix secondes avec le bouton, puis rallumez.
+Sur un Mac avec puce Apple : gardez le bouton appuyé jusqu'à Options, puis Continuer, puis Utilitaire de disque.
+Sur un Mac Intel : gardez Commande et R appuyées au démarrage.
+Lancez S.O.S. sur le disque. Ne choisissez pas Effacer.
+# Un dossier avec un point d'interrogation clignote | dossier point d'interrogation; disque introuvable au demarrage
+Le Mac ne trouve plus son disque.
+Éteignez-le, attendez une minute, rallumez-le.
+Si le dossier revient, démarrez en mode récupération et lancez S.O.S. dans Utilitaire de disque.
+Si le disque n'apparaît pas dans la liste, il est sans doute en panne.
+# Démarrer sans rien charger | mode sans echec; demarrage sans extension; safe mode; safe boot
+Mac avec puce Apple : éteignez, gardez le bouton appuyé jusqu'aux options, choisissez le disque, gardez Majuscule et cliquez sur Continuer en mode sans échec.
+Mac Intel : rallumez en gardant Majuscule appuyée.
+Si tout marche ainsi, un logiciel qui s'ouvre au démarrage est en cause.
+# Le Mac redémarre tout seul | mac s'eteint tout seul; redemarre a cause d'un probleme; kernel panic; votre ordinateur a redemarre
+Débranchez tous les appareils, puis essayez une journée.
+Mettez le Mac et vos logiciels à jour.
+Je peux regarder combien de fois c'est arrivé.
+@ act:pannes Regarder les pannes
+# J'ai oublié le mot de passe du Mac | mot de passe session; mot de passe mac oublie; impossible d'ouvrir ma session
+Tapez un mauvais mot de passe trois fois.
+Un message propose de le réinitialiser avec votre compte Apple. Suivez-le.
+S'il ne vient pas, redémarrez en mode récupération : gardez le bouton appuyé (puce Apple), ou Commande et R (Intel).
+Ne laissez jamais quelqu'un au téléphone le faire à votre place.
+# Une mise à jour de macOS ne s'installe pas | mise a jour mac bloquee; mise a jour echoue; installation macos; impossible d'installer la mise a jour
+Branchez le chargeur et gardez au moins 30 Go libres.
+Redémarrez, puis réessayez.
+@ act:majfond Réparer les mises à jour
+# Mettre le Mac à jour | mettre a jour macos; nouvelle version mac; mise a jour logiciel
+Faites d'abord une sauvegarde.
+Ouvrez les réglages Mise à jour logicielle.
+Cliquez sur Mettre à jour et laissez le Mac branché.
+@ reg:maj
+# Mon Mac est trop vieux pour la mise à jour | mac plus compatible; plus de mise a jour; vieux mac
+Apple suit chaque version environ trois ans. Après, le Mac marche encore, mais il est moins protégé.
+Utilisez Firefox ou Chrome : ils restent à jour plus longtemps que Safari.
+Vérifiez aussi l'App Store pour vos logiciels.
+# L'heure ou la date est fausse | heure fausse; date fausse; decalage horaire; mauvais fuseau
+Ouvrez les réglages Date et heure.
+Activez Régler automatiquement.
+@ act:heure Remettre à l'heure
+
+## Son, micro et caméra
+# Plus de son sur le Mac | pas de son; mac muet; haut-parleur ne marche plus; je n'entends rien
+Appuyez sur la touche avec un haut-parleur et un plus, en haut du clavier.
+Débranchez les écouteurs et coupez le Bluetooth du casque.
+Ouvrez les réglages Son et choisissez les haut-parleurs.
+@ act:sonfond Réparer le son
+# Le son sort au mauvais endroit | son dans la tele; son dans le casque; changer la sortie du son; son sur l'ecran
+Ouvrez les réglages Son, puis Sortie.
+Cliquez sur l'appareil voulu.
+@ reg:son
+# Le son est trop faible | volume trop bas; son faible; augmenter le son
+Montez le volume du Mac, puis celui de la vidéo.
+Dans les réglages Son, vérifiez que la balance est au milieu.
+@ reg:son
+# Mon micro ne marche pas | on ne m'entend pas; micro mac; micro muet
+Ouvrez les réglages Confidentialité, puis Micro.
+Activez le logiciel d'appel, puis rouvrez-le.
+Dans les réglages Son, Entrée, parlez : la barre doit bouger.
+@ act:micfond Réparer le micro
+# La caméra ne marche pas | webcam noire; camera mac; on ne me voit pas; facetime camera; aucune camera
+Fermez les autres logiciels qui utilisent la caméra.
+Ouvrez les réglages Confidentialité, puis Appareil photo, et activez le logiciel.
+@ act:micfond Réparer la caméra
+# Faire un appel FaceTime | facetime; appel video; appeler mes enfants
+Ouvrez FaceTime.
+Cliquez sur Nouveau FaceTime et tapez un nom, un numéro ou une adresse.
+Pour quelqu'un sans appareil Apple, choisissez Créer un lien et envoyez-le.
+@ app:FaceTime
+# L'ordinateur lit tout à voix haute | voiceover; mac parle; voix qui lit l'ecran
+C'est VoiceOver. Appuyez sur Commande et F5 pour le couper.
+Sur un clavier récent, gardez aussi la touche Fn.
+@ reg:voix
+
+## Clavier, souris et pavé
+# Mon clavier écrit de mauvaises lettres | clavier anglais; clavier qwerty; a la place de q; mauvais clavier; lettres melangees
+Regardez le petit drapeau ou les lettres en haut à droite, près de l'heure.
+Choisissez Français.
+@ act:clavfr Remettre en français
+# Taper les accents et les symboles | signes du clavier; accent majuscule; symbole euro; accolade; crochet; barre verticale
+@ : la touche à gauche du 1.
+€ : Option et la touche $.
+É : gardez la touche E appuyée avec Majuscule, puis choisissez.
+Crochets : Option, Majuscule et la parenthèse.
+Pour tout le reste : Contrôle, Commande et espace.
+# Le clavier ne marche plus | clavier mac en panne; clavier sans fil; touches ne marchent pas
+Clavier sans fil : éteignez-le, rallumez-le, ou reliez-le au Mac avec son câble de charge.
+Redémarrez le Mac.
+Je peux vérifier les réglages qui bloquent les touches.
+@ act:clavfond Réparer le clavier
+# La souris ou le pavé ne marche plus | souris bloquee; pave tactile mac; trackpad; curseur bloque; souris sans fil
+Souris sans fil : éteignez-la dessous, rallumez-la, puis rechargez-la.
+Commande et la barre d'espace, tapez Bluetooth, puis Entrée : vérifiez qu'elle est connectée.
+Redémarrez le Mac avec Contrôle, Commande et le bouton d'allumage.
+@ act:sourisfond Réparer la souris
+# La souris défile à l'envers | defilement inverse; molette a l'envers; sens du defilement
+Ouvrez les réglages de la souris ou du trackpad.
+Désactivez Défilement naturel.
+@ act:defile Changer le sens
+# La souris va trop vite ou trop lentement | vitesse de la souris; curseur trop rapide; double-clic trop rapide
+Ouvrez les réglages de la souris.
+Changez la vitesse de déplacement et celle du double-clic.
+@ reg:souris
+# Le Mac dicte ou complète mes mots tout seul | correction automatique; mot change tout seul; autocorrection; le mac corrige
+Ouvrez les réglages Clavier.
+Cliquez sur Modifier à côté de Méthodes de saisie.
+Désactivez Corriger l'orthographe automatiquement.
+@ reg:clavier
+# Régler le clavier au bureau pour les malvoyants | clavier a l'ecran; clavier visuel; ecrire avec la souris
+Ouvrez les réglages Accessibilité, puis Clavier.
+Activez Clavier d'accessibilité.
+@ reg:accessibilite
+
+## Internet sur le Mac
+# Plus d'Internet sur le Mac | internet ne marche plus; pas de connexion; vous n'etes pas connecte a internet; mac hors ligne
+Regardez si Internet marche sur votre téléphone, avec le même Wi-Fi.
+Coupez puis rallumez le Wi-Fi, en haut à droite.
+@ act:netfond Réparer Internet
+# Se connecter à un Wi-Fi | connecter au wifi; choisir le wifi
+Cliquez sur les ondes du Wi-Fi, en haut à droite.
+Choisissez le nom de votre box.
+Tapez le code écrit sous la box, en respectant les majuscules.
+@ reg:wifi
+# Le Wi-Fi se coupe tout le temps | wifi instable; wifi coupe; connexion coupe
+Rapprochez-vous de la box pour essayer.
+Oubliez le réseau, puis reconnectez-vous.
+@ act:netfond Réparer Internet
+# Retrouver le mot de passe du Wi-Fi | mot de passe wifi; code wifi oublie; voir le mot de passe wifi; cle wifi
+Ouvrez les réglages Wi-Fi.
+Cliquez sur les trois points à côté de votre réseau, puis Copier le mot de passe.
+Collez-le dans un message pour le lire.
+@ reg:wifi
+# Safari ne s'ouvre plus ou se bloque | safari plante; safari bloque; safari lent; navigateur bloque
+Appuyez sur Commande, Option et Échap, choisissez Safari, puis Forcer à quitter.
+Rouvrez Safari en gardant la touche Majuscule appuyée : les anciennes pages ne reviennent pas.
+@ act:navfond Réparer le navigateur
+# Une page affiche une alerte de virus | votre mac est infecte; alerte virus; appelez ce numero; page bloquee; support apple appelez
+C'est une arnaque. Votre Mac n'a rien. N'appelez pas et ne payez pas.
+Appuyez sur Commande, Option et Échap, choisissez votre navigateur, puis Forcer à quitter.
+Rouvrez-le en gardant Majuscule appuyée.
+Si vous avez donné un numéro de carte, appelez votre banque tout de suite.
+@ act:navfond Fermer et nettoyer le navigateur
+# Des publicités s'affichent partout | pub partout; publicites en haut a droite; notifications de sites; pubs mac; fenetres de pub
+Ce sont souvent des sites qui ont le droit d'envoyer des notifications.
+Dans Safari : Réglages, Sites web, Notifications. Refusez tout.
+Dans Chrome : Paramètres, Confidentialité, Paramètres des sites, Notifications.
+@ act:navfond Les bloquer pour moi
+# Ma page d'accueil a changé toute seule | moteur de recherche change; yahoo a la place de google; page d'accueil modifiee; safe finder; recherche detournee
+Un logiciel publicitaire est sans doute installé.
+Safari : Réglages, Extensions. Retirez ce que vous ne connaissez pas.
+Safari : Réglages, Général. Remettez votre page d'accueil.
+@ act:adware Chercher les intrus
+# Changer de navigateur par défaut | navigateur par defaut; ouvrir les liens avec chrome; liens s'ouvrent dans safari
+Ouvrez les réglages Bureau et Dock.
+Descendez jusqu'à Navigateur web par défaut.
+@ reg:dock
+# Vider l'historique de Safari | effacer historique; vider le cache; effacer les cookies
+Ouvrez Safari.
+Cliquez sur le menu Safari, puis Effacer l'historique.
+Choisissez la période. Vous serez déconnecté de certains sites.
+@ app:Safari
+# Retrouver mes mots de passe | mots de passe enregistres; trousseau; ou sont mes mots de passe; app mots de passe
+Ouvrez Mots de passe. Sur un Mac plus ancien, c'est dans les Réglages Système.
+Tapez votre mot de passe de session.
+Cherchez le nom du site.
+@ reg:motsdepasse
+# Le Mac demande sans arrêt le mot de passe du trousseau | trousseau session; trousseau d'acces; keychain; accountsd; veut utiliser le trousseau
+Tapez le mot de passe de votre session, puis cliquez sur Toujours autoriser.
+Si le mot de passe a changé, tapez l'ancien une fois.
+Redémarrez ensuite le Mac.
+# Mettre un site en favori | ajouter un favori; signet safari; garder un site
+Ouvrez le site dans Safari.
+Appuyez sur Commande et D.
+Choisissez Favoris, puis Ajouter.
+# Envoyer un fichier à mon iPhone | airdrop; envoyer photo iphone; airdrop ne marche pas
+Allumez le Wi-Fi et le Bluetooth des deux côtés.
+Ouvrez le Finder, puis AirDrop. En bas, choisissez Tout le monde.
+Faites glisser le fichier sur votre iPhone, puis acceptez dessus.
+@ reg:airdrop
+
+## Bluetooth et appareils
+# Le Bluetooth ne marche plus | bluetooth mac; casque bluetooth; airpods ne se connectent pas; appareil bluetooth
+Éteignez puis rallumez l'appareil, et chargez-le.
+Dans les réglages Bluetooth, oubliez l'appareil, puis reconnectez-le.
+@ act:bluefond Réparer le Bluetooth
+# Ma clé USB ou mon disque n'apparaît pas | cle usb mac; disque externe invisible; disque dur externe; cle non reconnue
+Essayez une autre prise et un autre câble.
+Si le Mac demande d'autoriser l'accessoire, cliquez sur Autoriser.
+@ act:usbfond Chercher le disque
+# Je ne peux rien copier sur ma clé ou mon disque | disque en lecture seule; cle protegee; impossible de copier; ntfs; sens interdit sur le disque
+Le disque est souvent préparé pour Windows, en NTFS. Le Mac sait le lire, mais pas écrire dessus.
+Copiez d'abord tout ce qu'il contient ailleurs.
+Ensuite, dans Utilitaire de disque, Effacer, choisissez exFAT. Il marchera sur Mac et sur PC.
+Effacer supprime tout ce qu'il y a dessus.
+@ act:usbfond Regarder mon disque
+# Éjecter une clé USB | retirer une cle; enlever le disque; disque non ejecte correctement
+Faites glisser l'icône de la clé sur la corbeille.
+Attendez qu'elle disparaisse, puis débranchez-la.
+# Mon iPhone n'apparaît pas sur le Mac | iphone non reconnu; brancher iphone; synchroniser iphone
+Déverrouillez l'iPhone et touchez Se fier à cet ordinateur.
+Essayez un autre câble : certains ne font que recharger.
+Ouvrez le Finder : l'iPhone est dans la colonne de gauche.
+# Le deuxième écran ne s'affiche pas | ecran externe; brancher un ecran; ecran hdmi; second moniteur; tele sur le mac
+Renfoncez le câble des deux côtés et choisissez la bonne entrée sur l'écran.
+Débranchez l'adaptateur dix secondes, puis rebranchez-le.
+Dans les réglages Moniteurs, gardez Option appuyée et cliquez sur Détecter les moniteurs.
+@ reg:ecran
+# Afficher la même image sur la télé | airplay; recopie d'ecran; mac sur la tele; dupliquer l'ecran
+Cliquez sur le centre de contrôle, en haut à droite.
+Cliquez sur Recopie de l'écran, puis sur votre télé.
+Avec un câble HDMI, ouvrez les réglages Moniteurs et choisissez Recopie.
+
+## Imprimer sur le Mac
+# Mon imprimante n'imprime pas | imprimante ne marche plus; rien ne sort; imprimante mac; impression bloquee; file d'attente
+Vérifiez qu'elle est allumée, avec du papier.
+@ act:impfond Réparer l'imprimante
+# Installer une imprimante sur le Mac | ajouter une imprimante; nouvelle imprimante; airprint; mac ne trouve pas l'imprimante
+Allumez l'imprimante, sur le même Wi-Fi que le Mac.
+Presque toutes les imprimantes récentes marchent sans rien installer, avec AirPrint.
+@ act:impajout L'installer pour moi
+# L'imprimante est en pause | imprimante suspendue; reprendre l'impression; imprimante pause
+Ouvrez les réglages Imprimantes, puis la vôtre.
+Cliquez sur File d'attente, puis Reprendre.
+@ act:impfond La remettre en marche
+# Annuler une impression | arreter l'impression; supprimer un document en attente; vider la file
+Cliquez sur l'icône de l'imprimante, dans le Dock.
+Cliquez sur la croix à côté du document.
+@ act:file Tout annuler
+# Remettre les imprimantes à zéro | reinitialiser le systeme d'impression; supprimer toutes les imprimantes
+Ouvrez les réglages Imprimantes.
+Gardez Contrôle appuyée et cliquez sur la liste, puis Réinitialiser le système d'impression.
+Toutes les imprimantes sont enlevées. Il faut ensuite les rajouter.
+@ reg:imprimantes
+# Imprimer en noir et blanc | noir et blanc; economiser l'encre; niveau de gris
+Appuyez sur Commande et P.
+Ouvrez les options et choisissez Noir et blanc, ou Niveaux de gris.
+# Imprimer des deux côtés | recto verso; imprimer recto-verso; deux faces
+Appuyez sur Commande et P.
+Cochez Recto verso. Si ce n'est pas proposé, votre imprimante ne sait pas le faire toute seule.
+# Scanner avec le Mac | scanner un document; numeriser un document; scanner ne marche pas; scan mac; transfert d'images
+Posez la feuille face contre la vitre.
+Ouvrez Transfert d'images, puis choisissez votre appareil à gauche.
+Choisissez PDF et le dossier, puis Numériser.
+@ app:Image Capture
+# Scanner un papier avec mon iPhone | scanner sans scanner; photo d'un document; scan iphone
+Sur le bureau, faites un clic droit.
+Choisissez Importer depuis l'iPhone, puis Scanner des documents.
+Visez la feuille. Le PDF arrive sur le Mac.
+
+## Mail sur le Mac
+# Je ne reçois plus mes mails dans Mail | mail ne recoit plus; mail mac bloque; plus de mails; mail hors connexion; eclair dans mail
+Vérifiez Internet dans Safari.
+Dans Mail, menu Boîte aux lettres, choisissez Mettre tous les comptes en ligne.
+@ act:mailfond Réparer Mail
+# Mes mails ne partent pas | mail non envoye; boite d'envoi mac; serveur d'envoi; smtp hors connexion
+Regardez dans Boîte d'envoi : un fichier de plus de 20 Mo bloque souvent tout.
+Je peux vérifier et corriger le serveur d'envoi.
+@ act:mailfond Réparer Mail
+# Mail demande sans arrêt le mot de passe | mot de passe mail refuse; saisir le mot de passe; compte mail; mail redemande
+Essayez ce mot de passe sur le site de votre messagerie, dans Safari.
+S'il marche, ouvrez les réglages Comptes Internet, retirez le compte et rajoutez-le. Vos mails restent chez votre fournisseur si le compte est en IMAP.
+Gmail, Yahoo et Outlook.com : passez par leur page de connexion, pas par « Autre compte ».
+Free, Orange, SFR : utilisez le mot de passe de la messagerie, pas celui de la box.
+@ reg:comptes
+# Ajouter une adresse mail dans Mail | ajouter un compte mail; configurer mail; nouvelle adresse
+Ouvrez les réglages Comptes Internet, puis Ajouter un compte.
+Choisissez votre fournisseur, ou Autre compte, puis Compte Mail.
+Je peux vous donner les serveurs exacts.
+@ reg:comptes
+# Des mails ont disparu dans Mail | mails disparus; boite vide; message introuvable; corps du message vide
+Regardez dans Corbeille, Indésirables et Archives.
+Choisissez la boîte, puis menu Boîte aux lettres, Reconstruire.
+Vérifiez aussi sur le site de votre messagerie.
+@ act:mailfond Réparer Mail
+# Mail ne s'ouvre plus | mail plante; mail se ferme tout seul; mail bloque a l'ouverture
+Ouvrez Mail en gardant la touche Majuscule appuyée.
+Redémarrez le Mac.
+@ act:mailfond Réparer Mail
+# Joindre un fichier à un mail | piece jointe mail; envoyer une photo par mail; trombone
+Ouvrez un nouveau message.
+Cliquez sur le trombone, puis choisissez le fichier.
+Au-dessus de 20 Mo, Mail propose Mail Drop : acceptez.
+# Une pièce jointe ne s'ouvre pas | piece jointe mac; winmail.dat; ouvrir une piece jointe
+Gardez Contrôle et cliquez sur la pièce jointe, puis Enregistrer.
+Montrez-moi ensuite le fichier.
+Un fichier winmail.dat vient d'Outlook : demandez à l'expéditeur de renvoyer en PDF.
+@ act:fichier Choisir le fichier
+# Ajouter une signature dans Mail | signature mail; mon nom en bas des mails
+Ouvrez Mail, puis menu Mail, Réglages, Signatures.
+Choisissez votre compte, puis le signe plus.
+Tapez votre texte.
+@ app:Mail
+# Outlook ne marche plus sur le Mac | outlook mac; outlook bloque; outlook ne recoit plus; outlook plante
+Vérifiez que le menu Outlook n'est pas sur Travailler hors connexion.
+Menu Aide, Rechercher les mises à jour.
+@ act:outlfond Réparer Outlook
+# Thunderbird ne marche plus sur le Mac | thunderbird mac; thunderbird bloque; thunderbird ne recoit plus
+Fermez Thunderbird avec Commande et Q, puis rouvrez-le.
+@ act:tbfond Réparer Thunderbird
+
+## Word, Excel, Pages
+# Word ou Excel ne s'ouvre plus | word mac; excel plante; word se ferme; office mac; powerpoint
+Redémarrez le Mac.
+Mettez Office à jour : dans Word, menu Aide, Rechercher les mises à jour.
+@ act:officefond Réparer Word et Excel
+# J'ai perdu mon document Word | word recuperer; document non enregistre; recuperation automatique
+Rouvrez Word : il propose souvent le document récupéré.
+Sinon, menu Fichier, Ouvrir récent.
+Regardez aussi les anciennes versions : menu Fichier, Parcourir l'historique.
+@ act:wordrecup Chercher les documents récupérés
+# Ouvrir un document Word sans Word | ouvrir docx sans office; word gratuit; pages; fichier docx
+Pages, gratuit chez Apple, ouvre les fichiers Word. Numbers ouvre Excel, Keynote ouvre PowerPoint.
+Pour le renvoyer en Word : menu Fichier, Exporter vers, Word.
+@ app:Pages
+# Quelqu'un ne peut pas ouvrir mon fichier Pages | fichier pages sur windows; envoyer un document pages; pages en word
+Ouvrez le document dans Pages.
+Menu Fichier, Exporter vers, puis PDF ou Word.
+Envoyez ce nouveau fichier.
+# Word demande une licence | activer word mac; abonnement office; licence office; word en lecture seule
+Ouvrez Word, puis connectez-vous avec le compte Microsoft de l'achat.
+Vérifiez sur account.microsoft.com que l'abonnement est encore actif.
+Sans abonnement, Pages et Numbers sont gratuits.
+
+## iCloud et compte Apple
+# iCloud est plein | stockage icloud plein; plus de place icloud; icloud sature; payer icloud
+Ouvrez les réglages, puis votre nom, puis iCloud, et Gérer.
+Effacez les vieilles sauvegardes d'iPhone et les gros fichiers.
+Attention : une photo effacée du Mac l'est aussi de l'iPhone.
+Un mail qui réclame un paiement iCloud est souvent une arnaque : passez toujours par les réglages.
+@ reg:icloud
+# Mot de passe Apple oublié | compte apple bloque; identifiant apple; apple id; mot de passe icloud
+Allez sur iforgot.apple.com.
+Tapez votre adresse ou votre numéro.
+Validez sur votre iPhone, si vous en avez un.
+Ne donnez jamais le code reçu à quelqu'un qui vous appelle.
+@ url:https://iforgot.apple.com
+# Mes photos ne sont pas sur le Mac | photos icloud; photos iphone sur mac; synchroniser les photos
+Ouvrez Photos, puis menu Photos, Réglages, iCloud.
+Cochez Photos iCloud.
+Faites la même chose sur l'iPhone, avec le même compte.
+Laissez le Mac branché et en Wi-Fi : cela peut durer une nuit.
+@ app:Photos
+# Importer les photos de mon iPhone | copier photos iphone; brancher iphone photos; transferer photos
+Branchez l'iPhone et touchez Se fier.
+Ouvrez Photos, puis choisissez l'iPhone à gauche.
+Cliquez sur Importer toutes les nouvelles photos.
+@ app:Photos
+# Photos ne s'ouvre plus | bibliotheque photos abimee; reparer photos; photos plante
+Quittez Photos.
+Rouvrez-le en gardant Option et Commande appuyées.
+Choisissez Réparer. Cela peut durer plusieurs heures.
+Vos photos ne sont pas effacées.
+# Une photo HEIC ne s'ouvre pas | heic; photo iphone sur pc; convertir heic; photo en jpg
+Ouvrez la photo dans Aperçu.
+Menu Fichier, Exporter, puis choisissez JPEG.
+Pour plusieurs photos : sélectionnez-les, clic droit, Actions rapides, Convertir l'image.
+
+## Sauvegarde
+# Sauvegarder mon Mac | time machine; faire une sauvegarde; copier mes fichiers; disque de sauvegarde
+Branchez un disque externe vide, deux fois plus grand que celui du Mac.
+Ouvrez les réglages Time Machine, puis Ajouter un disque.
+La première copie dure plusieurs heures. Ensuite, tout est automatique.
+@ reg:timemachine
+# Time Machine ne marche plus | sauvegarde echouee; time machine bloque; sauvegarde impossible; preparation de la sauvegarde
+Vérifiez que le disque est branché et qu'il n'est pas plein.
+Je peux regarder et relancer la sauvegarde.
+@ act:tmfond Réparer la sauvegarde
+# Récupérer une ancienne version d'un fichier | restaurer un fichier; revenir en arriere fichier; version precedente
+Branchez le disque de sauvegarde.
+Ouvrez le dossier du fichier, puis Time Machine.
+Remontez dans le temps avec les flèches, choisissez le fichier, puis Restaurer.
+@ act:tmouvre Ouvrir Time Machine
+# Passer à un nouveau Mac | assistant migration; changer de mac; transferer vers un nouveau mac
+Mettez les deux Mac côte à côte, branchés, sur le même Wi-Fi.
+Ouvrez Assistant migration sur les deux.
+Sur le nouveau, choisissez Depuis un Mac. Suivez les étapes.
+@ app:Migration Assistant
+# Effacer mon Mac avant de le vendre | vendre mon mac; remettre a zero; reinitialiser le mac; donner mon mac
+Faites d'abord une sauvegarde.
+Ouvrez les réglages Général, puis Transférer ou réinitialiser.
+Cliquez sur Effacer contenu et réglages. Il se déconnecte aussi d'iCloud.
+Tout est supprimé : vérifiez deux fois votre sauvegarde.
+@ reg:reset
+
+## Protection
+# Le Mac a-t-il besoin d'un antivirus | antivirus mac; virus mac; mon mac a un virus; proteger mon mac
+macOS a déjà une protection, qui se met à jour toute seule.
+Les vrais dangers sont les fausses alertes, les faux logiciels et les appels de faux techniciens.
+OptiMac, de SecureeTech, cherche les logiciels malveillants.
+@ act:adware Chercher les intrus
+# Mon Mac a un logiciel malveillant | malware; adware; mackeeper; logiciel espion; advanced mac cleaner; logiciel inconnu
+Ne payez rien à un logiciel que vous n'avez pas choisi.
+Je regarde ce qui se lance en cachette.
+@ act:adware Chercher les intrus
+# Quelqu'un contrôle mon Mac à distance | prise en main; anydesk; teamviewer; escroc dans mon mac; faux technicien
+Coupez Internet tout de suite : débranchez la box.
+Quittez le logiciel de prise en main : Commande, Option et Échap.
+Appelez votre banque si vous avez montré vos comptes.
+Changez vos mots de passe depuis un autre appareil.
+@ act:distance Voir les logiciels de prise en main
+# Autoriser un logiciel à voir l'écran ou les fichiers | acces complet au disque; enregistrement de l'ecran; autorisation mac; demande l'acces
+Ouvrez les réglages Confidentialité et sécurité.
+Choisissez la ligne demandée, puis activez le logiciel.
+Ne le faites jamais à la demande de quelqu'un au téléphone.
+@ reg:confid
+# Activer le pare-feu | pare-feu mac; firewall; coupe-feu
+Ouvrez les réglages Réseau, puis Coupe-feu.
+Activez-le.
+@ reg:parefeu
+# Protéger le Mac en cas de vol | filevault; localiser mon mac; mac vole; chiffrer
+Activez Localiser mon Mac dans les réglages, votre nom, puis iCloud.
+Activez FileVault dans Confidentialité et sécurité. Notez la clé de secours sur papier.
+En cas de vol, allez sur icloud.com/find depuis un autre appareil.
+@ reg:confid
+
+## Au quotidien
+# Couper les notifications | messages en haut a droite; ne pas deranger; bulles; notifications mac
+Cliquez sur le centre de contrôle, en haut à droite, puis Concentration.
+Pour un seul logiciel, ouvrez les réglages Notifications.
+@ reg:notifications
+# Lire un CD ou un DVD | lecteur dvd; mac sans lecteur; inserer un cd
+Les Mac récents n'ont plus de lecteur. Il faut un lecteur USB externe.
+Ouvrez ensuite Lecteur DVD, ou VLC.
+# Une vidéo ne se lit pas | lire un mkv; avi mac; quicktime; video sans son; video ne marche pas
+QuickTime ne lit pas tous les formats.
+VLC, gratuit, lit presque tout.
+@ url:https://www.videolan.org/vlc/download-macosx.html
+# Écrire un petit texte | textedit; bloc-notes mac; notes; taper un texte
+Ouvrez Notes pour un pense-bête, ou TextEdit pour une lettre simple.
+Pages est gratuit pour une belle mise en page.
+@ app:Notes
+# Dicter au lieu d'écrire | dictee vocale; parler au lieu de taper; siri
+Ouvrez les réglages Clavier, puis activez Dictée.
+Cliquez dans un texte, puis appuyez sur la touche avec un micro.
+@ reg:clavier
+# Changer la langue du Mac | mac en anglais; mettre en francais; langue; menus en anglais
+Ouvrez les réglages Langue et région.
+Ajoutez Français et placez-le en premier.
+Redémarrez.
+@ reg:langue
+# Régler la luminosité | ecran sombre; ecran trop lumineux; luminosite; ecran pas assez clair
+Appuyez sur la touche avec un soleil, en haut du clavier.
+Ou cliquez sur le centre de contrôle, puis Moniteur.
+@ reg:ecran
+# L'écran du Mac clignote ou a des traits | ecran clignote; lignes sur l'ecran; taches; ecran vert
+Redémarrez le Mac.
+Branchez un autre écran ou une télé pour comparer.
+@ piece:ecran
+# La barre près de l'heure manque de place | icone cachee par l'encoche; bouee disparue; icones en haut a droite
+Sur un portable récent, l'encoche cache des icônes quand il y en a trop.
+Quittez des logiciels de la barre du haut.
+Gardez Commande appuyée pour déplacer une icône vers l'heure.

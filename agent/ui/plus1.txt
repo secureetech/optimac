@@ -1,0 +1,129 @@
+## Word sur Mac
+Changer la taille des lettres dans Word|taille police word;ecrire plus gros word|Sélectionnez le texte.;Dans l'onglet Accueil, changez le nombre à côté du nom de l'écriture.
+Changer l'écriture dans Word|police word;autre ecriture word|Sélectionnez le texte.;Dans l'onglet Accueil, ouvrez la liste des écritures et choisissez.
+Mettre une page en paysage dans Word|page horizontale word;orientation word|Ouvrez l'onglet Mise en page.;Cliquez sur Orientation, puis Paysage.
+Numéroter les pages dans Word|numero de page word|Ouvrez l'onglet Insertion.;Cliquez sur Numéro de page, puis choisissez l'endroit.
+Mettre une photo dans Word|image word;inserer photo word|Ouvrez l'onglet Insertion, puis Images.;Choisissez la photo.;Clic droit dessus, Habillage, Carré, pour la déplacer librement.
+Faire un tableau dans Word|tableau word;colonnes lignes word|Ouvrez l'onglet Insertion, puis Tableau.;Choisissez le nombre de cases.
+Une page vide ne s'efface pas dans Word|page blanche word;supprimer une page word|Placez-vous sur la page vide.;Affichez les signes cachés avec le bouton ¶.;Effacez les signes un par un, et le saut de page.
+Corriger les fautes dans Word|correcteur word;orthographe word;souligne en rouge|Clic droit sur le mot souligné en rouge.;Choisissez le bon mot.;Pour tout relire : onglet Révision, puis Éditeur.
+Word corrige en anglais|langue word;word anglais;correction anglaise|Sélectionnez tout avec Commande et A.;Menu Outils, Langue, choisissez Français.
+Enregistrer un document Word en PDF|word en pdf mac;pdf depuis word|Menu Fichier, puis Enregistrer sous.;À Format de fichier, choisissez PDF.
+Faire une lettre dans Word|ecrire une lettre;modele de lettre;courrier|Dans Word, menu Fichier, Nouveau à partir d'un modèle.;Tapez « lettre » et choisissez.;Remplacez le texte par le vôtre.
+Imprimer des étiquettes ou des enveloppes dans Word|etiquettes word;enveloppe word|Ouvrez l'onglet Publipostage.;Choisissez Étiquettes ou Enveloppes, puis la marque et le numéro écrits sur la boîte.
+Le texte de Word se remplace quand j'écris|mode refrappe;texte efface en ecrivant word|Menu Word, Préférences, Édition.;Décochez Remplacer la sélection ou Mode Refrappe.
+Word affiche des signes bizarres|points entre les mots word;signe paragraphe;marques word|Cliquez sur le bouton ¶ dans l'onglet Accueil.
+Le document Word est en lecture seule|lecture seule word;impossible de modifier word|Menu Fichier, Enregistrer sous, avec un autre nom.;Si Word demande une licence, connectez-vous avec le compte de l'achat.
+Word est très lent|word rame;word long a ouvrir|Fermez les autres documents.;Enregistrez-le sur le Mac, pas sur une clé.|act:officefond
+Une barre de Word a disparu|ruban disparu;menu word disparu|Cliquez sur un onglet, par exemple Accueil.;Menu Affichage, puis cochez Ruban.
+Deux personnes dans le même document Word|suivi des modifications;commentaire word|Onglet Révision, activez Suivi des modifications.;Chaque changement apparaît en couleur.;Cliquez sur Accepter pour le garder.
+Word dit que le document est verrouillé|verrouille par un autre utilisateur;fichier verrouille word|Fermez Word sur les autres appareils.;Redémarrez le Mac.
+Mettre deux colonnes dans Word|colonnes word;texte en deux colonnes|Sélectionnez le texte.;Onglet Mise en page, puis Colonnes.
+Changer l'espace entre les lignes dans Word|interligne word;lignes trop espacees|Sélectionnez le texte.;Onglet Accueil, bouton Interligne, choisissez 1,0.
+Chercher et remplacer dans Word|remplacer un mot word|Menu Édition, Rechercher, Remplacer.;Tapez l'ancien mot, puis le nouveau.
+## Excel et Numbers sur Mac
+Faire une somme dans Excel|additionner excel;total excel;somme automatique|Cliquez sous la colonne de nombres.;Onglet Accueil, cliquez sur Σ, puis Entrée.
+Faire une somme dans Numbers|additionner numbers;total numbers|Cliquez dans la case du total.;Bouton Insérer, en haut, puis Somme.
+La case affiche des dièses|####;diese excel;colonne trop petite|La colonne est trop étroite.;Double-cliquez sur la ligne entre les deux lettres, en haut.
+Élargir une colonne dans Excel|largeur colonne excel|Mettez la souris entre deux lettres, tout en haut.;Faites glisser.
+Trier une liste dans Excel|ordre alphabetique excel;trier excel|Cliquez dans la liste.;Onglet Données, puis A Z.;Acceptez d'étendre la sélection : les lignes restent ensemble.
+Filtrer une liste dans Excel|filtre excel|Onglet Données, puis Filtrer.;Cliquez sur la petite flèche en haut de la colonne.
+Figer la première ligne dans Excel|bloquer la ligne du haut;figer les volets|Onglet Affichage, puis Figer la ligne supérieure.
+Imprimer un tableau Excel sur une page|excel trop grand imprimer;imprimer excel|Onglet Mise en page.;À Largeur et à Hauteur, choisissez 1 page.;Mettez la page en paysage.
+Un nombre devient une date dans Excel|excel transforme en date;format date excel|Sélectionnez les cases.;Onglet Accueil, choisissez Texte dans la liste des formats.;Retapez le nombre.
+Le zéro du début disparaît dans Excel|zero disparait excel;numero de telephone excel|Mettez d'abord la case au format Texte.;Retapez le numéro.
+Ajouter une ligne dans Excel|inserer ligne excel;ajouter colonne excel|Clic droit sur le numéro de la ligne.;Choisissez Insérer.
+La case affiche #VALEUR!|#valeur;erreur excel valeur|Une des cases contient du texte à la place d'un nombre.;Retapez les nombres sans espace.
+La case affiche #REF!|#ref;erreur excel ref|Une case utilisée dans le calcul a été effacée.;Annulez avec Commande et Z.
+La case affiche #DIV/0!|#div/0;division par zero|Le calcul divise par une case vide ou par zéro.;Remplissez cette case.
+La case affiche #NOM?|#nom;erreur excel nom|Le nom de la formule est mal écrit.;Vérifiez les accents, par exemple SOMME.
+Faire un graphique dans Excel|graphique excel;camembert excel|Sélectionnez les nombres et leurs noms.;Onglet Insertion, puis choisissez un graphique.
+Faire un budget simple|tableau de comptes;gerer mon budget;tenir mes comptes|Ouvrez Numbers, puis Nouveau document.;Choisissez le modèle Budget personnel.;Remplacez les nombres par les vôtres.|app:Numbers
+Envoyer un tableau Numbers à quelqu'un sur PC|numbers en excel;exporter numbers|Menu Fichier, Exporter vers, Excel.;Envoyez ce nouveau fichier.
+Mettre des euros dans Excel|format euro excel;monnaie excel|Sélectionnez les cases.;Onglet Accueil, choisissez Monétaire.
+Protéger un tableau par un mot de passe|mot de passe excel;proteger excel|Menu Fichier, Mots de passe.;Notez-le sur papier : personne ne peut le retrouver.
+## Présentations
+Faire un diaporama de photos|diaporama photos;montrer mes photos|Ouvrez Photos et sélectionnez les photos.;Menu Fichier, Lire le diaporama.|app:Photos
+Lancer une présentation|lancer powerpoint;plein ecran keynote|Dans Keynote, cliquez sur Lire.;Dans PowerPoint, onglet Diaporama, À partir du début.;Échap pour en sortir.
+Envoyer un Keynote à quelqu'un sur PC|keynote en powerpoint|Menu Fichier, Exporter vers, PowerPoint.
+Mettre une vidéo dans une présentation|video powerpoint;video keynote|Faites glisser la vidéo sur la page.;Envoyez la présentation avec la vidéo si elle est sur une clé.
+Ajouter une page à une présentation|nouvelle diapositive|Cliquez sur la page précédente à gauche.;Cliquez sur le signe plus.
+## Mail, mode d'emploi
+Changer la taille du texte dans Mail|mail ecrit trop petit;agrandir mail|Menu Mail, Réglages, Polices et couleurs.;Augmentez la taille de Police des messages.
+Ranger mes mails dans des dossiers|dossier mail;classer mails;boite aux lettres|Menu Boîte aux lettres, Nouvelle boîte aux lettres.;Donnez un nom.;Faites glisser vos mails dedans.
+Supprimer beaucoup de mails d'un coup|effacer tous les mails;vider ma boite mail|Cliquez sur le premier mail.;Gardez Majuscule et cliquez sur le dernier.;Appuyez sur la touche Effacer.
+Marquer un mail comme non lu|remettre non lu;mail non lu|Clic droit sur le mail.;Choisissez Marquer comme non lu.
+Mettre un mail en indésirable|spam mail mac;courrier indesirable|Choisissez le mail.;Cliquez sur le bouton avec une corbeille et une croix.;Mail apprend et trie les suivants.
+Bloquer quelqu'un dans Mail|bloquer expediteur mail mac|Ouvrez un mail de cette personne.;Cliquez sur son nom, puis Bloquer le contact.
+Annuler l'envoi d'un mail|annuler envoi mail mac;mail parti trop vite|Cliquez sur Annuler l'envoi, en bas à gauche, dans les 10 secondes.;Dans les réglages de Mail, Rédaction, allongez ce temps jusqu'à 30 secondes.
+Envoyer un mail plus tard|programmer un mail;envoi differe|Écrivez le mail.;Cliquez sur la petite flèche à côté de l'avion, puis choisissez l'heure.
+Répondre à tout le monde|repondre a tous;double fleche|Ouvrez le mail.;Cliquez sur la double flèche.
+Mettre quelqu'un en copie cachée|cci;copie cachee|Dans un nouveau mail, cliquez sur le bouton à gauche de l'objet.;Cochez Champ Cci.
+Les images d'un mail ne s'affichent pas dans Mail|images mail mac;carre vide mail|Cliquez sur Charger le contenu distant, en haut du mail.;Ne le faites pas pour un mail suspect.
+Voir la vraie adresse de l'expéditeur|qui m'ecrit;adresse cachee;faux expediteur|Cliquez sur la petite flèche à côté du nom.;Lisez bien ce qui suit l'arobase.
+Un mail s'ouvre avec des signes bizarres|caracteres bizarres mail;mail illisible|Menu Présentation, Codage du texte.;Choisissez Unicode UTF-8, puis Occidental.
+Retrouver un mail dans Mail|chercher un mail mac;recherche mail|Cliquez sur la loupe, en haut à droite.;Tapez un nom ou un mot.;Choisissez Toutes, à gauche, pour chercher partout.
+La recherche de Mail ne trouve rien|recherche mail vide;mail recherche en panne|Il faut refaire l'index du Mac.|act:spotlight
+Mes mails restent dans la boîte d'envoi|boite d'envoi bloquee mac|Ouvrez Boîte d'envoi, à gauche.;Double-cliquez sur le mail et retirez les grosses photos.;Renvoyez-le.|act:mailfond
+Imprimer un mail|imprimer mail mac|Ouvrez le mail.;Appuyez sur Commande et P.
+Enregistrer un mail en PDF|mail en pdf;garder un mail|Ouvrez le mail.;Menu Fichier, Exporter au format PDF.
+Enregistrer toutes les photos d'un mail|enregistrer pieces jointes|Mettez la souris sous l'objet du mail.;Cliquez sur le trombone, puis Tout enregistrer.
+Vider la corbeille de Mail|corbeille mail pleine;effacer definitivement mails|Menu Boîte aux lettres, Effacer les éléments supprimés.
+Un compte de Mail a un petit éclair|eclair mail;compte hors ligne|Cliquez sur l'éclair, puis Mettre en ligne.|act:mailfond
+Mail télécharge sans fin|mail telecharge tout le temps;mail bloque telechargement|Laissez-le une heure s'il s'agit d'un nouveau compte.;Sinon, je peux le relancer.|act:mailfond
+Les mails arrivent en double|mails en double;doublons mail|Vérifiez que la même adresse n'est pas ajoutée deux fois.|reg:comptes
+Mes contacts ne s'affichent pas quand j'écris|adresse automatique mail;contacts mail|Menu Fenêtre, Destinataires précédents.;Ajoutez la personne à Contacts.
+Supprimer une adresse qui revient toute seule|vieille adresse mail;adresse suggeree|Menu Fenêtre, Destinataires précédents.;Choisissez l'adresse, puis Supprimer de la liste.
+Faire suivre mes mails quand je suis absent|reponse automatique;absence mail|Le plus sûr est de le régler sur le site de votre messagerie, à Réponse automatique.
+## Photos sur le Mac
+Recadrer une photo|couper une photo;rogner photo|Ouvrez la photo dans Photos, puis Modifier.;Cliquez sur Recadrer et faites glisser les coins.;Terminé.
+Redresser ou tourner une photo|photo a l'envers;photo de travers;pivoter|Ouvrez la photo dans Aperçu.;Appuyez sur Commande et L pour la tourner.
+Enlever les yeux rouges|yeux rouges photo|Dans Photos, cliquez sur Modifier.;Choisissez Yeux rouges, puis cliquez sur chaque œil.
+Réduire le poids d'une photo|photo trop lourde;reduire taille photo;photo trop grande pour mail|Ouvrez la photo dans Aperçu.;Menu Outils, Ajuster la taille.;Mettez 1600 pixels de large.
+Retrouver une photo effacée|photo supprimee;recuperer photo mac|Ouvrez Photos.;À gauche, cliquez sur Supprimés récemment.;Choisissez la photo, puis Récupérer. Vous avez 30 jours.|app:Photos
+Faire un album photo|creer album;trier mes photos|Dans Photos, menu Fichier, Nouvel album.;Donnez un nom.;Faites glisser les photos dedans.
+Trouver les photos en double|doublons photos;photos en double|Dans Photos, cliquez sur Doublons, à gauche.;Cliquez sur Fusionner.
+Envoyer des photos à la famille|partager des photos;album partage|Sélectionnez les photos.;Cliquez sur le carré avec une flèche, puis Mail ou Messages.
+Mettre mes photos sur une clé USB|exporter photos;copier photos sur cle|Dans Photos, sélectionnez les photos.;Menu Fichier, Exporter.;Choisissez la clé.;Ne les faites pas glisser depuis le Finder : elles n'y sont pas visibles.
+Où Photos range mes photos|photos introuvables finder;phototheque|Elles sont dans la Photothèque, dans le dossier Images.;N'ouvrez pas ce fichier et ne le modifiez pas.;Passez toujours par Photos, puis Exporter.
+Améliorer une photo trop sombre|photo sombre;eclaircir photo|Dans Photos, cliquez sur Modifier.;Cliquez sur la baguette magique.;Réglez la lumière si besoin.
+Effacer une personne ou un objet d'une photo|nettoyer photo;enlever objet photo|Sur un Mac récent, ouvrez Modifier, puis Nettoyer.;Sinon, l'outil Retoucher enlève les petites taches.
+Faire un calendrier ou un livre de photos|livre photo;calendrier photo|Exportez vos photos dans un dossier.;Choisissez un site de tirage connu et envoyez ce dossier.
+Vider la carte de l'appareil photo|carte sd mac;importer appareil photo|Branchez l'appareil ou la carte.;Ouvrez Photos, puis Importer.;Vérifiez les photos avant d'effacer la carte.|app:Photos
+Photos dit que l'espace est insuffisant|photos disque plein|Dans Photos, Réglages, iCloud, choisissez Optimiser le stockage du Mac.|act:place
+Voir où une photo a été prise|lieu photo;date photo|Ouvrez la photo.;Appuyez sur Commande et I.
+Changer la date d'une photo|mauvaise date photo|Sélectionnez la photo.;Menu Image, Ajuster la date et l'heure.
+Photos tourne en arrière-plan|photoanalysisd;photolibraryd;analyse des photos|Photos reconnaît les visages et les lieux.;Laissez le Mac branché une nuit : cela s'arrête tout seul.
+## Applis du Mac
+Ajouter un rendez-vous dans Calendrier|calendrier mac;noter un rendez-vous;agenda|Ouvrez Calendrier.;Double-cliquez sur le jour.;Tapez le nom et l'heure.|app:Calendar
+Recevoir une alerte avant un rendez-vous|rappel rendez-vous;alerte calendrier|Double-cliquez sur le rendez-vous.;À Alerte, choisissez une heure avant.
+Mon calendrier n'est pas le même sur l'iPhone|calendrier iphone mac;synchroniser calendrier|Vérifiez que les deux ont le même compte Apple.;Dans les réglages iCloud, cochez Calendrier.|reg:icloud
+Des rendez-vous bizarres apparaissent dans Calendrier|spam calendrier;virus calendrier;invitations inconnues|C'est de la publicité, pas un virus. Ne cliquez pas dessus.;Clic droit sur ce calendrier, à gauche, puis Se désabonner.|app:Calendar
+Ajouter un contact|contacts mac;nouveau contact;carnet d'adresses|Ouvrez Contacts.;Cliquez sur le signe plus, puis Nouveau contact.|app:Contacts
+Imprimer mes contacts|liste des contacts;imprimer carnet d'adresses|Ouvrez Contacts et sélectionnez les fiches.;Commande et P, puis Style : Listes.|app:Contacts
+Mes contacts sont en double|doublons contacts|Dans Contacts, menu Fiche, Rechercher les doublons.
+Faire une liste de choses à faire|rappels;pense-bete;liste de courses|Ouvrez Rappels.;Cliquez sur Ajouter une liste, puis tapez.|app:Reminders
+Écrire une note|notes mac;pense bete|Ouvrez Notes.;Cliquez sur le carré avec un crayon.|app:Notes
+Retrouver une note effacée|note supprimee;notes disparues|Dans Notes, cliquez sur Supprimées récemment, à gauche.;Faites glisser la note dans un dossier.|app:Notes
+Verrouiller une note|note secrete;mot de passe note|Clic droit sur la note, puis Verrouiller la note.;Notez bien le mot de passe.
+Envoyer un SMS depuis le Mac|messages mac;sms ordinateur;imessage|Sur l'iPhone : Réglages, Messages, Transfert de SMS. Activez le Mac.;Ouvrez ensuite Messages sur le Mac.|app:Messages
+Mes messages ne sont pas sur le Mac|imessage ne marche pas;messages pas synchronises|Dans Messages, Réglages, iMessage, vérifiez le compte.;Cochez Messages dans iCloud.|app:Messages
+Répondre au téléphone sur le Mac|iphone sonne sur le mac;appel sur mac|Pour l'arrêter : FaceTime, Réglages, décochez Appels depuis l'iPhone.|app:FaceTime
+Calculer|calculatrice mac;faire un calcul|Appuyez sur Commande et espace, puis tapez le calcul.;Ou ouvrez Calculette.|app:Calculator
+Trouver un trajet|plans mac;itineraire mac|Ouvrez Plans.;Tapez l'adresse, puis Itinéraire.|app:Maps
+Écouter de la musique|musique mac;itunes;ou est itunes|iTunes est devenu Musique.;Vos anciens morceaux y sont, dans Bibliothèque.|app:Music
+Mettre un CD dans Musique|importer cd;copier un cd|Branchez un lecteur USB et insérez le CD.;Dans Musique, cliquez sur Importer CD.|app:Music
+Lire un livre sur le Mac|livres mac;ebook mac|Ouvrez Livres.;Faites glisser votre fichier EPUB dedans.|app:Books
+Regarder un film sur le Mac|apple tv;film mac|Ouvrez TV ou le site de votre abonnement dans Safari.;Netflix se regarde dans le navigateur.|app:TV
+Écouter la radio sur le Mac|radio mac;podcast mac|Tapez le nom de la radio dans Safari.;Pour une émission passée, ouvrez Podcasts.|app:Podcasts
+Enregistrer ma voix|dictaphone mac;enregistrer un son|Ouvrez Dictaphone.;Cliquez sur le bouton rouge.|app:VoiceMemos
+Se filmer avec le Mac|enregistrer une video;filmer avec la camera|Ouvrez QuickTime Player.;Menu Fichier, Nouvel enregistrement vidéo.|app:QuickTime Player
+Couper le début d'une vidéo|raccourcir une video;decouper video|Ouvrez la vidéo dans QuickTime Player.;Commande et T, faites glisser les bords jaunes, puis Raccourcir.
+Mettre un réveil ou un minuteur|minuteur mac;reveil mac;horloge|Ouvrez Horloge, sur un Mac récent.;Sinon, faites-le avec l'iPhone.|app:Clock
+Voir la météo sur le Mac|meteo mac|Ouvrez Météo.;Autorisez la position pour voir votre ville.|app:Weather
+Parler à Siri|siri mac;demander a siri|Activez Siri dans les réglages.;Gardez Commande et espace appuyées, puis parlez.|reg:siri
+Couper Siri|desactiver siri;siri se declenche|Ouvrez les réglages Siri et désactivez-le.|reg:siri
+Traduire un texte sur le Mac|traduire mac;traduction|Sélectionnez le texte.;Clic droit, puis Traduire.
+Chercher un mot dans le dictionnaire|dictionnaire mac;definition mot|Sélectionnez le mot.;Clic droit, puis Rechercher.
+Faire lire un texte à voix haute|lire a voix haute;enoncer|Sélectionnez le texte.;Clic droit, Parole, Commencer à énoncer.
+Installer une police d'écriture|ajouter une police;nouvelle ecriture mac|Double-cliquez sur le fichier de la police.;Cliquez sur Installer.

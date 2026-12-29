@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+	<key>CFBundleName</key><string>Agent virtuel</string>
+	<key>CFBundleDisplayName</key><string>Agent virtuel</string>
+	<key>CFBundleIdentifier</key><string>com.secureetech.agent</string>
+	<key>CFBundleExecutable</key><string>AgentVirtuel</string>
+	<key>CFBundlePackageType</key><string>APPL</string>
+	<key>CFBundleShortVersionString</key><string>__VERSION__</string>
+	<key>CFBundleVersion</key><string>__BUILD__</string>
+	<key>CFBundleIconFile</key><string>AppIcon</string>
+	<key>CFBundleDevelopmentRegion</key><string>fr</string>
+	<key>LSMinimumSystemVersion</key><string>11.0</string>
+	<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
+	<key>LSUIElement</key><true/>
+	<key>NSHighResolutionCapable</key><true/>
+	<key>NSHumanReadableCopyright</key><string>© 2026 SecureeTech</string>
+	<key>NSAppleEventsUsageDescription</key><string>L'Agent virtuel règle et répare Mail, le Finder et les réglages du Mac quand vous le demandez.</string>
+	<key>NSLocalNetworkUsageDescription</key><string>L'Agent virtuel cherche votre imprimante et votre box sur le réseau de la maison.</string>
+	<key>NSBonjourServices</key><array><string>_ipp._tcp</string><string>_ipps._tcp</string><string>_printer._tcp</string><string>_pdl-datastream._tcp</string></array>
+	<key>NSDesktopFolderUsageDescription</key><string>Pour ouvrir ou réparer le fichier que vous choisissez.</string>
+	<key>NSDocumentsFolderUsageDescription</key><string>Pour ouvrir ou réparer le fichier que vous choisissez.</string>
+	<key>NSDownloadsFolderUsageDescription</key><string>Pour ouvrir ou réparer le fichier que vous choisissez.</string>
+	<key>NSRemovableVolumesUsageDescription</key><string>Pour contrôler et réparer vos clés et vos disques.</string>
+</dict></plist>

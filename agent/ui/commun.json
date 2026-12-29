@@ -1,0 +1,4977 @@
+[
+{
+"c": "Souris et clavier",
+"t": "Une touche se répète toute seule",
+"v": [
+"lettre qui s'écrit plein de fois",
+"touche collée",
+"aaaaaa"
+],
+"e": [
+"Éteignez l'ordinateur et retournez le clavier pour faire tomber les miettes.",
+"Appuyez plusieurs fois sur la touche pour la débloquer.",
+"Si cela continue, essayez un autre clavier."
+]
+},
+{
+"c": "Internet et Wi-Fi",
+"t": "Le Wi-Fi est lent",
+"v": [
+"internet rame",
+"page longue à charger",
+"débit faible"
+],
+"e": [
+"Rapprochez l'ordinateur de la box.",
+"Débranchez la box 30 secondes, puis rebranchez-la.",
+"Fermez les vidéos et téléchargements en cours sur les autres appareils."
+]
+},
+{
+"c": "Internet et Wi-Fi",
+"t": "Le Wi-Fi se coupe sans arrêt",
+"v": [
+"connexion qui saute",
+"déconnexion wifi",
+"internet va et vient"
+],
+"e": [
+"Rapprochez-vous de la box pour comparer.",
+"Redémarrez la box, puis l'ordinateur.",
+"Essayez un câble entre la box et l'ordinateur : s'il marche bien, le problème vient du Wi-Fi."
+]
+},
+{
+"c": "Internet et Wi-Fi",
+"t": "Wi-Fi connecté mais pas d'Internet",
+"v": [
+"connecté sans internet",
+"aucun accès internet",
+"globe en bas"
+],
+"e": [
+"Débranchez la box 30 secondes, rebranchez-la et attendez 5 minutes.",
+"Redémarrez l'ordinateur.",
+"Si le téléphone n'a pas Internet non plus, appelez votre fournisseur."
+]
+},
+{
+"c": "Internet et Wi-Fi",
+"t": "Brancher Internet avec un câble",
+"v": [
+"câble ethernet",
+"prise internet",
+"fil de la box"
+],
+"e": [
+"Branchez un bout du câble sur la box et l'autre sur l'ordinateur, jusqu'au clic.",
+"Attendez quelques secondes : la connexion se fait seule."
+]
+},
+{
+"c": "Internet et Wi-Fi",
+"t": "Le site dit que la connexion n'est pas privée",
+"v": [
+"connexion pas sécurisée",
+"certificat",
+"page rouge danger"
+],
+"e": [
+"Ne tapez ni mot de passe ni carte bancaire sur cette page.",
+"Vérifiez que la date et l'heure de l'ordinateur sont justes.",
+"Si l'heure est bonne, quittez le site."
+]
+},
+{
+"c": "E-mails",
+"t": "Joindre une photo à un mail",
+"v": [
+"pièce jointe",
+"envoyer un document",
+"mettre fichier dans mail"
+],
+"e": [
+"Écrivez votre mail.",
+"Cliquez sur le trombone.",
+"Choisissez le fichier, puis Ouvrir.",
+"Attendez qu'il soit chargé avant d'envoyer."
+]
+},
+{
+"c": "E-mails",
+"t": "J'ai oublié le mot de passe de ma messagerie",
+"v": [
+"mot de passe mail perdu",
+"gmail refuse",
+"plus accès à ma boîte"
+],
+"e": [
+"Allez sur le site officiel de votre messagerie.",
+"Cliquez sur Mot de passe oublié.",
+"Suivez les étapes avec votre téléphone ou votre adresse de secours.",
+"Ne donnez jamais le code reçu à quelqu'un au téléphone."
+]
+},
+{
+"c": "Imprimante et scanner",
+"t": "Les pages sortent blanches",
+"v": [
+"feuille vide",
+"imprime rien sur papier",
+"pas d'encre"
+],
+"e": [
+"Vérifiez le niveau d'encre.",
+"Lancez un nettoyage des têtes depuis l'écran ou le logiciel de l'imprimante.",
+"Vérifiez que la protection des cartouches neuves est bien retirée."
+]
+},
+{
+"c": "Imprimante et scanner",
+"t": "Bourrage papier",
+"v": [
+"papier coincé",
+"feuille bloquée",
+"imprimante mange le papier"
+],
+"e": [
+"Éteignez l'imprimante et débranchez-la.",
+"Ouvrez le capot et tirez doucement la feuille à deux mains.",
+"Vérifiez qu'il ne reste aucun morceau, puis rebranchez."
+]
+},
+{
+"c": "Arnaques et sécurité",
+"t": "Reconnaître un mail d'arnaque",
+"v": [
+"faux mail banque",
+"mail douteux",
+"colis à payer",
+"phishing"
+],
+"e": [
+"Regardez l'adresse exacte de l'expéditeur.",
+"Méfiez-vous si on vous presse ou si on demande un code, un mot de passe ou un paiement.",
+"Ne cliquez pas : allez vous-même sur le site officiel.",
+"Dans le doute, supprimez-le."
+]
+},
+{
+"c": "Arnaques et sécurité",
+"t": "J'ai cliqué sur un lien douteux",
+"v": [
+"cliqué sur faux mail",
+"j'ai ouvert pièce jointe bizarre",
+"lien piégé"
+],
+"e": [
+"Fermez la page sans rien remplir.",
+"Si vous avez tapé un mot de passe, changez-le depuis un autre appareil.",
+"Si vous avez donné votre carte, appelez votre banque tout de suite.",
+"Faites analyser l'ordinateur."
+]
+},
+{
+"c": "Arnaques et sécurité",
+"t": "Mes fichiers sont verrouillés et on me demande de l'argent",
+"v": [
+"rançon",
+"ransomware",
+"fichiers cryptés",
+"payer bitcoin"
+],
+"e": [
+"Ne payez pas.",
+"Débranchez Internet et tous les disques externes.",
+"Coupez Internet, éteignez l'ordinateur et ne payez pas. Depuis un autre appareil, ouvrez cybermalveillance.gouv.fr : le site officiel vous guide gratuitement."
+]
+},
+{
+"c": "Arnaques et sécurité",
+"t": "Choisir un bon mot de passe",
+"v": [
+"mot de passe sûr",
+"créer mot de passe",
+"code solide"
+],
+"e": [
+"Prenez une phrase d'au moins quatre mots sans rapport entre eux.",
+"Ajoutez un chiffre et un signe.",
+"Utilisez un mot de passe différent pour la messagerie et la banque.",
+"Notez-les dans un carnet rangé chez vous."
+]
+},
+{
+"c": "Arnaques et sécurité",
+"t": "On me demande un code reçu par SMS",
+"v": [
+"code sms banque",
+"donner code téléphone",
+"validation paiement"
+],
+"e": [
+"Ne donnez jamais ce code, même à quelqu'un qui dit être de votre banque.",
+"Raccrochez.",
+"Rappelez votre banque avec le numéro au dos de votre carte."
+]
+},
+{
+"c": "Codes d'erreur",
+"t": "Erreur 404",
+"v": [
+"code 404",
+"message d'erreur 404",
+"404"
+],
+"e": [
+"Ce code veut dire que la page demandée n'existe pas ou plus.",
+"Vérifiez l'adresse.",
+"Revenez à la page d'accueil du site et cherchez depuis là."
+]
+},
+{
+"c": "Codes d'erreur",
+"t": "Erreur 403",
+"v": [
+"code 403",
+"message d'erreur 403",
+"403"
+],
+"e": [
+"Ce code veut dire que le site refuse l'accès à cette page.",
+"Connectez-vous à votre compte sur ce site.",
+"Si vous utilisez un VPN, coupez-le."
+]
+},
+{
+"c": "Codes d'erreur",
+"t": "Erreur 503",
+"v": [
+"code 503",
+"message d'erreur 503",
+"503"
+],
+"e": [
+"Ce code veut dire que le site est surchargé ou en travaux.",
+"Réessayez plus tard.",
+"Votre ordinateur n'est pas en cause."
+]
+},
+{
+"c": "Codes d'erreur",
+"t": "Erreur 504",
+"v": [
+"code 504",
+"message d'erreur 504",
+"504"
+],
+"e": [
+"Ce code veut dire que le site met trop de temps à répondre.",
+"Réessayez dans quelques minutes.",
+"Vérifiez que les autres sites s'ouvrent."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un moteur de recherche",
+"v": [
+"définition un moteur de recherche",
+"que veut dire un moteur de recherche",
+"signification un moteur de recherche"
+],
+"e": [
+"C'est le site où vous tapez votre question pour trouver des pages. Google et Bing en sont deux exemples."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une box",
+"v": [
+"définition une box",
+"que veut dire une box",
+"signification une box"
+],
+"e": [
+"C'est le boîtier de votre fournisseur qui amène Internet chez vous et diffuse le Wi-Fi."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi le Wi-Fi",
+"v": [
+"définition le Wi-Fi",
+"que veut dire le Wi-Fi",
+"signification le Wi-Fi"
+],
+"e": [
+"C'est la connexion sans fil entre vos appareils et la box. Il ne faut pas le confondre avec Internet lui-même."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi la fibre",
+"v": [
+"définition la fibre",
+"que veut dire la fibre",
+"signification la fibre"
+],
+"e": [
+"C'est une ligne Internet très rapide, qui remplace l'ancienne ligne de téléphone."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi le Bluetooth",
+"v": [
+"définition le Bluetooth",
+"que veut dire le Bluetooth",
+"signification le Bluetooth"
+],
+"e": [
+"C'est une liaison sans fil à courte distance, pour un casque, une souris ou une enceinte."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un virus",
+"v": [
+"définition un virus",
+"que veut dire un virus",
+"signification un virus"
+],
+"e": [
+"C'est un programme malveillant qui peut abîmer, espionner ou bloquer votre ordinateur."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un logiciel espion",
+"v": [
+"définition un logiciel espion",
+"que veut dire un logiciel espion",
+"signification un logiciel espion"
+],
+"e": [
+"C'est un programme caché qui observe ce que vous faites et envoie vos informations à quelqu'un."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un rançongiciel",
+"v": [
+"définition un rançongiciel",
+"que veut dire un rançongiciel",
+"signification un rançongiciel"
+],
+"e": [
+"C'est un programme qui verrouille vos fichiers et réclame de l'argent. Ne payez pas et faites-vous aider."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi le phishing",
+"v": [
+"définition le phishing",
+"que veut dire le phishing",
+"signification le phishing"
+],
+"e": [
+"C'est un faux message qui imite votre banque ou une administration pour voler vos codes. On dit aussi hameçonnage."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un spam",
+"v": [
+"définition un spam",
+"que veut dire un spam",
+"signification un spam"
+],
+"e": [
+"C'est un mail publicitaire ou frauduleux que vous n'avez pas demandé."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un cookie",
+"v": [
+"définition un cookie",
+"que veut dire un cookie",
+"signification un cookie"
+],
+"e": [
+"C'est un petit fichier qu'un site garde dans votre navigateur pour vous reconnaître. Vous pouvez refuser ceux qui servent à la publicité."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi le cache",
+"v": [
+"définition le cache",
+"que veut dire le cache",
+"signification le cache"
+],
+"e": [
+"C'est une copie des pages déjà vues, pour les ouvrir plus vite. On peut le vider sans rien perdre d'important."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un onglet",
+"v": [
+"définition un onglet",
+"que veut dire un onglet",
+"signification un onglet"
+],
+"e": [
+"C'est une page ouverte en haut du navigateur. Vous pouvez en avoir plusieurs en même temps."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une adresse URL",
+"v": [
+"définition une adresse URL",
+"que veut dire une adresse URL",
+"signification une adresse URL"
+],
+"e": [
+"C'est l'adresse d'un site, écrite tout en haut du navigateur, comme service-public.fr."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un lien",
+"v": [
+"définition un lien",
+"que veut dire un lien",
+"signification un lien"
+],
+"e": [
+"C'est un texte ou une image sur lequel on clique pour ouvrir une autre page."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un compte Google",
+"v": [
+"définition un compte Google",
+"que veut dire un compte Google",
+"signification un compte Google"
+],
+"e": [
+"C'est votre identifiant pour Gmail, YouTube et le téléphone Android."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un identifiant",
+"v": [
+"définition un identifiant",
+"que veut dire un identifiant",
+"signification un identifiant"
+],
+"e": [
+"C'est le nom ou l'adresse mail qui permet à un site de savoir qui vous êtes."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi la validation en deux étapes",
+"v": [
+"définition la validation en deux étapes",
+"que veut dire la validation en deux étapes",
+"signification la validation en deux étapes"
+],
+"e": [
+"C'est une double sécurité : le mot de passe, puis un code sur votre téléphone. Ne donnez ce code à personne."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une icône",
+"v": [
+"définition une icône",
+"que veut dire une icône",
+"signification une icône"
+],
+"e": [
+"C'est un petit dessin sur lequel on clique pour ouvrir un logiciel ou un fichier."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un dossier",
+"v": [
+"définition un dossier",
+"que veut dire un dossier",
+"signification un dossier"
+],
+"e": [
+"C'est une boîte de rangement pour vos fichiers."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un fichier",
+"v": [
+"définition un fichier",
+"que veut dire un fichier",
+"signification un fichier"
+],
+"e": [
+"C'est un document, une photo ou une musique enregistrée sur l'ordinateur."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une extension de fichier",
+"v": [
+"définition une extension de fichier",
+"que veut dire une extension de fichier",
+"signification une extension de fichier"
+],
+"e": [
+"Ce sont les lettres après le point, comme pdf ou jpg. Elles indiquent le type du fichier."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une extension de navigateur",
+"v": [
+"définition une extension de navigateur",
+"que veut dire une extension de navigateur",
+"signification une extension de navigateur"
+],
+"e": [
+"C'est un petit ajout au navigateur, par exemple contre la publicité. N'en gardez que quelques-unes."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi le presse-papiers",
+"v": [
+"définition le presse-papiers",
+"que veut dire le presse-papiers",
+"signification le presse-papiers"
+],
+"e": [
+"C'est la mémoire temporaire où se trouve ce que vous venez de copier."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi la mémoire vive",
+"v": [
+"définition la mémoire vive",
+"que veut dire la mémoire vive",
+"signification la mémoire vive"
+],
+"e": [
+"C'est la mémoire de travail de l'ordinateur, aussi appelée RAM. Plus il y en a, plus on peut ouvrir de logiciels ensemble."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un processeur",
+"v": [
+"définition un processeur",
+"que veut dire un processeur",
+"signification un processeur"
+],
+"e": [
+"C'est le cerveau de l'ordinateur. Il fait tous les calculs."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une carte graphique",
+"v": [
+"définition une carte graphique",
+"que veut dire une carte graphique",
+"signification une carte graphique"
+],
+"e": [
+"C'est la pièce qui fabrique l'image affichée à l'écran."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un giga",
+"v": [
+"définition un giga",
+"que veut dire un giga",
+"signification un giga"
+],
+"e": [
+"C'est une unité pour mesurer la place. Un film occupe souvent un à cinq gigas."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un port USB",
+"v": [
+"définition un port USB",
+"que veut dire un port USB",
+"signification un port USB"
+],
+"e": [
+"C'est la petite prise rectangulaire où l'on branche une clé, une souris ou un téléphone."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi l'USB-C",
+"v": [
+"définition l'USB-C",
+"que veut dire l'USB-C",
+"signification l'USB-C"
+],
+"e": [
+"C'est une petite prise ovale qui se branche dans les deux sens."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi le HDMI",
+"v": [
+"définition le HDMI",
+"que veut dire le HDMI",
+"signification le HDMI"
+],
+"e": [
+"C'est le câble qui envoie l'image et le son vers un écran ou une télé."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un câble Ethernet",
+"v": [
+"définition un câble Ethernet",
+"que veut dire un câble Ethernet",
+"signification un câble Ethernet"
+],
+"e": [
+"C'est le câble qui relie l'ordinateur à la box. Il est plus stable que le Wi-Fi."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une mise à jour",
+"v": [
+"définition une mise à jour",
+"que veut dire une mise à jour",
+"signification une mise à jour"
+],
+"e": [
+"C'est une nouvelle version qui corrige des défauts et protège mieux l'ordinateur."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un logiciel libre",
+"v": [
+"définition un logiciel libre",
+"que veut dire un logiciel libre",
+"signification un logiciel libre"
+],
+"e": [
+"C'est un logiciel que chacun peut utiliser et améliorer, comme LibreOffice ou VLC."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une licence",
+"v": [
+"définition une licence",
+"que veut dire une licence",
+"signification une licence"
+],
+"e": [
+"C'est le droit d'utiliser un logiciel, souvent sous forme de clé à taper."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une clé de produit",
+"v": [
+"définition une clé de produit",
+"que veut dire une clé de produit",
+"signification une clé de produit"
+],
+"e": [
+"C'est une suite de lettres et de chiffres qui prouve que vous avez le droit d'utiliser un logiciel."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une sauvegarde",
+"v": [
+"définition une sauvegarde",
+"que veut dire une sauvegarde",
+"signification une sauvegarde"
+],
+"e": [
+"C'est une copie de vos fichiers gardée ailleurs, en cas de panne ou de vol."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi la mise en veille",
+"v": [
+"définition la mise en veille",
+"que veut dire la mise en veille",
+"signification la mise en veille"
+],
+"e": [
+"L'ordinateur s'endort et consomme peu. Vos fenêtres restent ouvertes."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un VPN",
+"v": [
+"définition un VPN",
+"que veut dire un VPN",
+"signification un VPN"
+],
+"e": [
+"C'est un service qui fait passer votre connexion par un autre ordinateur. Il est utile sur un Wi-Fi public, mais ne protège pas des arnaques."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une adresse IP",
+"v": [
+"définition une adresse IP",
+"que veut dire une adresse IP",
+"signification une adresse IP"
+],
+"e": [
+"C'est le numéro de votre connexion sur Internet, un peu comme un numéro de rue."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un serveur",
+"v": [
+"définition un serveur",
+"que veut dire un serveur",
+"signification un serveur"
+],
+"e": [
+"C'est un ordinateur qui fournit un service aux autres, comme un site ou une messagerie."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un hébergeur",
+"v": [
+"définition un hébergeur",
+"que veut dire un hébergeur",
+"signification un hébergeur"
+],
+"e": [
+"C'est l'entreprise qui garde un site Internet sur ses ordinateurs."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un nom de domaine",
+"v": [
+"définition un nom de domaine",
+"que veut dire un nom de domaine",
+"signification un nom de domaine"
+],
+"e": [
+"C'est le nom d'un site, comme laposte.fr. Regardez-le bien pour repérer les faux sites."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi le HTTPS",
+"v": [
+"définition le HTTPS",
+"que veut dire le HTTPS",
+"signification le HTTPS"
+],
+"e": [
+"C'est ce qui protège les échanges avec un site. Attention, un faux site peut aussi l'avoir."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une pièce jointe",
+"v": [
+"définition une pièce jointe",
+"que veut dire une pièce jointe",
+"signification une pièce jointe"
+],
+"e": [
+"C'est un fichier envoyé avec un mail."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi la copie cachée",
+"v": [
+"définition la copie cachée",
+"que veut dire la copie cachée",
+"signification la copie cachée"
+],
+"e": [
+"Appelée Cci, elle envoie un mail à plusieurs personnes sans montrer leurs adresses aux autres."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une capture d'écran",
+"v": [
+"définition une capture d'écran",
+"que veut dire une capture d'écran",
+"signification une capture d'écran"
+],
+"e": [
+"C'est une photo de ce qui s'affiche sur votre écran."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un pixel",
+"v": [
+"définition un pixel",
+"que veut dire un pixel",
+"signification un pixel"
+],
+"e": [
+"C'est un point minuscule. Une image en contient des millions."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi la résolution",
+"v": [
+"définition la résolution",
+"que veut dire la résolution",
+"signification la résolution"
+],
+"e": [
+"C'est le nombre de points affichés à l'écran. Plus elle est haute, plus c'est net et petit."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi le streaming",
+"v": [
+"définition le streaming",
+"que veut dire le streaming",
+"signification le streaming"
+],
+"e": [
+"C'est regarder ou écouter en direct sur Internet, sans télécharger."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi télécharger",
+"v": [
+"définition télécharger",
+"que veut dire télécharger",
+"signification télécharger"
+],
+"e": [
+"C'est copier un fichier d'Internet vers votre ordinateur."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi installer",
+"v": [
+"définition installer",
+"que veut dire installer",
+"signification installer"
+],
+"e": [
+"C'est mettre un logiciel en place pour pouvoir l'utiliser."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une appli",
+"v": [
+"définition une appli",
+"que veut dire une appli",
+"signification une appli"
+],
+"e": [
+"C'est un logiciel, souvent plus simple, pour téléphone ou ordinateur."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un QR code",
+"v": [
+"définition un QR code",
+"que veut dire un QR code",
+"signification un QR code"
+],
+"e": [
+"C'est un carré noir et blanc que l'on lit avec l'appareil photo du téléphone. Méfiez-vous de ceux collés dans la rue."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi l'intelligence artificielle",
+"v": [
+"définition l'intelligence artificielle",
+"que veut dire l'intelligence artificielle",
+"signification l'intelligence artificielle"
+],
+"e": [
+"C'est un programme qui écrit, traduit ou crée des images. Il peut se tromper, vérifiez toujours."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi la prise en main à distance",
+"v": [
+"définition la prise en main à distance",
+"que veut dire la prise en main à distance",
+"signification la prise en main à distance"
+],
+"e": [
+"C'est quand un dépanneur voit et utilise votre ordinateur par Internet. N'acceptez que si c'est vous qui l'avez demandé."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi une clé Wi-Fi",
+"v": [
+"définition une clé Wi-Fi",
+"que veut dire une clé Wi-Fi",
+"signification une clé Wi-Fi"
+],
+"e": [
+"C'est le mot de passe de votre box, écrit sur son étiquette."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un flux RSS",
+"v": [
+"définition un flux RSS",
+"que veut dire un flux RSS",
+"signification un flux RSS"
+],
+"e": [
+"C'est une façon de suivre les nouveaux articles d'un site avec un logiciel adapté."
+]
+},
+{
+"c": "Définitions",
+"t": "C'est quoi un forum",
+"v": [
+"définition un forum",
+"que veut dire un forum",
+"signification un forum"
+],
+"e": [
+"C'est un site où l'on pose des questions et où d'autres personnes répondent."
+]
+},
+{
+"c": "Word",
+"t": "Changer la couleur du texte dans Word",
+"v": [
+"écrire en rouge",
+"texte de couleur",
+"couleur police"
+],
+"e": [
+"Sélectionnez le texte.",
+"Dans l'onglet Accueil, cliquez sur la flèche à côté du A coloré.",
+"Choisissez une couleur."
+]
+},
+{
+"c": "Word",
+"t": "Changer les marges dans Word",
+"v": [
+"bord de page",
+"texte trop au bord",
+"marge plus petite"
+],
+"e": [
+"Ouvrez l'onglet Mise en page (ou Disposition).",
+"Cliquez sur Marges et choisissez Normales ou Étroites."
+]
+},
+{
+"c": "Word",
+"t": "Faire une liste avec des points",
+"v": [
+"puces word",
+"tirets devant lignes",
+"liste à puces"
+],
+"e": [
+"Sélectionnez vos lignes.",
+"Dans l'onglet Accueil, cliquez sur le bouton avec trois points et trois traits."
+]
+},
+{
+"c": "Word",
+"t": "Faire une enveloppe dans Word",
+"v": [
+"imprimer adresse enveloppe",
+"enveloppe courrier",
+"adresse sur enveloppe"
+],
+"e": [
+"Ouvrez l'onglet Publipostage, puis Enveloppes.",
+"Tapez l'adresse.",
+"Placez l'enveloppe comme l'indique le dessin, puis imprimez."
+]
+},
+{
+"c": "Word",
+"t": "Faire des étiquettes d'adresses",
+"v": [
+"étiquettes word",
+"planche étiquettes",
+"étiquettes courrier"
+],
+"e": [
+"Ouvrez l'onglet Publipostage, puis Étiquettes.",
+"Cliquez sur Options et choisissez la marque écrite sur le paquet.",
+"Tapez l'adresse et imprimez d'abord sur une feuille normale."
+]
+},
+{
+"c": "Excel et tableaux",
+"t": "Faire une soustraction dans Excel",
+"v": [
+"moins dans excel",
+"calcul différence",
+"retirer excel"
+],
+"e": [
+"Cliquez dans une case vide.",
+"Tapez = puis cliquez sur la première case, tapez - et cliquez sur la seconde.",
+"Appuyez sur Entrée."
+]
+},
+{
+"c": "Excel et tableaux",
+"t": "Calculer un pourcentage dans Excel",
+"v": [
+"pourcent excel",
+"remise excel",
+"calcul tva"
+],
+"e": [
+"Pour 20 % de la case A1, tapez =A1*20%.",
+"Appuyez sur Entrée."
+]
+},
+{
+"c": "Excel et tableaux",
+"t": "Afficher les traits du tableau à l'impression",
+"v": [
+"bordures excel",
+"pas de lignes imprimées",
+"quadrillage"
+],
+"e": [
+"Sélectionnez le tableau.",
+"Dans l'onglet Accueil, cliquez sur la flèche du bouton Bordures.",
+"Choisissez Toutes les bordures."
+]
+},
+{
+"c": "Excel et tableaux",
+"t": "Fusionner des cases dans Excel",
+"v": [
+"titre sur plusieurs colonnes",
+"réunir cellules",
+"grouper cases"
+],
+"e": [
+"Sélectionnez les cases.",
+"Dans l'onglet Accueil, cliquez sur Fusionner et centrer."
+]
+},
+{
+"c": "Excel et tableaux",
+"t": "Ajouter une feuille dans Excel",
+"v": [
+"nouvel onglet excel",
+"plusieurs feuilles",
+"page excel"
+],
+"e": [
+"Cliquez sur le + en bas, à côté du nom de la feuille.",
+"Double-cliquez sur le nom pour le changer."
+]
+},
+{
+"c": "Messagerie",
+"t": "Créer une adresse mail",
+"v": [
+"ouvrir une boîte mail",
+"avoir gmail",
+"nouvelle adresse"
+],
+"e": [
+"Allez sur gmail.com, outlook.com ou laposte.net.",
+"Cliquez sur Créer un compte et suivez les étapes.",
+"Notez l'adresse et le mot de passe dans un carnet."
+]
+},
+{
+"c": "Messagerie",
+"t": "Répondre à un mail",
+"v": [
+"répondre message",
+"renvoyer réponse",
+"bouton répondre"
+],
+"e": [
+"Ouvrez le mail.",
+"Cliquez sur Répondre.",
+"Écrivez, puis cliquez sur Envoyer."
+]
+},
+{
+"c": "Messagerie",
+"t": "Envoyer un mail à plusieurs personnes",
+"v": [
+"groupe mail",
+"plusieurs destinataires",
+"mail famille"
+],
+"e": [
+"Tapez les adresses l'une après l'autre, séparées par un point-virgule ou une virgule.",
+"Pour cacher les adresses, mettez-les dans Cci."
+]
+},
+{
+"c": "Messagerie",
+"t": "Annuler un mail envoyé",
+"v": [
+"mail parti trop vite",
+"rappeler mail",
+"erreur destinataire"
+],
+"e": [
+"Cliquez tout de suite sur Annuler si le bouton apparaît en bas de l'écran.",
+"Après quelques secondes, ce n'est plus possible : envoyez un mail d'excuse."
+]
+},
+{
+"c": "Messagerie",
+"t": "Un vrai mail arrive dans les indésirables",
+"v": [
+"mail dans spam par erreur",
+"pas un spam",
+"mail important caché"
+],
+"e": [
+"Ouvrez le dossier Indésirables.",
+"Cliquez sur le mail, puis sur Non indésirable.",
+"Ajoutez l'expéditeur à vos contacts."
+]
+},
+{
+"c": "Messagerie",
+"t": "Me désabonner d'une newsletter",
+"v": [
+"trop de pub magasin",
+"stop newsletter",
+"désinscription"
+],
+"e": [
+"Si vous connaissez la marque, cliquez sur Se désabonner en bas du mail.",
+"Si vous ne la connaissez pas, ne cliquez sur rien et signalez-le comme indésirable."
+]
+},
+{
+"c": "Messagerie",
+"t": "Bloquer un expéditeur",
+"v": [
+"plus recevoir de cette personne",
+"bloquer adresse",
+"stop mails"
+],
+"e": [
+"Ouvrez le mail.",
+"Cliquez sur les trois points en haut.",
+"Choisissez Bloquer."
+]
+},
+{
+"c": "Messagerie",
+"t": "Mon mail revient avec une erreur",
+"v": [
+"mail non distribué",
+"mailer daemon",
+"adresse introuvable"
+],
+"e": [
+"Lisez l'adresse lettre par lettre, c'est presque toujours une faute.",
+"Si elle est juste, la boîte du destinataire est peut-être pleine."
+]
+},
+{
+"c": "Messagerie",
+"t": "Lire mes mails Orange sur Internet",
+"v": [
+"mail orange",
+"webmail orange",
+"boîte orange"
+],
+"e": [
+"Tapez orange.fr dans la barre d'adresse.",
+"Cliquez sur l'icône Mail en haut.",
+"Connectez-vous avec votre adresse et votre mot de passe."
+]
+},
+{
+"c": "Messagerie",
+"t": "Lire mes mails Free sur Internet",
+"v": [
+"mail free",
+"zimbra",
+"webmail free"
+],
+"e": [
+"Tapez free.fr dans la barre d'adresse.",
+"Cliquez sur Webmail.",
+"Connectez-vous avec votre adresse et votre mot de passe."
+]
+},
+{
+"c": "Messagerie",
+"t": "Lire mes mails SFR sur Internet",
+"v": [
+"mail sfr",
+"webmail sfr",
+"boîte sfr"
+],
+"e": [
+"Tapez sfr.fr dans la barre d'adresse.",
+"Cliquez sur l'icône des mails.",
+"Connectez-vous avec votre adresse et votre mot de passe."
+]
+},
+{
+"c": "Messagerie",
+"t": "Je change de fournisseur, que devient mon adresse mail",
+"v": [
+"garder adresse orange",
+"changer opérateur mail",
+"perdre adresse"
+],
+"e": [
+"Demandez à l'ancien fournisseur combien de temps l'adresse est conservée.",
+"Créez dès maintenant une adresse indépendante, comme Gmail ou laposte.net.",
+"Prévenez vos contacts."
+]
+},
+{
+"c": "Messagerie",
+"t": "Envoyer un gros fichier",
+"v": [
+"vidéo trop lourde mail",
+"envoyer film",
+"wetransfer"
+],
+"e": [
+"Allez sur le site fromsmash.com ou wetransfer.com.",
+"Ajoutez le fichier et l'adresse du destinataire.",
+"Le lien ne reste valable que quelques jours."
+]
+},
+{
+"c": "Messagerie",
+"t": "Les images des mails ne s'affichent pas",
+"v": [
+"carré vide mail",
+"images bloquées",
+"afficher images"
+],
+"e": [
+"Si vous connaissez l'expéditeur, cliquez sur Afficher les images en haut du mail.",
+"Sinon, laissez-les bloquées : c'est une protection."
+]
+},
+{
+"c": "Messagerie",
+"t": "Connaître les serveurs entrant et sortant de ma messagerie",
+"v": [
+"réglages imap smtp",
+"serveur entrant sortant",
+"configurer imap"
+],
+"e": [
+"Je vous demande votre adresse et votre logiciel, puis je vous donne les réglages exacts."
+]
+},
+{
+"c": "Photos",
+"t": "Commander des tirages photo",
+"v": [
+"développer photos",
+"livre photo",
+"photos papier internet"
+],
+"e": [
+"Mettez les photos sur une clé USB et portez-les en magasin.",
+"Ou choisissez un site connu, comme Photobox ou Cewe."
+]
+},
+{
+"c": "Photos",
+"t": "Récupérer mes photos de Google Photos",
+"v": [
+"télécharger google photos",
+"photos dans google",
+"photos en ligne"
+],
+"e": [
+"Allez sur photos.google.com et connectez-vous.",
+"Sélectionnez les photos.",
+"Cliquez sur les trois points, puis Télécharger."
+]
+},
+{
+"c": "Vidéos et musique",
+"t": "La vidéo saccade",
+"v": [
+"vidéo par à-coups",
+"film coupe",
+"vidéo rame"
+],
+"e": [
+"Fermez les autres logiciels et onglets.",
+"Sur Internet, baissez la qualité avec la roue dentée de la vidéo.",
+"Rapprochez-vous de la box."
+]
+},
+{
+"c": "Vidéos et musique",
+"t": "Mettre des sous-titres sur YouTube",
+"v": [
+"youtube sous titre",
+"texte vidéo",
+"traduire vidéo"
+],
+"e": [
+"Cliquez sur le bouton des sous-titres en bas de la vidéo.",
+"La roue dentée permet de choisir la langue."
+]
+},
+{
+"c": "Vidéos et musique",
+"t": "Mettre de la musique sur une clé USB",
+"v": [
+"musique voiture",
+"mp3 sur clé",
+"clé pour autoradio"
+],
+"e": [
+"Copiez vos fichiers MP3 sur la clé.",
+"Si la voiture ne les lit pas, la clé doit être au format FAT32.",
+"Formater efface tout : sauvegardez avant."
+]
+},
+{
+"c": "Appels vidéo",
+"t": "Faire un appel vidéo",
+"v": [
+"visio famille",
+"appeler petits enfants",
+"appel caméra"
+],
+"e": [
+"Le plus simple est de recevoir un lien : cliquez dessus.",
+"Autorisez la caméra et le micro.",
+"Entrez votre nom et cliquez sur Rejoindre."
+]
+},
+{
+"c": "Appels vidéo",
+"t": "Rejoindre une réunion Zoom",
+"v": [
+"lien zoom",
+"entrer zoom",
+"participer visio"
+],
+"e": [
+"Cliquez sur le lien reçu.",
+"Ouvrez Zoom, ou choisissez Rejoindre depuis le navigateur.",
+"Cliquez sur Rejoindre l'audio."
+]
+},
+{
+"c": "Appels vidéo",
+"t": "Rejoindre une réunion Teams",
+"v": [
+"lien teams",
+"réunion teams sans compte",
+"ouvrir teams"
+],
+"e": [
+"Cliquez sur le lien reçu.",
+"Choisissez Continuer sur ce navigateur.",
+"Tapez votre nom, puis Rejoindre."
+]
+},
+{
+"c": "Appels vidéo",
+"t": "On ne me voit pas en visio",
+"v": [
+"caméra éteinte zoom",
+"image noire visio",
+"correspondant me voit pas"
+],
+"e": [
+"Cliquez sur l'icône de caméra barrée dans la barre de l'appel.",
+"Fermez les autres logiciels d'appel.",
+"Vérifiez le cache devant la caméra."
+]
+},
+{
+"c": "Appels vidéo",
+"t": "Il y a de l'écho pendant l'appel",
+"v": [
+"voix qui résonne",
+"larsen",
+"j'entends ma voix"
+],
+"e": [
+"Utilisez un casque ou des écouteurs.",
+"Si deux appareils sont dans la même pièce, coupez le son de l'un."
+]
+},
+{
+"c": "Appels vidéo",
+"t": "Partager mon écran pendant un appel",
+"v": [
+"montrer mon écran",
+"partage zoom",
+"faire voir document"
+],
+"e": [
+"Cliquez sur Partager l'écran dans la barre de l'appel.",
+"Choisissez la fenêtre à montrer.",
+"Ne partagez jamais votre écran avec un inconnu, surtout avec votre banque ouverte."
+]
+},
+{
+"c": "Appels vidéo",
+"t": "WhatsApp s'est déconnecté de l'ordinateur",
+"v": [
+"whatsapp web marche plus",
+"rescanner whatsapp",
+"whatsapp déconnecté"
+],
+"e": [
+"Ouvrez web.whatsapp.com et scannez de nouveau le carré.",
+"Ouvrez WhatsApp sur le téléphone au moins toutes les deux semaines."
+]
+},
+{
+"c": "Appels vidéo",
+"t": "Changer le fond pendant une visio",
+"v": [
+"flouter arrière plan",
+"cacher ma pièce",
+"fond virtuel"
+],
+"e": [
+"Dans l'appel, ouvrez les réglages vidéo.",
+"Choisissez Arrière-plan ou Effets.",
+"Cliquez sur Flou."
+]
+},
+{
+"c": "Comptes et mots de passe",
+"t": "J'ai oublié mon mot de passe Microsoft",
+"v": [
+"compte microsoft perdu",
+"réinitialiser microsoft",
+"compte outlook oublié"
+],
+"e": [
+"Allez sur account.live.com/password/reset.",
+"Tapez votre adresse.",
+"Suivez les étapes avec votre téléphone ou adresse de secours."
+]
+},
+{
+"c": "Comptes et mots de passe",
+"t": "Mon compte Microsoft est bloqué",
+"v": [
+"compte verrouillé",
+"activité inhabituelle",
+"microsoft bloque mon compte"
+],
+"e": [
+"Allez sur account.microsoft.com en tapant l'adresse vous-même.",
+"Suivez les étapes pour débloquer.",
+"Microsoft ne vous appellera jamais pour cela."
+]
+},
+{
+"c": "Comptes et mots de passe",
+"t": "J'ai oublié mon mot de passe Google",
+"v": [
+"récupérer compte google",
+"gmail bloqué",
+"mot de passe android"
+],
+"e": [
+"Allez sur accounts.google.com/signin/recovery.",
+"Tapez votre adresse.",
+"Faites-le depuis un appareil que vous utilisez d'habitude, Google vous reconnaîtra mieux."
+]
+},
+{
+"c": "Comptes et mots de passe",
+"t": "J'ai oublié mon mot de passe Apple",
+"v": [
+"identifiant apple",
+"mot de passe icloud",
+"apple bloqué"
+],
+"e": [
+"Allez sur iforgot.apple.com.",
+"Tapez votre adresse.",
+"Sur l'iPhone, c'est aussi possible dans Réglages, en touchant votre nom."
+]
+},
+{
+"c": "Comptes et mots de passe",
+"t": "Le mot de passe est refusé alors qu'il est bon",
+"v": [
+"mot de passe incorrect",
+"pourtant bon code",
+"refuse mon mot de passe"
+],
+"e": [
+"Vérifiez que la petite lumière des majuscules est éteinte.",
+"Cliquez sur l'œil pour voir ce que vous tapez.",
+"Vérifiez que le clavier est en français, en haut à droite."
+]
+},
+{
+"c": "Comptes et mots de passe",
+"t": "Je ne reçois pas le code par SMS",
+"v": [
+"sms code arrive pas",
+"code validation absent",
+"pas de texto"
+],
+"e": [
+"Vérifiez que le téléphone a du réseau.",
+"Attendez deux minutes avant d'en redemander un.",
+"Vérifiez que le site a votre numéro actuel."
+]
+},
+{
+"c": "Comptes et mots de passe",
+"t": "J'ai changé de numéro de téléphone",
+"v": [
+"nouveau numéro codes",
+"ancien numéro compte",
+"modifier téléphone sécurité"
+],
+"e": [
+"Avant de perdre l'ancien numéro, changez-le sur votre messagerie, votre banque et vos impôts.",
+"Ajoutez aussi une adresse mail de secours."
+]
+},
+{
+"c": "Imprimantes, suite",
+"t": "Reconnecter l'imprimante au Wi-Fi",
+"v": [
+"imprimante nouvelle box",
+"imprimante perdu wifi",
+"wifi imprimante"
+],
+"e": [
+"Sur l'écran de l'imprimante, ouvrez Réseau ou Wi-Fi.",
+"Choisissez votre box et tapez sa clé.",
+"Sans écran, utilisez le bouton WPS de la box et celui de l'imprimante."
+]
+},
+{
+"c": "Imprimantes, suite",
+"t": "Changer une cartouche d'encre",
+"v": [
+"remplacer encre",
+"cartouche vide",
+"mettre cartouche"
+],
+"e": [
+"Allumez l'imprimante et ouvrez le capot.",
+"Attendez que le chariot s'arrête.",
+"Retirez l'ancienne, enlevez la protection de la neuve et poussez jusqu'au clic."
+]
+},
+{
+"c": "Imprimantes, suite",
+"t": "La cartouche n'est pas reconnue",
+"v": [
+"cartouche neuve pas reconnue",
+"cartouche refusée",
+"encre non compatible",
+"erreur cartouche"
+],
+"e": [
+"Retirez-la, vérifiez que la protection est enlevée et remettez-la.",
+"Essuyez doucement la puce avec un chiffon sec.",
+"Certaines imprimantes refusent les cartouches d'autres marques."
+]
+},
+{
+"c": "Imprimantes, suite",
+"t": "Il y a des traits sur mes impressions",
+"v": [
+"lignes blanches impression",
+"impression rayée",
+"têtes sales"
+],
+"e": [
+"Lancez Nettoyage des têtes depuis l'écran de l'imprimante.",
+"Imprimez une page de test.",
+"Recommencez deux fois au maximum, cela use de l'encre."
+]
+},
+{
+"c": "Imprimantes, suite",
+"t": "Les couleurs imprimées sont fausses",
+"v": [
+"impression verte",
+"mauvaise couleur",
+"rouge devient rose"
+],
+"e": [
+"Vérifiez les niveaux d'encre de chaque couleur.",
+"Lancez un nettoyage des têtes.",
+"Vérifiez le type de papier choisi."
+]
+},
+{
+"c": "Imprimantes, suite",
+"t": "L'imprimante imprime des signes bizarres",
+"v": [
+"caractères illisibles",
+"symboles imprimés",
+"charabia"
+],
+"e": [
+"Annulez l'impression et éteignez l'imprimante.",
+"Supprimez-la dans les réglages Imprimantes, puis ajoutez-la de nouveau."
+]
+},
+{
+"c": "Imprimantes, suite",
+"t": "L'imprimante est lente",
+"v": [
+"impression longue",
+"met du temps à imprimer",
+"page lente"
+],
+"e": [
+"Dans les options d'impression, choisissez une qualité normale ou brouillon.",
+"Rapprochez l'imprimante de la box."
+]
+},
+{
+"c": "Imprimantes, suite",
+"t": "L'imprimante ne prend pas le papier",
+"v": [
+"papier avance pas",
+"feuille pas attrapée",
+"bac papier"
+],
+"e": [
+"Retirez le papier, aérez les feuilles et remettez-en une vingtaine.",
+"Rapprochez les guides du papier sans serrer.",
+"Nettoyez les petits rouleaux avec un chiffon à peine humide."
+]
+},
+{
+"c": "Imprimantes, suite",
+"t": "L'imprimante prend plusieurs feuilles",
+"v": [
+"plusieurs pages à la fois",
+"feuilles collées",
+"deux feuilles"
+],
+"e": [
+"Retirez le papier et aérez-le.",
+"Mettez moins de feuilles.",
+"Évitez le papier resté à l'humidité."
+]
+},
+{
+"c": "Imprimantes, suite",
+"t": "Faire une photocopie",
+"v": [
+"photocopier",
+"copier papier",
+"copie imprimante"
+],
+"e": [
+"Posez la feuille face contre la vitre.",
+"Appuyez sur Copie sur l'imprimante.",
+"Choisissez noir ou couleur."
+]
+},
+{
+"c": "Imprimantes, suite",
+"t": "Imprimer depuis mon téléphone",
+"v": [
+"imprimer iphone",
+"imprimer android",
+"téléphone imprimante"
+],
+"e": [
+"Mettez le téléphone et l'imprimante sur le même Wi-Fi.",
+"Ouvrez le document, puis Partager ou le menu, et Imprimer.",
+"Choisissez l'imprimante."
+]
+},
+{
+"c": "Clavier, souris et portable",
+"t": "La molette de la souris ne marche plus",
+"v": [
+"défiler page",
+"roulette souris",
+"monter descendre page"
+],
+"e": [
+"Soufflez autour de la molette.",
+"Essayez la souris sur une autre prise.",
+"En attendant, utilisez les touches Page suivante et Page précédente."
+]
+},
+{
+"c": "Clavier, souris et portable",
+"t": "Le curseur saute partout",
+"v": [
+"souris tremble",
+"flèche folle",
+"souris saute"
+],
+"e": [
+"Nettoyez le dessous de la souris.",
+"Posez-la sur un tapis, pas sur une table brillante.",
+"Sur un portable, évitez de toucher le pavé en écrivant."
+]
+},
+{
+"c": "Clavier, souris et portable",
+"t": "La souris fait des doubles clics toute seule",
+"v": [
+"clic en double",
+"ouvre deux fois",
+"souris usée"
+],
+"e": [
+"Nettoyez le bouton.",
+"Essayez une autre souris : si tout va bien, l'ancienne est usée."
+]
+},
+{
+"c": "Clavier, souris et portable",
+"t": "Nettoyer mon clavier",
+"v": [
+"clavier sale",
+"miettes",
+"poussière touches"
+],
+"e": [
+"Éteignez l'ordinateur ou débranchez le clavier.",
+"Retournez-le et tapotez doucement.",
+"Passez un chiffon à peine humide, jamais de produit dessus."
+]
+},
+{
+"c": "Clavier, souris et portable",
+"t": "Nettoyer l'écran",
+"v": [
+"traces de doigts",
+"écran sale",
+"laver écran"
+],
+"e": [
+"Éteignez l'écran.",
+"Passez un chiffon microfibre sec, puis à peine humide.",
+"N'utilisez ni alcool ni produit à vitres."
+]
+},
+{
+"c": "Clavier, souris et portable",
+"t": "Laisser le portable branché en permanence",
+"v": [
+"toujours sur secteur",
+"abîme batterie",
+"débrancher chargeur"
+],
+"e": [
+"Ce n'est pas dangereux avec un chargeur d'origine en bon état.",
+"Si le portable propose une limite à 80 %, activez-la pour user moins la batterie."
+]
+},
+{
+"c": "Clavier, souris et portable",
+"t": "Quel chargeur acheter",
+"v": [
+"chargeur perdu",
+"chargeur compatible",
+"remplacer chargeur"
+],
+"e": [
+"Lisez l'étiquette de l'ancien : la tension en V doit être la même.",
+"L'intensité en A doit être égale ou plus grande.",
+"En cas de doute, donnez le modèle du portable au vendeur."
+]
+},
+{
+"c": "Clavier, souris et portable",
+"t": "Le chargeur est très chaud",
+"v": [
+"chargeur brûlant",
+"odeur chargeur",
+"câble abîmé"
+],
+"e": [
+"Un chargeur tiède est normal.",
+"S'il brûle, sent mauvais ou si le fil est abîmé, débranchez-le de la prise murale et ne l'utilisez plus."
+]
+},
+{
+"c": "Clavier, souris et portable",
+"t": "L'écran du portable est cassé",
+"v": [
+"dalle fissurée",
+"écran portable fendu",
+"brisé"
+],
+"e": [
+"Branchez une télé ou un écran avec un câble HDMI pour continuer à l'utiliser.",
+"Sauvegardez vos fichiers.",
+"Demandez un devis avant de réparer."
+]
+},
+{
+"c": "Clavier, souris et portable",
+"t": "Une prise USB ne marche plus",
+"v": [
+"port usb mort",
+"usb détecte rien",
+"prise cassée"
+],
+"e": [
+"Redémarrez l'ordinateur.",
+"Essayez l'appareil sur une autre prise."
+]
+},
+{
+"c": "Clavier, souris et portable",
+"t": "J'ai trop peu de prises USB",
+"v": [
+"multiprise usb",
+"hub usb",
+"ajouter prises"
+],
+"e": [
+"Achetez un hub USB, une petite multiprise pour USB.",
+"Pour un disque externe, prenez un hub avec sa propre alimentation."
+]
+},
+{
+"c": "Clavier, souris et portable",
+"t": "Le câble de l'écran n'a pas la bonne prise",
+"v": [
+"vga hdmi",
+"adaptateur écran",
+"prise différente"
+],
+"e": [
+"Regardez la forme de la prise sur l'ordinateur et sur l'écran.",
+"Achetez un adaptateur dans le bon sens, par exemple HDMI vers VGA."
+]
+},
+{
+"c": "Bluetooth et réseau",
+"t": "Partager Internet depuis mon téléphone",
+"v": [
+"partage connexion",
+"internet sans box",
+"point d'accès"
+],
+"e": [
+"Sur le téléphone, ouvrez Réglages, puis Partage de connexion.",
+"Activez-le et notez le mot de passe.",
+"Sur l'ordinateur, choisissez le nom du téléphone dans le Wi-Fi."
+]
+},
+{
+"c": "Bluetooth et réseau",
+"t": "Utiliser le Wi-Fi d'un hôtel",
+"v": [
+"wifi hôtel",
+"wifi public",
+"page connexion wifi"
+],
+"e": [
+"Choisissez le réseau indiqué par l'accueil.",
+"Ouvrez le navigateur : une page de connexion apparaît.",
+"Évitez votre banque sur un Wi-Fi public."
+]
+},
+{
+"c": "Bluetooth et réseau",
+"t": "Le Wi-Fi n'arrive pas dans une pièce",
+"v": [
+"wifi chambre",
+"portée wifi",
+"répéteur"
+],
+"e": [
+"Placez la box en hauteur et au milieu du logement.",
+"Un répéteur Wi-Fi peut aider.",
+"Demandez-le d'abord à votre fournisseur, il est parfois inclus."
+]
+},
+{
+"c": "Bluetooth et réseau",
+"t": "Tester la vitesse de ma connexion",
+"v": [
+"débit internet",
+"test vitesse",
+"combien de mégas"
+],
+"e": [
+"Allez sur nperf.com ou fast.com.",
+"Lancez le test près de la box.",
+"Comparez avec la vitesse prévue dans votre contrat."
+]
+},
+{
+"c": "Bluetooth et réseau",
+"t": "Les voyants de la box sont rouges",
+"v": [
+"box clignote",
+"lumière rouge",
+"box en panne"
+],
+"e": [
+"Débranchez la box 30 secondes, rebranchez-la et attendez 5 minutes.",
+"Vérifiez les câbles derrière.",
+"Si le voyant reste rouge, appelez votre fournisseur."
+]
+},
+{
+"c": "Bluetooth et réseau",
+"t": "Changer le mot de passe du Wi-Fi",
+"v": [
+"nouvelle clé wifi",
+"voisin utilise wifi",
+"modifier code box"
+],
+"e": [
+"Connectez-vous à l'espace client de votre fournisseur.",
+"Ouvrez les réglages du Wi-Fi et changez la clé.",
+"Reconnectez ensuite tous vos appareils."
+]
+},
+{
+"c": "Bluetooth et réseau",
+"t": "Savoir qui utilise mon Wi-Fi",
+"v": [
+"intrus wifi",
+"voisin sur box",
+"appareils connectés"
+],
+"e": [
+"Ouvrez l'application ou l'espace client de votre fournisseur.",
+"Regardez la liste des appareils connectés.",
+"Si vous en voyez un inconnu, changez la clé Wi-Fi."
+]
+},
+{
+"c": "Bluetooth et réseau",
+"t": "Le Wi-Fi demande une clé de sécurité réseau",
+"v": [
+"clé sécurité",
+"code wifi incorrect",
+"clé refusée"
+],
+"e": [
+"C'est la clé écrite sous la box.",
+"Respectez les majuscules.",
+"Attention au 0 et au O, au 1 et au l."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Microsoft m'appelle au téléphone",
+"v": [
+"appel technicien microsoft",
+"faux support",
+"quelqu'un dit que j'ai un virus"
+],
+"e": [
+"Raccrochez : Microsoft n'appelle jamais les particuliers pour un virus.",
+"Ne donnez aucun code et n'installez rien."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Ma banque me demande de faire un virement",
+"v": [
+"faux conseiller bancaire",
+"virement sécurité",
+"compte sécurisé"
+],
+"e": [
+"Raccrochez, c'est une arnaque : une banque ne demande jamais de déplacer votre argent.",
+"Rappelez votre banque avec le numéro au dos de votre carte."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Un SMS dit que mon colis est bloqué",
+"v": [
+"faux colis",
+"chronopost sms",
+"payer frais livraison"
+],
+"e": [
+"Ne cliquez pas sur le lien.",
+"Vérifiez votre commande sur le site où vous avez acheté.",
+"Transférez le SMS au 33700, puis supprimez-le."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Un SMS parle de ma carte Vitale",
+"v": [
+"faux ameli",
+"carte vitale à renouveler",
+"sms sécurité sociale"
+],
+"e": [
+"Ne cliquez pas : l'Assurance Maladie ne demande pas votre carte bancaire par SMS.",
+"Allez vous-même sur ameli.fr.",
+"Transférez le SMS au 33700."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Un message réclame une amende",
+"v": [
+"faux antai",
+"amende sms",
+"contravention à payer"
+],
+"e": [
+"Ne payez pas depuis le lien.",
+"Les vraies amendes se vérifient sur antai.gouv.fr, à taper vous-même.",
+"Transférez le SMS au 33700."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Un mail me propose un remboursement d'impôts",
+"v": [
+"faux mail impôts",
+"remboursement trésor",
+"dgfip arnaque"
+],
+"e": [
+"Ne cliquez pas.",
+"Allez vous-même sur impots.gouv.fr et regardez votre messagerie.",
+"Les impôts ne demandent jamais votre carte par mail."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Un message parle de mon compte CPF",
+"v": [
+"arnaque cpf",
+"formation compte",
+"appel cpf"
+],
+"e": [
+"Ne donnez ni mot de passe ni numéro de sécurité sociale.",
+"Allez vous-même sur moncompteformation.gouv.fr.",
+"Raccrochez si on vous presse."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Quelqu'un dit m'avoir filmé avec ma webcam",
+"v": [
+"chantage webcam",
+"mail menace vidéo",
+"payer sinon publie"
+],
+"e": [
+"C'est presque toujours du bluff, envoyé à des milliers de personnes.",
+"Ne payez pas et ne répondez pas.",
+"Si le mail cite un vrai mot de passe à vous, changez-le partout."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Le mail de menace vient de ma propre adresse",
+"v": [
+"mail de moi même",
+"pirate a mon adresse",
+"envoyé par moi"
+],
+"e": [
+"L'adresse affichée peut être imitée facilement.",
+"Ne payez pas.",
+"Changez tout de même le mot de passe de votre messagerie."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Une rencontre sur Internet me demande de l'argent",
+"v": [
+"arnaque sentimentale",
+"ami internet argent",
+"militaire étranger"
+],
+"e": [
+"N'envoyez pas d'argent, ni de carte cadeau, ni de copie de vos papiers.",
+"Parlez-en à un proche.",
+"Appelez Info Escroqueries au 0 805 805 817, c'est gratuit."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Mon enfant m'écrit depuis un nouveau numéro",
+"v": [
+"coucou maman",
+"papa j'ai changé de numéro",
+"faux enfant"
+],
+"e": [
+"Ne répondez pas et n'envoyez pas d'argent.",
+"Appelez votre enfant sur son ancien numéro.",
+"Transférez le message au 33700."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "On me demande de payer avec des cartes cadeaux",
+"v": [
+"pcs mastercard",
+"coupon transcash",
+"carte google play"
+],
+"e": [
+"C'est toujours une arnaque : aucune entreprise sérieuse ne demande ce paiement.",
+"Ne communiquez pas les codes.",
+"Si vous les avez donnés, contactez l'émetteur de la carte et portez plainte."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Où signaler une arnaque",
+"v": [
+"porter plainte arnaque",
+"signaler escroc",
+"pharos"
+],
+"e": [
+"Pour une aide générale : 17cyber.gouv.fr.",
+"Pour un SMS : transférez-le au 33700.",
+"Pour un mail : signal-spam.fr.",
+"Pour parler à quelqu'un : 0 805 805 817, gratuit."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "J'ai donné mon numéro de carte bancaire",
+"v": [
+"carte bleue donnée",
+"carte volée internet",
+"code carte donné",
+"débit inconnu"
+],
+"e": [
+"Faites opposition tout de suite auprès de votre banque ou au 0 892 705 705 (numéro payant, ouvert jour et nuit).",
+"Vérifiez vos comptes chaque jour.",
+"Signalez la fraude sur service-public.fr, puis demandez le remboursement à votre banque."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "J'ai donné mon mot de passe à un escroc",
+"v": [
+"mot de passe donné",
+"code donné",
+"compte compromis"
+],
+"e": [
+"Depuis un autre appareil, changez ce mot de passe tout de suite.",
+"Changez-le aussi partout où vous l'utilisiez.",
+"Commencez par votre messagerie et votre banque."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "J'ai envoyé une copie de ma carte d'identité",
+"v": [
+"papiers volés internet",
+"usurpation identité",
+"copie identité donnée"
+],
+"e": [
+"Portez plainte en expliquant ce qui a été envoyé.",
+"Surveillez vos comptes et votre courrier.",
+"Demandez de l'aide sur 17cyber.gouv.fr."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "On veut installer AnyDesk ou TeamViewer",
+"v": [
+"installer anydesk",
+"teamviewer inconnu",
+"logiciel prise en main"
+],
+"e": [
+"N'acceptez que si c'est vous qui avez appelé votre dépanneur habituel.",
+"Sinon, raccrochez.",
+"S'il est déjà installé et que vous ne savez pas pourquoi, coupez Internet, puis écrivez-moi : quelqu'un contrôle mon ordinateur."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Vérifier si un site marchand est sérieux",
+"v": [
+"site fiable",
+"faux site vente",
+"boutique arnaque"
+],
+"e": [
+"Méfiez-vous des prix bien trop bas.",
+"Cherchez le nom du site suivi du mot avis.",
+"Vérifiez les mentions légales et une adresse réelle.",
+"Payez par carte, jamais par virement."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Une publicité promet de gagner beaucoup d'argent",
+"v": [
+"placement miracle",
+"bitcoin célébrité",
+"investissement facebook"
+],
+"e": [
+"Ne donnez ni numéro ni argent.",
+"Vérifiez la liste noire sur abe-infoservice.fr.",
+"Une célébrité dans la publicité est en général une image volée."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "J'ai gagné un téléphone sur Internet",
+"v": [
+"vous avez gagné",
+"cadeau iphone",
+"félicitations gagnant"
+],
+"e": [
+"C'est faux.",
+"Fermez la page et ne donnez pas votre carte, même pour 1 euro de livraison : cela cache un abonnement."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "On m'appelle pour mon abonnement antivirus",
+"v": [
+"renouvellement antivirus",
+"facture norton mail",
+"mcafee expiré"
+],
+"e": [
+"Raccrochez et ne rappelez pas le numéro du mail.",
+"Vérifiez vous-même dans votre antivirus.",
+"Beaucoup de fausses factures Norton et McAfee circulent."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Acheter ou vendre sur Leboncoin sans risque",
+"v": [
+"arnaque leboncoin",
+"paiement leboncoin",
+"acheteur bizarre"
+],
+"e": [
+"Restez dans la messagerie du site.",
+"Utilisez son paiement sécurisé, sans cliquer sur un lien reçu par SMS ou WhatsApp.",
+"Pour vendre, vous n'avez jamais à payer."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "Un QR code sur une affiche ou un PV",
+"v": [
+"faux qr code",
+"qr code parking",
+"scanner danger"
+],
+"e": [
+"Regardez s'il est collé par-dessus un autre.",
+"Lisez l'adresse avant d'ouvrir.",
+"Pour payer, tapez vous-même le site officiel."
+]
+},
+{
+"c": "Arnaques, suite",
+"t": "On me vend un dépannage après une alerte",
+"v": [
+"payé dépannage arnaque",
+"facture faux technicien",
+"remboursement escroc"
+],
+"e": [
+"Contactez votre banque pour contester le paiement.",
+"Gardez les factures, numéros et captures d'écran.",
+"Portez plainte et demandez conseil sur 17cyber.gouv.fr.",
+"Faites vérifier l'ordinateur."
+]
+},
+{
+"c": "Protéger l'ordinateur",
+"t": "Un virus a été trouvé",
+"v": [
+"menace détectée",
+"trojan",
+"cheval de troie"
+],
+"e": [
+"Dans l'antivirus, choisissez Supprimer ou Quarantaine.",
+"Lancez ensuite une analyse complète.",
+"Changez vos mots de passe depuis un autre appareil."
+]
+},
+{
+"c": "Protéger l'ordinateur",
+"t": "Activer la validation en deux étapes",
+"v": [
+"double sécurité",
+"protéger gmail",
+"code en plus"
+],
+"e": [
+"Ouvrez la page Sécurité de votre compte Google ou Microsoft.",
+"Choisissez Validation en deux étapes.",
+"Ajoutez votre téléphone et gardez les codes de secours sur papier."
+]
+},
+{
+"c": "Protéger l'ordinateur",
+"t": "Savoir si mon mot de passe a été volé",
+"v": [
+"fuite de données",
+"have i been pwned",
+"compte piraté vérifier"
+],
+"e": [
+"Allez sur haveibeenpwned.com et tapez votre adresse mail.",
+"Si un site apparaît, changez le mot de passe utilisé sur ce site et partout où il est identique."
+]
+},
+{
+"c": "Protéger l'ordinateur",
+"t": "Mes données sont-elles en sécurité en réparation",
+"v": [
+"confier ordinateur",
+"réparateur voit mes fichiers",
+"vie privée dépannage"
+],
+"e": [
+"Sauvegardez avant de confier l'ordinateur.",
+"Fermez vos comptes de banque et de messagerie.",
+"Demandez ce qui sera fait et une facture."
+]
+},
+{
+"c": "Achats et paiement",
+"t": "Mon paiement est refusé",
+"v": [
+"carte refusée internet",
+"paiement échoue",
+"3d secure"
+],
+"e": [
+"Vérifiez le numéro, la date et le code à 3 chiffres.",
+"Ouvrez l'application de votre banque pour valider.",
+"Sinon, appelez votre banque : le plafond est peut-être atteint."
+]
+},
+{
+"c": "Achats et paiement",
+"t": "J'ai été débité deux fois",
+"v": [
+"payé en double",
+"double prélèvement",
+"deux paiements"
+],
+"e": [
+"Attendez deux jours, l'un des deux disparaît souvent.",
+"Contactez le vendeur avec le numéro de commande.",
+"Sans réponse, contestez auprès de votre banque."
+]
+},
+{
+"c": "Achats et paiement",
+"t": "Suivre ma commande",
+"v": [
+"où est mon colis",
+"suivi livraison",
+"numéro suivi"
+],
+"e": [
+"Ouvrez votre compte sur le site d'achat, rubrique Commandes.",
+"Copiez le numéro de suivi sur le site du transporteur, par exemple laposte.fr."
+]
+},
+{
+"c": "Achats et paiement",
+"t": "Renvoyer un achat",
+"v": [
+"retour article",
+"remboursement achat",
+"droit rétractation"
+],
+"e": [
+"Vous avez en général 14 jours après réception pour changer d'avis.",
+"Ouvrez votre compte, puis Commandes et Retourner.",
+"Gardez la preuve de dépôt."
+]
+},
+{
+"c": "Achats et paiement",
+"t": "Je ne trouve pas comment arrêter un abonnement",
+"v": [
+"résilier",
+"prélèvement mensuel",
+"essai gratuit payant"
+],
+"e": [
+"Connectez-vous au site et ouvrez Mon compte, Abonnement.",
+"Les sites français doivent proposer une résiliation en ligne.",
+"Gardez la confirmation reçue."
+]
+},
+{
+"c": "Achats et paiement",
+"t": "Consulter mon compte bancaire sur Internet",
+"v": [
+"banque en ligne",
+"voir mes comptes",
+"espace client banque"
+],
+"e": [
+"Tapez vous-même l'adresse de votre banque ou utilisez vos favoris.",
+"Connectez-vous avec votre identifiant.",
+"Déconnectez-vous à la fin."
+]
+},
+{
+"c": "Achats et paiement",
+"t": "Mon accès à la banque en ligne est bloqué",
+"v": [
+"identifiant banque refusé",
+"compte bancaire bloqué",
+"code banque perdu"
+],
+"e": [
+"Après plusieurs erreurs, l'accès se bloque : c'est normal.",
+"Appelez votre agence avec le numéro au dos de votre carte.",
+"N'utilisez pas un numéro trouvé dans un moteur de recherche."
+]
+},
+{
+"c": "Achats et paiement",
+"t": "Ma date de naissance est refusée sur un formulaire",
+"v": [
+"format date",
+"jj/mm/aaaa",
+"formulaire refuse"
+],
+"e": [
+"Tapez la date avec deux chiffres pour le jour et le mois, par exemple 05/03/1948.",
+"S'il y a un calendrier, cliquez sur l'année pour remonter plus vite."
+]
+},
+{
+"c": "Achats et paiement",
+"t": "Prouver que je ne suis pas un robot",
+"v": [
+"captcha",
+"images feux tricolores",
+"cocher case robot"
+],
+"e": [
+"Cochez la case.",
+"Cliquez sur toutes les images demandées, puis Valider.",
+"En cas d'échec, cliquez sur le casque pour une version sonore."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Me connecter avec FranceConnect",
+"v": [
+"france connect",
+"connexion administration",
+"bouton franceconnect"
+],
+"e": [
+"Sur le site officiel, cliquez sur FranceConnect.",
+"Choisissez un compte que vous avez déjà : impôts, Ameli ou La Poste.",
+"Tapez vos identifiants de ce compte."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Accéder à mes impôts",
+"v": [
+"impots gouv",
+"déclarer revenus",
+"espace particulier"
+],
+"e": [
+"Tapez impots.gouv.fr dans la barre d'adresse.",
+"Cliquez sur Votre espace particulier.",
+"Connectez-vous avec votre numéro fiscal et votre mot de passe."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "J'ai oublié mon mot de passe des impôts",
+"v": [
+"mot de passe fiscal",
+"numéro fiscal perdu",
+"impots bloqué"
+],
+"e": [
+"Sur la page de connexion, cliquez sur Mot de passe oublié.",
+"Votre numéro fiscal à 13 chiffres est en haut de votre avis d'impôt.",
+"Vous pouvez aussi passer par FranceConnect."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Télécharger mon avis d'impôt",
+"v": [
+"avis imposition pdf",
+"document impots",
+"justificatif impôt"
+],
+"e": [
+"Connectez-vous sur impots.gouv.fr.",
+"Cliquez sur Documents.",
+"Choisissez l'année et téléchargez l'avis."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Accéder à mon compte Ameli",
+"v": [
+"aller sur ameli",
+"sécurité sociale compte",
+"ameli connexion",
+"remboursements"
+],
+"e": [
+"Tapez ameli.fr dans la barre d'adresse.",
+"Cliquez sur Compte ameli.",
+"Connectez-vous avec votre numéro de sécurité sociale ou FranceConnect."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Télécharger une attestation Ameli",
+"v": [
+"attestation droits",
+"attestation carte vitale",
+"papier sécu"
+],
+"e": [
+"Connectez-vous à votre compte sur ameli.fr.",
+"Cliquez sur Mes démarches ou Attestation de droits.",
+"Téléchargez puis imprimez le document."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Prendre un rendez-vous médical en ligne",
+"v": [
+"rdv médecin",
+"doctolib rendez vous",
+"prendre rdv docteur"
+],
+"e": [
+"Tapez doctolib.fr dans la barre d'adresse, ou le site de votre médecin.",
+"Cherchez son nom et choisissez un horaire.",
+"Une confirmation arrive par SMS ou par mail."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Accéder à ma retraite en ligne",
+"v": [
+"info retraite",
+"caisse retraite",
+"relevé pension"
+],
+"e": [
+"Tapez info-retraite.fr dans la barre d'adresse.",
+"Connectez-vous avec FranceConnect.",
+"Vous y verrez toutes vos caisses."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Accéder à la CAF",
+"v": [
+"caf compte",
+"allocations",
+"aide logement"
+],
+"e": [
+"Tapez caf.fr dans la barre d'adresse.",
+"Cliquez sur Mon compte.",
+"Connectez-vous avec votre numéro de sécurité sociale ou FranceConnect."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Refaire ma carte d'identité ou mon passeport",
+"v": [
+"pré demande identité",
+"ants",
+"renouveler passeport"
+],
+"e": [
+"Allez sur ants.gouv.fr ou service-public.fr.",
+"Remplissez la pré-demande et imprimez le numéro.",
+"Prenez rendez-vous en mairie.",
+"Évitez les sites payants qui imitent ces services."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Faire une carte grise",
+"v": [
+"certificat immatriculation",
+"changer adresse carte grise",
+"vente voiture"
+],
+"e": [
+"Allez sur ants.gouv.fr, rubrique immatriculation.",
+"Connectez-vous avec FranceConnect.",
+"Les autres sites peuvent ajouter des frais."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Un site administratif me demande de payer",
+"v": [
+"faux site officiel",
+"payer acte de naissance",
+"démarche payante"
+],
+"e": [
+"Vérifiez que l'adresse se termine par .gouv.fr ou que c'est service-public.fr.",
+"Un acte de naissance français est gratuit.",
+"Quittez le site en cas de doute."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Mettre un document sur un site officiel",
+"v": [
+"déposer justificatif",
+"téléverser",
+"joindre fichier formulaire"
+],
+"e": [
+"Cliquez sur Parcourir ou Ajouter un fichier.",
+"Choisissez le document, en PDF ou JPG.",
+"S'il est refusé, vérifiez la taille maximale indiquée."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Trouver de l'aide près de chez moi pour l'administration",
+"v": [
+"france services",
+"aide démarches",
+"conseiller numérique"
+],
+"e": [
+"Cherchez France Services et votre ville sur france-services.gouv.fr.",
+"L'aide y est gratuite, avec une vraie personne.",
+"Apportez vos papiers et votre téléphone."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Envoyer une lettre recommandée en ligne",
+"v": [
+"recommandé internet",
+"laposte recommandé",
+"lettre sans poste"
+],
+"e": [
+"Allez sur laposte.fr.",
+"Choisissez Lettre recommandée en ligne.",
+"Ajoutez votre document en PDF, payez et gardez la preuve."
+]
+},
+{
+"c": "Démarches en ligne",
+"t": "Garder mes papiers dans un coffre-fort numérique",
+"v": [
+"coffre fort numérique",
+"digiposte",
+"ranger papiers"
+],
+"e": [
+"Digiposte, de La Poste, garde vos papiers en ligne.",
+"Gardez aussi une copie sur un disque externe."
+]
+},
+{
+"c": "Réseaux sociaux",
+"t": "Je n'arrive plus à me connecter à Facebook",
+"v": [
+"facebook bloqué",
+"mot de passe facebook oublié",
+"compte facebook perdu"
+],
+"e": [
+"Allez sur facebook.com/login/identify.",
+"Tapez votre adresse ou votre téléphone.",
+"Suivez les étapes.",
+"Aucun numéro de support Facebook par téléphone n'existe pour les particuliers."
+]
+},
+{
+"c": "Réseaux sociaux",
+"t": "Mon compte Facebook est piraté",
+"v": [
+"facebook volé",
+"publications pas de moi",
+"messages facebook envoyés"
+],
+"e": [
+"Allez sur facebook.com/hacked.",
+"Changez le mot de passe et déconnectez tous les appareils.",
+"Prévenez vos amis."
+]
+},
+{
+"c": "Réseaux sociaux",
+"t": "Quelqu'un a copié mon profil Facebook",
+"v": [
+"faux compte à mon nom",
+"double facebook",
+"profil cloné"
+],
+"e": [
+"Ouvrez le faux profil, cliquez sur les trois points, puis Signaler.",
+"Demandez à vos amis de faire pareil.",
+"Votre compte n'est pas forcément piraté."
+]
+},
+{
+"c": "Réseaux sociaux",
+"t": "Bloquer quelqu'un sur Facebook",
+"v": [
+"harcèlement facebook",
+"plus voir personne",
+"bloquer profil"
+],
+"e": [
+"Ouvrez son profil.",
+"Cliquez sur les trois points.",
+"Choisissez Bloquer."
+]
+},
+{
+"c": "Réseaux sociaux",
+"t": "Accepter ou refuser une demande d'ami",
+"v": [
+"invitation facebook",
+"inconnu ajoute",
+"demande amis"
+],
+"e": [
+"N'acceptez que les personnes que vous connaissez vraiment.",
+"Si vous êtes déjà ami avec cette personne, c'est sans doute un faux profil."
+]
+},
+{
+"c": "Réseaux sociaux",
+"t": "Mon compte WhatsApp a été volé",
+"v": [
+"whatsapp piraté",
+"code whatsapp donné",
+"whatsapp déconnecté ailleurs"
+],
+"e": [
+"Réinstallez WhatsApp et entrez votre numéro : vous recevrez un nouveau code.",
+"Activez la vérification en deux étapes.",
+"Prévenez vos contacts de ne pas envoyer d'argent."
+]
+},
+{
+"c": "Téléphone et ordinateur",
+"t": "Envoyer une photo du téléphone par mail",
+"v": [
+"photo iphone mail",
+"envoyer photo android",
+"partager photo"
+],
+"e": [
+"Ouvrez la photo sur le téléphone.",
+"Touchez Partager, puis Mail.",
+"Tapez votre adresse et envoyez."
+]
+},
+{
+"c": "Téléphone et ordinateur",
+"t": "Lire un QR code avec mon téléphone",
+"v": [
+"scanner carré",
+"qr code appareil photo",
+"ouvrir qr"
+],
+"e": [
+"Ouvrez l'appareil photo et visez le carré.",
+"Touchez le lien qui apparaît.",
+"Lisez l'adresse avant de l'ouvrir."
+]
+},
+{
+"c": "Pannes et lenteurs",
+"t": "Une odeur de brûlé sort de l'ordinateur",
+"v": [
+"sent le brûlé",
+"fumée",
+"odeur chaud"
+],
+"e": [
+"Débranchez-le tout de suite de la prise murale.",
+"Ne le rallumez pas.",
+"S'il y a des flammes, éloignez-vous et appelez les pompiers au 18 ou au 112."
+]
+},
+{
+"c": "Pannes et lenteurs",
+"t": "Que faire en cas d'orage",
+"v": [
+"orage ordinateur",
+"foudre",
+"débrancher box"
+],
+"e": [
+"Éteignez puis débranchez l'ordinateur et la box de la prise murale.",
+"Débranchez aussi le câble de téléphone de la box."
+]
+},
+{
+"c": "Navigateur, suite",
+"t": "Un site me demande d'accepter les cookies",
+"v": [
+"bandeau cookies",
+"accepter ou refuser",
+"fenêtre cookies"
+],
+"e": [
+"Cliquez sur Tout refuser ou Continuer sans accepter.",
+"Le site marchera quand même dans la plupart des cas."
+]
+},
+{
+"c": "Navigateur, suite",
+"t": "Chercher à partir d'une image",
+"v": [
+"reconnaître une plante photo",
+"google lens",
+"d'où vient image"
+],
+"e": [
+"Allez sur images.google.com.",
+"Cliquez sur l'icône d'appareil photo.",
+"Ajoutez votre image."
+]
+},
+{
+"c": "Navigateur, suite",
+"t": "Mieux chercher sur Google",
+"v": [
+"recherche google efficace",
+"trouver réponse",
+"mots clés"
+],
+"e": [
+"Tapez deux à quatre mots importants.",
+"Passez les résultats marqués Sponsorisé : ce sont des publicités.",
+"Lisez l'adresse avant de cliquer."
+]
+},
+{
+"c": "Navigateur, suite",
+"t": "Un site demande ma position",
+"v": [
+"autoriser localisation site",
+"position gps site",
+"site veut savoir où"
+],
+"e": [
+"Acceptez seulement pour une carte ou une recherche près de chez vous.",
+"Sinon, cliquez sur Bloquer."
+]
+},
+{
+"c": "Navigateur, suite",
+"t": "Me déconnecter d'un site",
+"v": [
+"fermer compte site",
+"déconnexion",
+"quitter session site"
+],
+"e": [
+"Cliquez sur votre nom ou votre photo, souvent en haut à droite.",
+"Cliquez sur Déconnexion."
+]
+},
+{
+"c": "Outils du quotidien",
+"t": "Traduire un texte",
+"v": [
+"traduction anglais",
+"deepl",
+"comprendre texte étranger"
+],
+"e": [
+"Allez sur deepl.com ou translate.google.fr.",
+"Collez votre texte à gauche.",
+"La traduction apparaît à droite."
+]
+},
+{
+"c": "Outils du quotidien",
+"t": "Trouver un itinéraire",
+"v": [
+"plan route",
+"mappy",
+"google maps trajet"
+],
+"e": [
+"Allez sur maps.google.fr ou mappy.com.",
+"Cliquez sur Itinéraire.",
+"Tapez le départ et l'arrivée."
+]
+},
+{
+"c": "Outils du quotidien",
+"t": "Imprimer un plan",
+"v": [
+"carte papier",
+"itinéraire imprimé",
+"imprimer google maps"
+],
+"e": [
+"Affichez l'itinéraire.",
+"Cliquez sur l'icône d'imprimante ou Détails, puis Imprimer."
+]
+},
+{
+"c": "Outils du quotidien",
+"t": "Voir la météo",
+"v": [
+"prévisions temps",
+"météo ville",
+"temps demain"
+],
+"e": [
+"Tapez meteofrance.com dans la barre d'adresse.",
+"Cherchez votre ville."
+]
+},
+{
+"c": "Outils du quotidien",
+"t": "Réserver un train",
+"v": [
+"billet sncf",
+"sncf connect",
+"acheter billet train"
+],
+"e": [
+"Tapez sncf-connect.com dans la barre d'adresse.",
+"Entrez le trajet et la date.",
+"Gardez le billet reçu par mail."
+]
+},
+{
+"c": "Outils du quotidien",
+"t": "Lire le journal en ligne",
+"v": [
+"presse internet",
+"ouest france",
+"article payant"
+],
+"e": [
+"Tapez l'adresse de votre journal.",
+"Certains articles demandent un abonnement.",
+"Votre médiathèque offre parfois un accès gratuit."
+]
+},
+{
+"c": "Outils du quotidien",
+"t": "Trouver un numéro de téléphone",
+"v": [
+"annuaire",
+"pages jaunes",
+"pages blanches"
+],
+"e": [
+"Allez sur pagesjaunes.fr.",
+"Pour un service client, prenez le numéro sur le site officiel de l'entreprise ou sur votre facture."
+]
+},
+{
+"c": "Outils du quotidien",
+"t": "Utiliser une intelligence artificielle",
+"v": [
+"chatgpt",
+"poser question ia",
+"assistant ia"
+],
+"e": [
+"Tapez votre question avec des mots simples.",
+"Vérifiez toujours les réponses sur la santé, l'argent et la loi.",
+"N'y mettez ni mot de passe ni document personnel."
+]
+},
+{
+"c": "Outils du quotidien",
+"t": "Faire un arbre généalogique",
+"v": [
+"généalogie",
+"ancêtres",
+"geneanet arbre"
+],
+"e": [
+"Créez un compte gratuit sur geneanet.org.",
+"Commencez par vous, puis vos parents.",
+"Laissez cachées les personnes vivantes."
+]
+},
+{
+"c": "Outils du quotidien",
+"t": "Faire une carte d'anniversaire",
+"v": [
+"carte invitation",
+"créer carte",
+"imprimer carte vœux"
+],
+"e": [
+"Allez sur canva.com ou ouvrez un modèle dans Word.",
+"Choisissez un modèle et changez le texte.",
+"Imprimez sur un papier épais."
+]
+},
+{
+"c": "Outils du quotidien",
+"t": "Compter les mots d'un texte",
+"v": [
+"nombre de mots",
+"combien de caractères",
+"longueur texte"
+],
+"e": [
+"Dans Word, le nombre de mots s'affiche en bas à gauche.",
+"Sélectionnez un passage pour compter seulement celui-ci."
+]
+},
+{
+"c": "Matériel",
+"t": "La lumière de l'ordinateur clignote",
+"v": [
+"voyant clignote",
+"led orange",
+"témoin disque"
+],
+"e": [
+"Un voyant qui clignote vite montre souvent que le disque travaille : c'est normal.",
+"S'il clignote sans que l'écran s'allume, comptez les éclats et cherchez ce nombre sur le site de la marque."
+]
+},
+{
+"c": "Matériel",
+"t": "L'ordinateur fait un bruit de cliquetis",
+"v": [
+"tic tic tour",
+"ventilateur touche",
+"bruit métallique"
+],
+"e": [
+"Éteignez-le et vérifiez qu'aucun câble ne touche un ventilateur derrière.",
+"Si le bruit vient du disque, sauvegardez vite vos fichiers."
+]
+},
+{
+"c": "Matériel",
+"t": "Choisir un écran plus confortable",
+"v": [
+"grand écran",
+"mieux voir",
+"taille écran"
+],
+"e": [
+"Prenez 24 ou 27 pouces.",
+"Un pied réglable en hauteur évite les douleurs.",
+"Placez le haut de l'écran à hauteur des yeux."
+]
+},
+{
+"c": "Matériel",
+"t": "Bien s'installer devant l'ordinateur",
+"v": [
+"mal au dos",
+"mal au cou",
+"position bureau"
+],
+"e": [
+"Placez l'écran à une longueur de bras.",
+"Gardez les pieds à plat et les coudes près du corps.",
+"Levez-vous toutes les 30 minutes."
+]
+},
+{
+"c": "Jeux et loisirs",
+"t": "Lire un livre sur l'ordinateur",
+"v": [
+"livre numérique",
+"ebook",
+"lire gratuitement"
+],
+"e": [
+"Les classiques gratuits sont sur gallica.bnf.fr et ebooksgratuits.com.",
+"Votre médiathèque prête souvent des livres numériques."
+]
+},
+{
+"c": "Fournisseurs et box",
+"t": "Contacter Orange pour une panne Internet",
+"v": [
+"numéro orange",
+"3900",
+"livebox panne"
+],
+"e": [
+"Appelez le 3900 depuis n'importe quel téléphone.",
+"Ayez votre numéro de client ou de ligne.",
+"Avant d'appeler, redémarrez la Livebox."
+]
+},
+{
+"c": "Fournisseurs et box",
+"t": "Contacter Free pour une panne Internet",
+"v": [
+"numéro free",
+"3244",
+"freebox panne"
+],
+"e": [
+"Appelez le 3244.",
+"Ayez votre identifiant Free.",
+"Avant d'appeler, redémarrez la Freebox."
+]
+},
+{
+"c": "Fournisseurs et box",
+"t": "Contacter SFR pour une panne Internet",
+"v": [
+"numéro sfr",
+"1023",
+"box sfr panne"
+],
+"e": [
+"Appelez le 1023.",
+"Ayez votre numéro de ligne.",
+"Avant d'appeler, redémarrez la box."
+]
+},
+{
+"c": "Fournisseurs et box",
+"t": "Contacter Bouygues pour une panne Internet",
+"v": [
+"numéro bouygues",
+"1064",
+"bbox panne"
+],
+"e": [
+"Appelez le 1064.",
+"Ayez votre numéro de client.",
+"Avant d'appeler, redémarrez la Bbox."
+]
+},
+{
+"c": "Fournisseurs et box",
+"t": "Savoir s'il y a une panne dans mon quartier",
+"v": [
+"panne générale internet",
+"coupure réseau secteur",
+"état du réseau"
+],
+"e": [
+"Avec votre téléphone, ouvrez le site de votre fournisseur, rubrique Assistance.",
+"Demandez à un voisin qui a le même fournisseur.",
+"Attendez avant de changer vos réglages."
+]
+},
+{
+"c": "Fournisseurs et box",
+"t": "Réinitialiser ma box",
+"v": [
+"reset box",
+"box usine",
+"petit trou box"
+],
+"e": [
+"Le petit trou efface tous vos réglages, et le nom du Wi-Fi peut changer.",
+"Essayez d'abord de débrancher la box 30 secondes.",
+"Appelez votre fournisseur avant de l'utiliser."
+]
+},
+{
+"c": "Fournisseurs et box",
+"t": "Où placer ma box",
+"v": [
+"emplacement box",
+"box dans placard",
+"meilleur endroit wifi"
+],
+"e": [
+"Placez-la en hauteur, au milieu du logement et hors d'un meuble fermé.",
+"Éloignez-la du micro-ondes et de la télé."
+]
+},
+{
+"c": "Fournisseurs et box",
+"t": "Passer à la fibre",
+"v": [
+"installer fibre",
+"éligible fibre",
+"fin de l'adsl"
+],
+"e": [
+"Vérifiez votre adresse sur cartefibre.arcep.fr.",
+"Comparez les offres avant de signer.",
+"Méfiez-vous d'un démarcheur qui dit que votre ligne sera coupée demain."
+]
+},
+{
+"c": "Gmail et Outlook.com",
+"t": "Se déconnecter de Gmail",
+"v": [
+"quitter gmail",
+"fermer gmail",
+"déconnexion google"
+],
+"e": [
+"Cliquez sur votre photo ou votre initiale en haut à droite.",
+"Cliquez sur Se déconnecter."
+]
+},
+{
+"c": "Gmail et Outlook.com",
+"t": "Les mails vont dans l'onglet Promotions",
+"v": [
+"gmail onglets",
+"mail dans promotions",
+"boîte principale"
+],
+"e": [
+"Cliquez sur l'onglet Promotions en haut.",
+"Faites glisser le mail vers Principale.",
+"Répondez Oui pour les suivants."
+]
+},
+{
+"c": "Gmail et Outlook.com",
+"t": "Archiver un mail",
+"v": [
+"mail disparu archive",
+"bouton archiver",
+"tous les messages"
+],
+"e": [
+"Archiver retire le mail de la boîte de réception sans le supprimer.",
+"Pour le retrouver, ouvrez Tous les messages ou Archives."
+]
+},
+{
+"c": "Gmail et Outlook.com",
+"t": "Mes mails sont groupés les uns dans les autres",
+"v": [
+"conversation mail",
+"mails empilés",
+"séparer mails"
+],
+"e": [
+"C'est le mode Conversation.",
+"Dans les réglages de la messagerie, cherchez Conversation.",
+"Désactivez-le pour voir chaque mail séparément."
+]
+},
+{
+"c": "Gmail et Outlook.com",
+"t": "Répondre à tous par erreur",
+"v": [
+"répondre à tous",
+"tout le monde a reçu",
+"réponse groupe"
+],
+"e": [
+"Utilisez Répondre pour écrire à une seule personne.",
+"Répondre à tous envoie le message à toutes les adresses.",
+"Vérifiez la ligne À avant d'envoyer."
+]
+},
+{
+"c": "Gmail et Outlook.com",
+"t": "Mon mail contient un lien, est-il sûr",
+"v": [
+"vérifier lien mail",
+"où mène lien",
+"survoler lien"
+],
+"e": [
+"Placez la souris sur le lien sans cliquer.",
+"Lisez l'adresse qui s'affiche en bas de l'écran.",
+"Si elle ne correspond pas à l'expéditeur, supprimez le mail."
+]
+},
+{
+"c": "Sauvegarde",
+"t": "À quelle fréquence sauvegarder",
+"v": [
+"sauvegarde tous les mois",
+"quand copier fichiers",
+"rythme sauvegarde"
+],
+"e": [
+"Une fois par mois suffit pour la plupart des gens.",
+"Faites-le aussi après un voyage ou un gros travail.",
+"Notez la date sur le disque."
+]
+},
+{
+"c": "Sauvegarde",
+"t": "Vérifier que ma sauvegarde marche",
+"v": [
+"tester sauvegarde",
+"copie complète",
+"disque sauvegarde vérifier"
+],
+"e": [
+"Branchez le disque et ouvrez trois ou quatre fichiers au hasard.",
+"Regardez la date du dossier le plus récent."
+]
+},
+{
+"c": "Sauvegarde",
+"t": "Combien de copies garder",
+"v": [
+"deux sauvegardes",
+"sauvegarde incendie",
+"copie ailleurs"
+],
+"e": [
+"Gardez deux copies en plus de l'ordinateur.",
+"Rangez-en une dans un autre endroit, ou en ligne.",
+"Ainsi, un vol ou un incendie n'efface pas tout."
+]
+},
+{
+"c": "Sauvegarde",
+"t": "Une clé USB suffit-elle pour sauvegarder",
+"v": [
+"clé ou disque",
+"clé fiable",
+"durée vie clé"
+],
+"e": [
+"Une clé dépanne, mais elle se perd et tombe en panne facilement.",
+"Préférez un disque externe pour vos photos."
+]
+},
+{
+"c": "Tablette et divers",
+"t": "Contacter Sosh pour une panne Internet",
+"v": [
+"numéro sosh",
+"3976",
+"box sosh panne"
+],
+"e": [
+"Appelez le 3976, ou utilisez la messagerie sur sosh.fr.",
+"Avant de contacter Sosh, redémarrez la box."
+]
+},
+{
+"c": "Tablette et divers",
+"t": "Je ne sais pas expliquer mon problème",
+"v": [
+"ça marche pas",
+"j'ai un souci",
+"je comprends rien",
+"aidez moi"
+],
+"e": [
+"Écrivez ce que vous vouliez faire, puis ce qui s'est passé.",
+"Par exemple : je veux imprimer et rien ne sort."
+]
+},
+{
+"c": "Tablette et divers",
+"t": "Retrouver une facture reçue par mail",
+"v": [
+"facture perdue",
+"facture internet",
+"justificatif achat"
+],
+"e": [
+"Tapez le nom du magasin et facture dans la recherche de votre messagerie.",
+"Sinon, connectez-vous au site du magasin, rubrique Commandes."
+]
+},
+{
+"c": "Codes d'erreur",
+"t": "Erreur 450",
+"v": [
+"code 450",
+"erreur 450",
+"450 message"
+],
+"e": [
+"Ce code veut dire que la boîte du destinataire ne répond pas pour l'instant.",
+"Relisez l'adresse du destinataire, lettre par lettre.",
+"Envoyez-vous un petit mail, sans photo, pour essayer."
+]
+},
+{
+"c": "Codes d'erreur",
+"t": "Erreur 451",
+"v": [
+"code 451",
+"erreur 451",
+"451 message"
+],
+"e": [
+"Ce code veut dire que le serveur demande de réessayer plus tard.",
+"Relisez l'adresse du destinataire, lettre par lettre.",
+"Envoyez-vous un petit mail, sans photo, pour essayer."
+]
+},
+{
+"c": "Codes d'erreur",
+"t": "Erreur 452",
+"v": [
+"code 452",
+"erreur 452",
+"452 message"
+],
+"e": [
+"Ce code veut dire que la boîte du destinataire est pleine, ou il y a trop de destinataires.",
+"Relisez l'adresse du destinataire, lettre par lettre.",
+"Envoyez-vous un petit mail, sans photo, pour essayer."
+]
+},
+{
+"c": "Codes d'erreur",
+"t": "Erreur 554",
+"v": [
+"code 554",
+"erreur 554",
+"554 message"
+],
+"e": [
+"Ce code veut dire que le mail a été pris pour un message indésirable.",
+"Relisez l'adresse du destinataire, lettre par lettre.",
+"Envoyez-vous un petit mail, sans photo, pour essayer."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E02",
+"v": [
+"canon E02",
+"code E02 canon",
+"canon erreur E02",
+"canon 1000",
+"code 1000 canon",
+"canon erreur 1000"
+],
+"e": [
+"Ce code veut dire que l'imprimante n'a plus de papier, ou ne le prend pas.",
+"Remettez une vingtaine de feuilles bien aérées.",
+"Rapprochez les guides du papier.",
+"Appuyez sur le bouton Noir, Couleur ou OK."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E03",
+"v": [
+"canon E03",
+"code E03 canon",
+"canon erreur E03",
+"canon 1300",
+"code 1300 canon",
+"canon erreur 1300",
+"canon 1203",
+"code 1203 canon",
+"canon erreur 1203"
+],
+"e": [
+"Ce code veut dire que du papier est coincé ou le capot est ouvert.",
+"Débranchez l'imprimante.",
+"Ouvrez le capot et tirez doucement le papier.",
+"Refermez bien le capot et rebranchez."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E04",
+"v": [
+"canon E04",
+"code E04 canon",
+"canon erreur E04",
+"canon 168A",
+"code 168A canon",
+"canon erreur 168A"
+],
+"e": [
+"Ce code veut dire que la cartouche est mal installée.",
+"Ouvrez le capot et attendez que les cartouches s'arrêtent.",
+"Retirez la cartouche et vérifiez que le ruban de protection est enlevé.",
+"Remettez-la en poussant jusqu'au clic."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E05",
+"v": [
+"canon E05",
+"code E05 canon",
+"canon erreur E05",
+"canon 1401",
+"code 1401 canon",
+"canon erreur 1401",
+"canon 1403",
+"code 1403 canon",
+"canon erreur 1403",
+"canon 1485",
+"code 1485 canon",
+"canon erreur 1485"
+],
+"e": [
+"Ce code veut dire que la cartouche n'est pas reconnue.",
+"Vérifiez que le numéro de la cartouche est le bon pour votre modèle.",
+"Retirez-la, essuyez doucement la partie cuivrée avec un chiffon sec, remettez-la.",
+"Si le code reste, essayez une cartouche neuve."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E08",
+"v": [
+"canon E08",
+"code E08 canon",
+"canon erreur E08",
+"canon 1700",
+"code 1700 canon",
+"canon erreur 1700",
+"canon 1701",
+"code 1701 canon",
+"canon erreur 1701"
+],
+"e": [
+"Ce code veut dire que le réservoir d'encre usée est presque plein.",
+"Ce n'est pas une panne de vos cartouches.",
+"Appuyez sur le bouton Noir, Couleur ou OK pour continuer un peu.",
+"L'imprimante finira par se bloquer : comparez le prix de la réparation avec celui d'une neuve."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E13",
+"v": [
+"canon E13",
+"code E13 canon",
+"canon erreur E13",
+"canon 1686",
+"code 1686 canon",
+"canon erreur 1686"
+],
+"e": [
+"Ce code veut dire qu'il n'y a peut-être plus d'encre.",
+"Regardez les cartouches et changez celle qui est vide.",
+"Si l'impression est encore belle, gardez le bouton Stop appuyé au moins 5 secondes pour continuer.",
+"N'imprimez pas longtemps sans encre, cela abîme la cartouche."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E14",
+"v": [
+"canon E14",
+"code E14 canon",
+"canon erreur E14",
+"canon E15",
+"code E15 canon",
+"canon erreur E15",
+"canon 1682",
+"code 1682 canon",
+"canon erreur 1682",
+"canon 1684",
+"code 1684 canon",
+"canon erreur 1684"
+],
+"e": [
+"Ce code veut dire que la cartouche n'est pas reconnue.",
+"Vérifiez le numéro de la cartouche.",
+"Retirez-la et remettez-la jusqu'au clic.",
+"Essayez une autre cartouche."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E16",
+"v": [
+"canon E16",
+"code E16 canon",
+"canon erreur E16",
+"canon 1688",
+"code 1688 canon",
+"canon erreur 1688"
+],
+"e": [
+"Ce code veut dire qu'il n'y a plus d'encre.",
+"Changez la cartouche vide.",
+"Pour finir une page urgente, gardez le bouton Stop appuyé au moins 5 secondes."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code P02",
+"v": [
+"canon P02",
+"code P02 canon",
+"canon erreur P02",
+"canon 5100",
+"code 5100 canon",
+"canon erreur 5100"
+],
+"e": [
+"Ce code veut dire que les cartouches n'arrivent pas à se déplacer.",
+"Débranchez l'imprimante.",
+"Ouvrez le capot et retirez tout papier ou objet qui bloque le passage.",
+"Vérifiez que les cartouches sont bien enfoncées.",
+"Attendez dix minutes, puis rebranchez."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code P07",
+"v": [
+"canon P07",
+"code P07 canon",
+"canon erreur P07",
+"canon 5B00",
+"code 5B00 canon",
+"canon erreur 5B00"
+],
+"e": [
+"Ce code veut dire que le réservoir d'encre usée est plein et l'imprimante s'est bloquée.",
+"Débranchez l'imprimante.",
+"Canon demande une réparation pour ce code.",
+"Sur une petite imprimante, en racheter une coûte souvent moins cher."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code B200",
+"v": [
+"canon B200",
+"code B200 canon",
+"canon erreur B200"
+],
+"e": [
+"Ce code veut dire qu'une pièce de l'imprimante a chauffé ou est en panne. Éteignez et débranchez l'imprimante pendant une heure.",
+"Rebranchez et rallumez.",
+"Si le code revient, une réparation est nécessaire. Comparez avec le prix d'une neuve."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Epson : code W-01",
+"v": [
+"epson W-01",
+"code W-01 epson",
+"epson erreur W-01"
+],
+"e": [
+"Ce code veut dire que du papier est coincé.",
+"Éteignez l'imprimante et ouvrez le capot.",
+"Retirez doucement le papier, sans oublier la trappe arrière.",
+"Rallumez et appuyez sur le bouton indiqué à l'écran."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Epson : code W-12",
+"v": [
+"epson W-12",
+"code W-12 epson",
+"epson erreur W-12",
+"epson W-13",
+"code W-13 epson",
+"epson erreur W-13"
+],
+"e": [
+"Ce code veut dire qu'une cartouche est mal mise ou pas reconnue.",
+"Ouvrez le capot et appuyez doucement sur chaque cartouche, jusqu'au clic.",
+"Vérifiez que le numéro est le bon pour votre modèle.",
+"Remplacez celle qui est indiquée à l'écran."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Epson : code W-11",
+"v": [
+"epson W-11",
+"code W-11 epson",
+"epson erreur W-11"
+],
+"e": [
+"Ce code veut dire qu'un tampon qui absorbe l'encre usée arrive en fin de vie.",
+"Vous pouvez encore imprimer en appuyant sur OK.",
+"Prévoyez une réparation ou un remplacement.",
+"Epson peut vous dire s'il existe une solution pour votre modèle."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Epson : code E-11",
+"v": [
+"epson E-11",
+"code E-11 epson",
+"epson erreur E-11",
+"epson E-12",
+"code E-12 epson",
+"epson erreur E-12"
+],
+"e": [
+"Ce code veut dire qu'un tampon qui absorbe l'encre usée est plein.",
+"L'impression est bloquée, mais le scanner marche peut-être encore.",
+"Contactez Epson depuis epson.fr.",
+"Comparez avec le prix d'une imprimante neuve."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Epson : code E-01",
+"v": [
+"epson E-01",
+"code E-01 epson",
+"epson erreur E-01"
+],
+"e": [
+"Ce code veut dire que l'imprimante a eu une erreur.",
+"Éteignez l'imprimante et débranchez-la une minute.",
+"Cherchez un papier coincé et retirez-le.",
+"Rebranchez et rallumez."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Epson : code E-02",
+"v": [
+"epson E-02",
+"code E-02 epson",
+"epson erreur E-02"
+],
+"e": [
+"Ce code veut dire que le scanner a eu une erreur.",
+"Éteignez puis rallumez l'imprimante.",
+"Vérifiez que rien ne gêne sous la vitre.",
+"Si le code reste, l'impression peut encore marcher."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "HP : code E3",
+"v": [
+"hp E3",
+"code E3 hp",
+"hp erreur E3"
+],
+"e": [
+"Ce code veut dire que les cartouches sont bloquées et ne bougent plus.",
+"Débranchez l'imprimante.",
+"Ouvrez le capot et retirez tout papier coincé.",
+"Poussez doucement le support des cartouches : il doit glisser.",
+"Vérifiez que les cartouches sont bien enfoncées, puis rebranchez."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "HP : code E4",
+"v": [
+"hp E4",
+"code E4 hp",
+"hp erreur E4"
+],
+"e": [
+"Ce code veut dire que du papier est coincé.",
+"Éteignez et débranchez l'imprimante.",
+"Retirez le papier du bac, puis regardez sous le capot et derrière.",
+"Tirez la feuille à deux mains, doucement.",
+"Remettez peu de papier et rallumez."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "HP : code 0x6100004a",
+"v": [
+"hp 0x6100004a",
+"code 0x6100004a hp",
+"hp erreur 0x6100004a"
+],
+"e": [
+"Ce code veut dire que les cartouches ou le papier sont bloqués.",
+"Débranchez l'imprimante et attendez deux minutes.",
+"Retirez tout papier coincé.",
+"Vérifiez que les cartouches glissent librement, puis rebranchez."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "HP : code 13",
+"v": [
+"hp 13",
+"code 13 hp",
+"hp erreur 13",
+"hp 13.1",
+"code 13.1 hp",
+"hp erreur 13.1",
+"hp 13.0",
+"code 13.0 hp",
+"hp erreur 13.0"
+],
+"e": [
+"Ce code veut dire que du papier est coincé dans l'imprimante laser.",
+"Éteignez l'imprimante et attendez 15 minutes : l'intérieur est très chaud.",
+"Sortez le toner et retirez le papier.",
+"Remettez le toner jusqu'au clic."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "HP : code 49",
+"v": [
+"hp 49",
+"code 49 hp",
+"hp erreur 49",
+"hp 79",
+"code 79 hp",
+"hp erreur 79"
+],
+"e": [
+"Ce code veut dire que l'imprimante laser a planté sur un document.",
+"Éteignez l'imprimante et débranchez son câble ou coupez le Wi-Fi.",
+"Annulez les impressions en attente sur l'ordinateur.",
+"Rallumez, puis imprimez un autre document."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "HP : code 50",
+"v": [
+"hp 50",
+"code 50 hp",
+"hp erreur 50",
+"hp 50.1",
+"code 50.1 hp",
+"hp erreur 50.1",
+"hp 50.2",
+"code 50.2 hp",
+"hp erreur 50.2"
+],
+"e": [
+"Ce code veut dire que la pièce qui chauffe a un problème.",
+"Éteignez l'imprimante et branchez-la directement au mur.",
+"Attendez 30 minutes, puis rallumez.",
+"Si le code revient, il faut une réparation."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Brother : code 46",
+"v": [
+"brother 46",
+"code 46 brother",
+"brother erreur 46"
+],
+"e": [
+"Ce code veut dire que le réservoir d'encre usée est plein.",
+"Vos cartouches ne sont pas en cause.",
+"Contactez Brother depuis support.brother.com, avec votre modèle.",
+"Comparez avec le prix d'une imprimante neuve."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Brother : code 48",
+"v": [
+"brother 48",
+"code 48 brother",
+"brother erreur 48",
+"brother 4F",
+"code 4F brother",
+"brother erreur 4F",
+"brother 50",
+"code 50 brother",
+"brother erreur 50",
+"brother 52",
+"code 52 brother",
+"brother erreur 52"
+],
+"e": [
+"Ce code veut dire qu'une pièce est bloquée ou la tête d'impression a un problème.",
+"Débranchez l'imprimante quelques minutes.",
+"Ouvrez le capot et retirez tout papier ou objet.",
+"Rebranchez. Si le message revient, contactez Brother avec votre modèle."
+]
+},
+{
+"c": "Imprimantes par marque",
+"t": "Nettoyer les têtes d'une imprimante HP",
+"v": [
+"hp traits blancs",
+"hp imprime mal",
+"hp couleur manque"
+],
+"e": [
+"Dans l'application HP, cliquez sur l'image de votre imprimante, puis cherchez Outils de qualité d'impression et Nettoyer.",
+"Imprimez une page de test.",
+"Recommencez deux fois au maximum, car cela use de l'encre.",
+"Attendez une nuit si ce n'est pas mieux, puis réessayez."
+]
+},
+{
+"c": "Imprimantes par marque",
+"t": "Mettre une imprimante HP sur le Wi-Fi",
+"v": [
+"hp wifi",
+"hp nouvelle box",
+"connecter hp box"
+],
+"e": [
+"Prenez l'étiquette de la box, avec la clé Wi-Fi.",
+"Sur l'écran de l'imprimante, cherchez Réseau ou Wi-Fi, choisissez votre box et tapez la clé.",
+"Sans écran, faites-le avec le logiciel de la marque : tapez hp.com/hp-app.",
+"Imprimez une page pour essayer."
+]
+},
+{
+"c": "Imprimantes par marque",
+"t": "Nettoyer les têtes d'une imprimante Canon",
+"v": [
+"canon traits blancs",
+"canon imprime mal",
+"canon couleur manque"
+],
+"e": [
+"Sur l'imprimante, cherchez Configuration ou le dessin d'une clé, puis Entretien et Nettoyage.",
+"Imprimez une page de test.",
+"Recommencez deux fois au maximum, car cela use de l'encre.",
+"Attendez une nuit si ce n'est pas mieux, puis réessayez."
+]
+},
+{
+"c": "Imprimantes par marque",
+"t": "Mettre une imprimante Canon sur le Wi-Fi",
+"v": [
+"canon wifi",
+"canon nouvelle box",
+"connecter canon box"
+],
+"e": [
+"Prenez l'étiquette de la box, avec la clé Wi-Fi.",
+"Sur l'écran de l'imprimante, cherchez Réseau ou Wi-Fi, choisissez votre box et tapez la clé.",
+"Sans écran, faites-le avec le logiciel de la marque : tapez ij.start.canon.",
+"Imprimez une page pour essayer."
+]
+},
+{
+"c": "Imprimantes par marque",
+"t": "Nettoyer les têtes d'une imprimante Epson",
+"v": [
+"epson traits blancs",
+"epson imprime mal",
+"epson couleur manque"
+],
+"e": [
+"Sur l'imprimante, cherchez Maintenance, puis Nettoyage tête d'impression.",
+"Imprimez une page de test.",
+"Recommencez deux fois au maximum, car cela use de l'encre.",
+"Attendez une nuit si ce n'est pas mieux, puis réessayez."
+]
+},
+{
+"c": "Imprimantes par marque",
+"t": "Mettre une imprimante Epson sur le Wi-Fi",
+"v": [
+"epson wifi",
+"epson nouvelle box",
+"connecter epson box"
+],
+"e": [
+"Prenez l'étiquette de la box, avec la clé Wi-Fi.",
+"Sur l'écran de l'imprimante, cherchez Réseau ou Wi-Fi, choisissez votre box et tapez la clé.",
+"Sans écran, faites-le avec le logiciel de la marque : tapez epson.fr, rubrique Support.",
+"Imprimez une page pour essayer."
+]
+},
+{
+"c": "Imprimantes par marque",
+"t": "Nettoyer les têtes d'une imprimante Brother",
+"v": [
+"brother traits blancs",
+"brother imprime mal",
+"brother couleur manque"
+],
+"e": [
+"Sur l'imprimante, cherchez Encre ou Maintenance, puis Nettoyage.",
+"Imprimez une page de test.",
+"Recommencez deux fois au maximum, car cela use de l'encre.",
+"Attendez une nuit si ce n'est pas mieux, puis réessayez."
+]
+},
+{
+"c": "Imprimantes par marque",
+"t": "Mettre une imprimante Brother sur le Wi-Fi",
+"v": [
+"brother wifi",
+"brother nouvelle box",
+"connecter brother box"
+],
+"e": [
+"Prenez l'étiquette de la box, avec la clé Wi-Fi.",
+"Sur l'écran de l'imprimante, cherchez Réseau ou Wi-Fi, choisissez votre box et tapez la clé.",
+"Sans écran, faites-le avec le logiciel de la marque : tapez support.brother.com.",
+"Imprimez une page pour essayer."
+]
+},
+{
+"c": "Imprimantes par marque",
+"t": "Où trouver le modèle de mon imprimante",
+"v": [
+"nom imprimante",
+"référence imprimante",
+"modèle hp",
+"modèle canon"
+],
+"e": [
+"Regardez sur le devant ou sur le capot : le nom est écrit à côté de la marque, par exemple HP DeskJet 2720.",
+"Sinon, regardez l'étiquette dessous ou derrière.",
+"Prenez-la en photo avec votre téléphone."
+]
+},
+{
+"c": "Imprimer au quotidien",
+"t": "Partir en vacances sans abîmer l'imprimante",
+"v": [
+"encre sèche vacances",
+"laisser imprimante longtemps",
+"imprimante sert peu"
+],
+"e": [
+"Éteignez-la avec son bouton, pas avec la multiprise : elle range ses cartouches à l'abri.",
+"Laissez les cartouches dedans.",
+"Demandez à quelqu'un d'imprimer une page couleur par mois, si vous partez longtemps."
+]
+},
+{
+"c": "Imprimer au quotidien",
+"t": "Envoyer un papier scanné par mail",
+"v": [
+"scan mail",
+"envoyer document scanné",
+"joindre un scan",
+"carte d'identité par mail"
+],
+"e": [
+"Scannez d'abord le papier en PDF, puis notez où il est enregistré.",
+"Ouvrez un nouveau mail et cliquez sur le trombone.",
+"Choisissez le fichier, souvent dans Images.",
+"Vérifiez l'adresse avant d'envoyer une pièce d'identité."
+]
+},
+{
+"c": "Imprimer au quotidien",
+"t": "Copier recto verso une carte d'identité",
+"v": [
+"photocopie carte",
+"deux côtés carte",
+"carte identité sur une page"
+],
+"e": [
+"Cherchez Copie de carte ou Copie ID dans le menu de l'imprimante.",
+"Posez la carte, appuyez sur Copie, retournez-la quand l'écran le demande.",
+"Sans ce menu : copiez un côté, remettez la feuille dans le bac, puis copiez l'autre côté en déplaçant la carte."
+]
+},
+{
+"c": "Imprimer au quotidien",
+"t": "Un site me demande de payer pour réparer mon imprimante",
+"v": [
+"faux support imprimante",
+"numéro hp payant",
+"technicien imprimante arnaque",
+"faux site canon"
+],
+"e": [
+"Ne payez pas et ne laissez personne prendre la main sur l'ordinateur.",
+"Les logiciels d'imprimante sont toujours gratuits.",
+"Fermez la page et tapez vous-même l'adresse officielle de la marque.",
+"Si vous avez déjà donné votre carte, écrivez-moi : j'ai donné ma carte."
+]
+},
+{
+"c": "Imprimer au quotidien",
+"t": "Où est le bouton WPS de ma box",
+"v": [
+"wps livebox",
+"wps freebox",
+"wps sfr",
+"wps bbox",
+"bouton deux flèches"
+],
+"e": [
+"Regardez sur le côté et derrière la box : le bouton porte WPS ou deux flèches.",
+"Sur certaines box, il est dans le menu de l'écran, à Wi-Fi puis WPS.",
+"Si vous ne le trouvez pas, on peut relier l'imprimante avec le nom du Wi-Fi et la clé de l'étiquette."
+]
+},
+{
+"c": "Imprimer au quotidien",
+"t": "C'est quoi un toner",
+"v": [
+"toner définition",
+"poudre imprimante",
+"différence encre toner"
+],
+"e": [
+"Le toner est la grosse cartouche de poudre des imprimantes laser.",
+"Il ne sèche pas, même si vous imprimez peu.",
+"Ne le secouez pas fort et ne l'ouvrez pas : la poudre salit beaucoup."
+]
+},
+{
+"c": "Imprimer au quotidien",
+"t": "Quelle imprimante choisir",
+"v": [
+"acheter imprimante",
+"meilleure imprimante",
+"imprimante pas chère",
+"imprimante simple"
+],
+"e": [
+"Peu de pages, surtout du texte : une laser noir et blanc, car la poudre ne sèche pas.",
+"Des photos et de la couleur : une imprimante à encre.",
+"Beaucoup de pages en couleur : une imprimante à réservoirs.",
+"Regardez toujours le prix des cartouches avant d'acheter."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E09",
+"v": [
+"canon E09",
+"code E09 canon",
+"canon 1890",
+"code 1890 canon"
+],
+"e": [
+"Ce code veut dire que un ruban de protection est resté sur une cartouche.",
+"Ouvrez le capot et attendez l'arrêt des cartouches.",
+"Retirez chaque cartouche et enlevez tout ruban orange ou plastique.",
+"Remettez-les jusqu'au clic et refermez."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E23",
+"v": [
+"canon E23",
+"code E23 canon",
+"canon 3446",
+"code 3446 canon"
+],
+"e": [
+"Ce code veut dire que l'adresse de l'imprimante sur la box est mauvaise.",
+"Débranchez la box 30 secondes, rebranchez-la et attendez cinq minutes.",
+"Appuyez sur OK sur l'imprimante, puis refaites la connexion au Wi-Fi."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E31",
+"v": [
+"canon E31",
+"code E31 canon"
+],
+"e": [
+"Ce code veut dire que la connexion au Wi-Fi a échoué.",
+"Débranchez la box 30 secondes, rebranchez-la et attendez cinq minutes.",
+"Appuyez sur OK sur l'imprimante, puis refaites la connexion au Wi-Fi."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E32",
+"v": [
+"canon E32",
+"code E32 canon"
+],
+"e": [
+"Ce code veut dire que l'imprimante n'a pas trouvé la box.",
+"Approchez l'imprimante de la box.",
+"Débranchez la box 30 secondes, rebranchez-la et attendez cinq minutes.",
+"Appuyez sur OK sur l'imprimante, puis refaites la connexion au Wi-Fi."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E33",
+"v": [
+"canon E33",
+"code E33 canon"
+],
+"e": [
+"Ce code veut dire que l'imprimante a trouvé plusieurs box en même temps.",
+"Appuyez sur OK et attendez deux minutes.",
+"Refaites la connexion, près de votre box."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E34",
+"v": [
+"canon E34",
+"code E34 canon",
+"canon 3440",
+"code 3440 canon",
+"canon E36",
+"code E36 canon",
+"canon 3441",
+"code 3441 canon"
+],
+"e": [
+"Ce code veut dire que la connexion facile au Wi-Fi a échoué.",
+"Débranchez la box 30 secondes, rebranchez-la et attendez cinq minutes.",
+"Appuyez sur OK sur l'imprimante, puis refaites la connexion au Wi-Fi."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E37",
+"v": [
+"canon E37",
+"code E37 canon"
+],
+"e": [
+"Ce code veut dire que la connexion au Wi-Fi a échoué à cause de la box.",
+"Débranchez la box 30 secondes, rebranchez-la et attendez cinq minutes.",
+"Appuyez sur OK sur l'imprimante, puis refaites la connexion au Wi-Fi."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E38",
+"v": [
+"canon E38",
+"code E38 canon"
+],
+"e": [
+"Ce code veut dire que l'imprimante n'arrive pas à se connecter à la box.",
+"Appuyez sur OK.",
+"Vérifiez la clé du Wi-Fi, lettre par lettre, sur l'étiquette de la box.",
+"Redémarrez la box et recommencez."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E39",
+"v": [
+"canon E39",
+"code E39 canon",
+"canon 495A",
+"code 495A canon"
+],
+"e": [
+"Ce code veut dire que le Wi-Fi a été coupé.",
+"Éteignez l'imprimante.",
+"Débranchez la box 30 secondes, rebranchez-la et attendez cinq minutes.",
+"Rallumez l'imprimante."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E45",
+"v": [
+"canon E45",
+"code E45 canon",
+"canon E46",
+"code E46 canon"
+],
+"e": [
+"Ce code veut dire que l'imprimante n'a pas accès au réseau ou à Internet.",
+"Appuyez sur OK sur l'imprimante.",
+"Vérifiez qu'Internet marche sur votre téléphone.",
+"Attendez dix minutes et réessayez : l'impression normale marche peut-être déjà."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E47",
+"v": [
+"canon E47",
+"code E47 canon",
+"canon E48",
+"code E48 canon",
+"canon E49",
+"code E49 canon",
+"canon E50",
+"code E50 canon",
+"canon E51",
+"code E51 canon"
+],
+"e": [
+"Ce code veut dire que le service Internet de Canon ne répond pas.",
+"Appuyez sur OK sur l'imprimante.",
+"Vérifiez qu'Internet marche sur votre téléphone.",
+"Attendez dix minutes et réessayez : l'impression normale marche peut-être déjà."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E54",
+"v": [
+"canon E54",
+"code E54 canon",
+"canon E55",
+"code E55 canon",
+"canon E56",
+"code E56 canon"
+],
+"e": [
+"Ce code veut dire que le service d'impression par Internet de Canon a un souci.",
+"Appuyez sur OK sur l'imprimante.",
+"Vérifiez qu'Internet marche sur votre téléphone.",
+"Attendez dix minutes et réessayez : l'impression normale marche peut-être déjà."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E57",
+"v": [
+"canon E57",
+"code E57 canon",
+"canon 2900",
+"code 2900 canon"
+],
+"e": [
+"Ce code veut dire que la feuille d'alignement n'a pas pu être lue.",
+"Nettoyez la vitre avec un chiffon doux et sec.",
+"Posez la feuille face imprimée contre la vitre, dans le bon coin.",
+"Recommencez l'alignement."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E61",
+"v": [
+"canon E61",
+"code E61 canon",
+"canon 3412",
+"code 3412 canon",
+"canon E62",
+"code E62 canon",
+"canon E64",
+"code E64 canon"
+],
+"e": [
+"Ce code veut dire que le scan a échoué.",
+"Appuyez sur OK.",
+"Posez la feuille bien droite, dans le coin marqué d'une flèche.",
+"Fermez le couvercle et recommencez."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code E63",
+"v": [
+"canon E63",
+"code E63 canon",
+"canon E65",
+"code E65 canon"
+],
+"e": [
+"Ce code veut dire que le scan est trop gros.",
+"Appuyez sur OK.",
+"Scannez moins de pages à la fois.",
+"Choisissez une qualité plus basse, par exemple 300."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code P03",
+"v": [
+"canon P03",
+"code P03 canon",
+"canon 6000",
+"code 6000 canon"
+],
+"e": [
+"Ce code veut dire que quelque chose bloque le passage du papier.",
+"Éteignez et débranchez l'imprimante.",
+"Dégagez tout ce qui est devant la sortie du papier.",
+"Retirez tout papier coincé, puis rallumez."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code P08",
+"v": [
+"canon P08",
+"code P08 canon",
+"canon P09",
+"code P09 canon",
+"canon P20",
+"code P20 canon",
+"canon P22",
+"code P22 canon",
+"canon P26",
+"code P26 canon",
+"canon P27",
+"code P27 canon",
+"canon P28",
+"code P28 canon",
+"canon P29",
+"code P29 canon",
+"canon 5011",
+"code 5011 canon",
+"canon 5012",
+"code 5012 canon",
+"canon 5050",
+"code 5050 canon",
+"canon 5200",
+"code 5200 canon",
+"canon 5205",
+"code 5205 canon",
+"canon 5206",
+"code 5206 canon",
+"canon 6500",
+"code 6500 canon",
+"canon 6800",
+"code 6800 canon",
+"canon 6900",
+"code 6900 canon"
+],
+"e": [
+"Ce code veut dire que l'imprimante a une erreur interne.",
+"Éteignez l'imprimante et débranchez sa prise deux minutes.",
+"Rebranchez-la et rallumez-la.",
+"Si le code revient, c'est une panne interne : regardez si elle est encore sous garantie."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code P10",
+"v": [
+"canon P10",
+"code P10 canon",
+"canon B201",
+"code B201 canon",
+"canon B202",
+"code B202 canon",
+"canon B203",
+"code B203 canon",
+"canon B204",
+"code B204 canon",
+"canon B205",
+"code B205 canon",
+"canon B20B",
+"code B20B canon"
+],
+"e": [
+"Ce code veut dire que une pièce importante est en panne. Éteignez l'imprimante et débranchez sa prise.",
+"Canon demande une réparation pour ce code.",
+"Regardez si elle est sous garantie. Sinon, comparez avec le prix d'une neuve."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code 1470",
+"v": [
+"canon 1470",
+"code 1470 canon",
+"canon 1471",
+"code 1471 canon",
+"canon 1472",
+"code 1472 canon",
+"canon 1473",
+"code 1473 canon",
+"canon 1476",
+"code 1476 canon",
+"canon 1431",
+"code 1431 canon",
+"canon 1432",
+"code 1432 canon"
+],
+"e": [
+"Ce code veut dire que la tête d'impression ou une cartouche est mal mise.",
+"Ouvrez le capot et attendez l'arrêt des cartouches.",
+"Retirez puis remettez chaque cartouche à sa place, jusqu'au clic.",
+"Refermez le capot."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code 1726",
+"v": [
+"canon 1726",
+"code 1726 canon",
+"canon 1727",
+"code 1727 canon",
+"canon 1723",
+"code 1723 canon",
+"canon 1724",
+"code 1724 canon",
+"canon 1725",
+"code 1725 canon",
+"canon 1496",
+"code 1496 canon"
+],
+"e": [
+"Ce code veut dire que la cartouche d'entretien est pleine, absente ou mal mise.",
+"C'est une petite boîte qui reçoit l'encre usée.",
+"Retirez-la et remettez-la jusqu'au clic.",
+"Si le code revient, achetez une cartouche d'entretien pour votre modèle."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code 1640",
+"v": [
+"canon 1640",
+"code 1640 canon",
+"canon 1600",
+"code 1600 canon"
+],
+"e": [
+"Ce code veut dire que un niveau d'encre est très bas.",
+"Regardez les réservoirs ou les cartouches.",
+"Remplissez ou changez la couleur qui est vide.",
+"Ne continuez pas sans encre, cela abîme l'imprimante."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Canon : code 1070",
+"v": [
+"canon 1070",
+"code 1070 canon",
+"canon 1071",
+"code 1071 canon",
+"canon 1072",
+"code 1072 canon",
+"canon 1073",
+"code 1073 canon"
+],
+"e": [
+"Ce code veut dire que les rouleaux ont du mal à prendre le papier.",
+"Retirez le papier et remettez une vingtaine de feuilles.",
+"Nettoyez les petits rouleaux gris avec un chiffon à peine humide.",
+"Laissez sécher dix minutes."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Epson : code E-1",
+"v": [
+"epson E-1",
+"code E-1 epson"
+],
+"e": [
+"Ce code veut dire que le câble Internet est débranché ou la box est éteinte.",
+"Vérifiez que la box est allumée.",
+"Si vous voulez le Wi-Fi, débranchez le câble Internet de l'imprimante.",
+"Refaites la connexion."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Epson : code E-2",
+"v": [
+"epson E-2",
+"code E-2 epson",
+"epson E-3",
+"code E-3 epson",
+"epson E-7",
+"code E-7 epson"
+],
+"e": [
+"Ce code veut dire que la box n'est pas trouvée ou la clé du Wi-Fi est fausse.",
+"Vérifiez la clé sur l'étiquette de la box, lettre par lettre.",
+"Approchez l'imprimante de la box.",
+"Redémarrez la box, attendez cinq minutes et recommencez."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Epson : code E-5",
+"v": [
+"epson E-5",
+"code E-5 epson"
+],
+"e": [
+"Ce code veut dire que la sécurité du Wi-Fi ne convient pas à l'imprimante.",
+"L'imprimante ne comprend pas le type de sécurité de la box.",
+"Appelez le fournisseur de la box et demandez la sécurité WPA2.",
+"Refaites ensuite la connexion."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Epson : code E-6",
+"v": [
+"epson E-6",
+"code E-6 epson"
+],
+"e": [
+"Ce code veut dire que la box refuse cet appareil.",
+"La box a peut-être une liste d'appareils autorisés, ou trop d'appareils.",
+"Demandez au fournisseur de la box d'autoriser votre imprimante."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Epson : code E-8",
+"v": [
+"epson E-8",
+"code E-8 epson",
+"epson E-9",
+"code E-9 epson",
+"epson E-10",
+"code E-10 epson",
+"epson E-12",
+"code E-12 epson",
+"epson E-13",
+"code E-13 epson"
+],
+"e": [
+"Ce code veut dire que l'imprimante et la box n'arrivent pas à se parler.",
+"Éteignez l'imprimante.",
+"Débranchez la box 30 secondes, rebranchez-la et attendez cinq minutes.",
+"Rallumez l'imprimante et refaites la connexion."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "HP : code E0",
+"v": [
+"hp E0",
+"code E0 hp"
+],
+"e": [
+"Ce code veut dire que une cartouche pose problème.",
+"Vérifiez que tout le ruban de plastique est enlevé.",
+"Vérifiez que le numéro de la cartouche est le bon pour votre modèle.",
+"Retirez-la et remettez-la jusqu'au clic."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "HP : code 0xc19a0020",
+"v": [
+"hp 0xc19a0020",
+"code 0xc19a0020 hp",
+"hp 0xc18a0206",
+"code 0xc18a0206 hp",
+"hp 0xc18a0001",
+"code 0xc18a0001 hp"
+],
+"e": [
+"Ce code veut dire que l'imprimante a un problème avec l'encre.",
+"Éteignez l'imprimante et débranchez sa prise deux minutes.",
+"Retirez les cartouches et essuyez leur partie en cuivre avec un chiffon sec.",
+"Remettez-les, rebranchez et rallumez."
+]
+},
+{
+"c": "Codes des imprimantes",
+"t": "Brother : code TS",
+"v": [
+"brother TS-01",
+"brother TS-02",
+"brother TS-03",
+"brother TS-04",
+"brother TS-05",
+"brother TS-06",
+"brother TS-07",
+"brother TS-08"
+],
+"e": [
+"Ce code veut dire que la connexion au Wi-Fi a échoué.",
+"Débranchez la box 30 secondes, rebranchez-la et attendez cinq minutes.",
+"Approchez l'imprimante de la box.",
+"Vérifiez la clé sur l'étiquette et refaites la connexion."
+]
+},
+{
+"c": "Pannes",
+"t": "L'ordinateur ne s'éteint pas bien",
+"v": [],
+"e": [
+"Fermez vos logiciels et retirez les clés USB.",
+"Attendez 20 minutes s'il affiche Arrêt en cours : une mise à jour s'installe.",
+"Ensuite, gardez le bouton d'allumage appuyé 10 secondes.",
+"Au retour, gardez Maj appuyée et cliquez sur Arrêter : l'ordinateur s'éteint vraiment."
+]
+},
+{
+"c": "Pannes",
+"t": "Un seul logiciel est lent",
+"v": [],
+"e": [
+"Fermez les autres logiciels et réessayez.",
+"Faites sa mise à jour, souvent dans le menu Aide.",
+"S'il reste lent, désinstallez-le puis réinstallez-le depuis son site officiel."
+]
+},
+{
+"c": "Pannes",
+"t": "L'ordinateur se fige ou ralentit au fil des heures",
+"v": [],
+"e": [
+"Touchez le dessous ou le côté : s'il est brûlant, il ralentit pour se protéger. Dégagez les grilles.",
+"Redémarrez-le une fois par jour.",
+"Fermez les onglets et les logiciels qui ne servent pas.",
+"Si les blocages continuent, copiez vos documents sur un disque externe : le disque fatigue peut-être."
+]
+},
+{
+"c": "Pannes",
+"t": "Une copie de fichiers est bloquée ou refusée",
+"v": [],
+"e": [
+"Annulez et recommencez avec moins de fichiers à la fois.",
+"Changez de prise USB et, si possible, de câble.",
+"Si un fichier bloque toujours au même endroit, passez-le : cliquez sur Ignorer.",
+"Si le message parle de CRC ou d'endommagé, le disque fatigue. Copiez vite l'important sur un autre disque et n'écrivez plus rien dessus."
+]
+},
+{
+"c": "Pannes",
+"t": "Le disque externe se coupe tout seul",
+"v": [],
+"e": [
+"Branchez-le directement sur l'ordinateur, sans multiprise USB.",
+"Changez de câble.",
+"Un disque avec sa propre prise de courant marche mieux."
+]
+},
+{
+"c": "Pannes",
+"t": "Internet par câble ne marche pas bien",
+"v": [],
+"e": [
+"Débranchez le câble des deux côtés, puis rebranchez jusqu'au clic.",
+"Regardez la petite lumière à côté de la prise : éteinte, le câble ou la prise est en cause.",
+"Essayez une autre prise de la box et un autre câble.",
+"Si le débit est très bas, prenez un câble marqué Cat 5e ou Cat 6."
+]
+},
+{
+"c": "Pannes",
+"t": "Internet réagit en retard",
+"v": [],
+"e": [
+"Branchez l'ordinateur à la box avec un câble pour comparer.",
+"Arrêtez les téléchargements et les vidéos sur les autres appareils.",
+"Redémarrez la box.",
+"Si c'est pareil avec le câble, le souci vient de la ligne : regardez les pannes sur l'espace client de votre fournisseur."
+]
+},
+{
+"c": "Pannes",
+"t": "Un site affiche une erreur de connexion ou de certificat",
+"v": [],
+"e": [
+"Vérifiez la date et l'heure : une date fausse provoque cette erreur sur tous les sites.",
+"Si un seul site le fait, c'est lui qui a un problème. Revenez demain.",
+"N'entrez jamais un mot de passe ou une carte sur une page qui affiche ce message.",
+"Si tous les sites le font, redémarrez la box et coupez le VPN."
+]
+},
+{
+"c": "Pannes",
+"t": "Un message demande une rançon, mes fichiers sont bloqués",
+"v": [],
+"e": [
+"Ne payez pas.",
+"Coupez tout de suite Internet et débranchez vos disques externes et clés USB.",
+"N'éteignez pas de force et n'effacez rien : gardez le message en photo.",
+"Regardez sur nomoreransom.org, depuis un autre appareil : un outil gratuit existe parfois.",
+"Déposez plainte et suivez les conseils de 17cyber.gouv.fr."
+]
+},
+{
+"c": "Pannes",
+"t": "Un programme caché utilise l'ordinateur à ma place",
+"v": [],
+"e": [
+"Le signe : ventilateur à fond et lenteur, même sans rien faire.",
+"Fermez le navigateur : si tout se calme, c'était un site.",
+"Retirez les logiciels et les jeux téléchargés hors des sites officiels."
+]
+},
+{
+"c": "Pannes",
+"t": "Quelqu'un est peut-être entré dans mon compte",
+"v": [],
+"e": [
+"N'utilisez pas le lien du mail d'alerte : allez vous-même sur le site du compte.",
+"Changez le mot de passe, depuis un autre appareil si possible.",
+"Choisissez Se déconnecter de tous les appareils.",
+"Vérifiez que votre téléphone et votre adresse de secours n'ont pas été changés.",
+"Activez la validation en deux étapes."
+]
+},
+{
+"c": "Pannes",
+"t": "Une licence de logiciel n'est pas reconnue",
+"v": [],
+"e": [
+"Copiez la clé depuis le mail d'achat, sans espace au début ni à la fin.",
+"Beaucoup de clés marchent sur un seul ordinateur : désactivez-la d'abord sur l'ancien.",
+"Ne payez pas une deuxième fois : retrouvez votre compte ou votre facture sur le site du vendeur."
+]
+},
+{
+"c": "Pannes",
+"t": "Une multiprise USB ne marche plus",
+"v": [],
+"e": [
+"Débranchez-la, attendez 10 secondes, rebranchez-la sur une autre prise.",
+"Si elle a une prise de courant, vérifiez qu'elle est branchée.",
+"Les disques et les imprimantes préfèrent être branchés directement."
+]
+},
+{
+"c": "Pannes",
+"t": "L'image de la caméra n'est pas belle",
+"v": [],
+"e": [
+"Nettoyez la petite vitre avec un chiffon doux.",
+"Mettez une lampe devant vous, pas derrière.",
+"L'image en miroir est normale : les autres vous voient à l'endroit.",
+"Dans l'application, choisissez votre vraie caméra, pas une caméra virtuelle."
+]
+},
+{
+"c": "Pannes",
+"t": "Je n'arrive plus à entrer dans mon compte Microsoft",
+"v": [],
+"e": [
+"Allez sur account.live.com/password/reset, depuis un autre appareil s'il le faut.",
+"Le code n'arrive pas ? Regardez les indésirables, attendez 15 minutes, et ne le redemandez pas dix fois : le compte se bloque.",
+"Vérifiez que la fin du numéro affiché est bien la vôtre.",
+"Un compte bloqué se débloque en général en 24 heures.",
+"Aucun vrai service Microsoft ne vous demandera de payer."
+]
+},
+{
+"c": "Pannes",
+"t": "Mes anciens mails Outlook ont disparu ou le fichier est abîmé",
+"v": [],
+"e": [
+"Regardez d'abord sur le site de votre messagerie : vos mails y sont le plus souvent.",
+"Cherchez les fichiers en .pst dans Documents, Fichiers Outlook, sur l'ancien ordinateur aussi.",
+"Dans Outlook : Fichier, Ouvrir, Ouvrir le fichier de données.",
+"Ne supprimez pas l'ancien compte avant d'avoir tout retrouvé."
+]
+},
+{
+"c": "Pannes",
+"t": "Teams ne marche plus",
+"v": [],
+"e": [
+"Fermez Teams près de l'horloge, puis rouvrez-le.",
+"En attendant, allez sur teams.microsoft.com : c'est pareil, dans le navigateur.",
+"Vérifiez que vous êtes connecté avec le bon compte, personnel ou travail."
+]
+},
+{
+"c": "Pannes",
+"t": "Mes mots de passe enregistrés ont disparu",
+"v": [],
+"e": [
+"Êtes-vous connecté à votre compte dans le navigateur ? Regardez le petit rond en haut à droite.",
+"Tous vos mots de passe sont sur passwords.google.com, avec votre compte Google.",
+"Vérifiez que vous n'êtes pas en navigation privée.",
+"Regardez qu'aucun nettoyeur n'efface les mots de passe à chaque fois."
+]
+},
+{
+"c": "Pannes",
+"t": "Mon compte Google ne marche plus dans Chrome",
+"v": [],
+"e": [
+"Cliquez sur le petit rond en haut à droite. S'il est écrit En pause, reconnectez-vous.",
+"Si Google refuse, allez sur accounts.google.com pour retrouver l'accès.",
+"Vérifiez la date et l'heure.",
+"Vos favoris restent dans votre compte, même si vous réinstallez Chrome."
+]
+}
+]

@@ -3,6 +3,7 @@ name: Compiler OptiMac
 on:
   push:
     branches: [main, 'test/**']
+    paths-ignore: ['agent/**', '.github/workflows/agent.yml']
   workflow_dispatch:
 
 permissions:

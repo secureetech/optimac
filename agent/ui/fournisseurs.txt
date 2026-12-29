@@ -1,0 +1,15 @@
+Orange|orange.fr, wanadoo.fr|imap.orange.fr|993|smtp.orange.fr|465|le mot de passe de votre messagerie Orange
+Free|free.fr|imap.free.fr|993|smtp.free.fr|465|le mot de passe de cette adresse. Activez aussi l'envoi authentifié sur subscribe.free.fr
+SFR|sfr.fr, neuf.fr, cegetel.net|imap.sfr.fr|993|smtp.sfr.fr|465|le mot de passe de votre messagerie SFR
+Bouygues|bbox.fr|imap4.bbox.fr|993|smtp.bbox.fr|465|le mot de passe de votre messagerie Bbox
+La Poste|laposte.net|imap.laposte.net|993|smtp.laposte.net|465|le mot de passe de laposte.net. Autorisez d'abord les logiciels sur leur site
+Gmail|gmail.com|imap.gmail.com|993|smtp.gmail.com|465|choisissez Google dans la liste, pas « Autre compte »
+Outlook.com et Hotmail|outlook.com, hotmail.fr, live.fr, msn.com|outlook.office365.com|993|smtp-mail.outlook.com|587|choisissez Microsoft dans la liste, pas « Autre compte »
+Yahoo|yahoo.fr, yahoo.com|imap.mail.yahoo.com|993|smtp.mail.yahoo.com|465|choisissez Yahoo dans la liste, ou créez un mot de passe d'application
+iCloud|icloud.com, me.com, mac.com|imap.mail.me.com|993|smtp.mail.me.com|587|choisissez iCloud dans la liste
+AOL|aol.com|imap.aol.com|993|smtp.aol.com|465|choisissez AOL dans la liste
+Numericable|numericable.fr, noos.fr|imap.numericable.fr|993|smtp.numericable.fr|587|le mot de passe de votre messagerie
+Proximus|proximus.be, skynet.be|imap.proximus.be|993|relay.proximus.be|587|le mot de passe de votre messagerie Proximus
+Bluewin|bluewin.ch|imaps.bluewin.ch|993|smtpauths.bluewin.ch|465|le mot de passe de votre messagerie Swisscom
+OVH|votre propre nom de domaine|ssl0.ovh.net|993|ssl0.ovh.net|465|votre adresse complète, puis son mot de passe
+Ionos|votre propre nom de domaine|imap.ionos.fr|993|smtp.ionos.fr|465|votre adresse complète, puis son mot de passe

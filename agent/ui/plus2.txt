@@ -1,0 +1,200 @@
+## Réglages du Mac
+Changer le nom du Mac|nom de l'ordinateur;renommer mon mac|Ouvrez les réglages Général, puis Informations ou Partage.;Changez le nom en haut.|reg:apropos
+Changer le mot de passe du Mac|modifier mot de passe session;nouveau mot de passe mac|Ouvrez les réglages Utilisateurs et groupes.;Cliquez sur votre compte, puis Modifier le mot de passe.|reg:comptesmac
+Ouvrir le Mac sans mot de passe|connexion automatique;ne plus demander le mot de passe|Dans Utilisateurs et groupes, choisissez votre compte à Se connecter automatiquement.;Ce n'est pas possible si FileVault est allumé.;Gardez un mot de passe sur un portable.|reg:comptesmac
+Créer un compte pour quelqu'un d'autre|ajouter un utilisateur;compte enfant;compte invite|Ouvrez Utilisateurs et groupes.;Cliquez sur Ajouter un utilisateur.;Choisissez Standard.|reg:comptesmac
+Utiliser l'empreinte du doigt|touch id;empreinte mac|Ouvrez les réglages Touch ID et mot de passe.;Ajoutez une empreinte et posez le doigt plusieurs fois.|reg:touchid
+L'empreinte n'est plus reconnue|touch id ne marche plus;doigt non reconnu|Essuyez le bouton et votre doigt.;Tapez le mot de passe : il est obligatoire après un redémarrage.;Supprimez l'empreinte, puis refaites-la.|reg:touchid
+Changer ma photo de compte|photo de profil mac|Dans Utilisateurs et groupes, cliquez sur votre photo.|reg:comptesmac
+Le Mac ne demande pas de mot de passe à la sortie de veille|mot de passe veille|Ouvrez les réglages Écran verrouillé.;À Exiger le mot de passe, choisissez Immédiatement.|reg:veille
+Agrandir la flèche de la souris|curseur trop petit;grossir le pointeur;je ne vois pas la souris|Ouvrez Accessibilité, Affichage, Pointeur.;Augmentez la taille. Vous pouvez aussi changer sa couleur.|reg:affichage
+Retrouver la flèche de la souris|curseur perdu;souris invisible;ou est ma fleche|Bougez vite la souris : la flèche grossit.;Si rien n'apparaît, redémarrez le Mac.|act:sourisfond
+Écran plus contrasté|augmenter le contraste;texte pale|Ouvrez Accessibilité, Affichage.;Cochez Augmenter le contraste.|reg:affichage
+Moins de transparence et d'effets|reduire la transparence;moins d'animations;liquid glass|Ouvrez Accessibilité, Affichage.;Cochez Réduire la transparence et Réduire les animations.|reg:affichage
+Agrandir les icônes du bureau|grandes icones bureau|Clic droit sur le bureau, puis Options de présentation.;Faites glisser Taille des icônes.
+Agrandir le Dock|dock trop petit;grossir le dock|Ouvrez les réglages Bureau et Dock.;Faites glisser Taille.|reg:dock
+Mettre le Dock sur le côté|dock a gauche;deplacer le dock|Ouvrez Bureau et Dock.;À Position à l'écran, choisissez.|reg:dock
+Les fichiers du bureau se rangent tout seuls en piles|piles bureau;fichiers empiles|Clic droit sur le bureau.;Décochez Utiliser les piles.
+Un coin de l'écran déclenche quelque chose|coins actifs;ecran se verrouille dans un coin|Ouvrez Bureau et Dock, puis Coins actifs, tout en bas.;Mettez un tiret à chaque coin.|reg:dock
+Des widgets sont sur mon bureau|enlever les widgets;widget bureau|Clic droit sur le widget, puis Supprimer.
+Afficher la date en haut|date barre de menus;afficher les secondes;jour de la semaine|Ouvrez les réglages Centre de contrôle, puis Options d'horloge.|reg:horloge
+Afficher le pourcentage de la batterie|batterie pourcentage mac|Ouvrez Centre de contrôle, puis Batterie.;Cochez Afficher le pourcentage.|reg:centre
+L'icône du son a disparu en haut|afficher le son barre;icone volume mac|Ouvrez Centre de contrôle, puis Son.;Choisissez Toujours afficher.|reg:centre
+L'icône du Bluetooth n'est pas en haut|afficher bluetooth barre|Ouvrez Centre de contrôle, puis Bluetooth.;Choisissez Afficher.|reg:centre
+Changer le navigateur ou le logiciel qui ouvre mes fichiers|ouvrir toujours avec;application par defaut|Cliquez une fois sur le fichier, puis Commande et I.;À Ouvrir avec, choisissez le logiciel.;Cliquez sur Tout modifier.
+Montrer la fin du nom des fichiers|extension fichier;afficher .pdf|Dans le Finder, menu Finder, Réglages, Avancé.;Cochez Afficher toutes les extensions.
+Le Finder s'ouvre sur les Récents|recents finder;ouvrir sur documents|Menu Finder, Réglages, Général.;Changez Les nouvelles fenêtres affichent.
+La colonne de gauche du Finder a disparu|barre laterale finder;favoris finder|Dans le Finder, menu Présentation, Afficher la barre latérale.
+Voir mes fichiers en liste|presentation liste;classer par date finder|Dans le Finder, appuyez sur Commande et 2.;Cliquez sur Date de modification pour trier.
+Imprimer plus vite sans repasser par les réglages|imprimante par defaut mac;choisir mon imprimante|Ouvrez les réglages Imprimantes.;À Imprimante par défaut, choisissez la vôtre.|act:impdef
+Couper le bong au démarrage|son au demarrage mac;bruit allumage|Ouvrez les réglages Son.;Décochez Émettre un son au démarrage.|reg:son
+Couper le bruit quand j'efface ou quand je me trompe|bip mac;son d'alerte|Ouvrez les réglages Son.;Baissez le volume des alertes.|reg:son
+Le Mac parle quand la batterie est pleine|annonce heure;le mac dit l'heure|Ouvrez les réglages Centre de contrôle, Horloge.;Décochez Énoncer l'heure.|reg:horloge
+Partager mon écran avec un proche|montrer mon ecran;aide a distance famille|Dans FaceTime ou Messages, appelez la personne, puis Partager mon écran.;Ne le faites jamais avec un inconnu qui vous appelle.|app:FaceTime
+Partager un dossier avec un autre ordinateur|partage de fichiers mac;reseau maison mac|Ouvrez Général, Partage.;Activez Partage de fichiers et ajoutez le dossier.|reg:partage
+Se connecter à un PC de la maison|voir un pc sur le mac;smb|Dans le Finder, Commande et K.;Tapez smb:// puis le nom du PC.
+Limiter le temps d'écran|temps d'ecran;controle parental|Ouvrez les réglages Temps d'écran.|reg:temps
+Économiser la batterie|mode economie d'energie;low power|Ouvrez les réglages Batterie.;À Mode économie d'énergie, choisissez Sur batterie.|reg:batterie
+Empêcher le Mac de s'endormir|mac se met en veille;garder allume|Ouvrez Écran verrouillé, puis allongez les durées.;Sur un portable, laissez le chargeur branché.|reg:veille
+Le Mac se réveille tout seul la nuit|reveil nuit;mac s'allume seul|Ouvrez les réglages Batterie ou Énergie, puis Options.;Désactivez Réactiver pour l'accès réseau.|reg:batterie
+Taper avec un clavier de PC|clavier windows sur mac;touche windows mac|La touche Windows remplace Commande. Alt remplace Option.;L'arobase est sur la touche à gauche du 1.
+Le Mac demande d'identifier le clavier|assistant clavier;clavier non identifie|Appuyez sur la touche demandée, à droite de Majuscule gauche.;Choisissez ISO pour un clavier français.|reg:clavier
+Les touches F1 à F12 font autre chose|touches fonction;f1 luminosite|Gardez Fn appuyée avec la touche.;Pour l'inverser : Clavier, Raccourcis, Touches de fonction.|reg:clavier
+La touche Fn ouvre les emojis|globe emoji;touche globe|Ouvrez les réglages Clavier.;À Appuyer sur la touche Fn, choisissez Ne rien faire.|reg:clavier
+Une touche appuyée longtemps montre des accents|accents touche maintenue|C'est normal : choisissez l'accent avec son numéro.
+Cliquer sans appuyer sur le pavé|toucher pour cliquer;clic pave|Ouvrez les réglages Trackpad.;Activez Toucher pour cliquer.|reg:trackpad
+Déplacer une fenêtre avec trois doigts|glisser trois doigts|Ouvrez Accessibilité, Contrôle du pointeur, Options du trackpad.;Activez Glisser avec trois doigts.|reg:pointeur
+La page recule quand je glisse les doigts|balayage page;safari recule tout seul|Ouvrez Trackpad, Plus de gestes.;Désactivez Balayer entre les pages.|reg:trackpad
+## iPhone et Mac
+Copier sur l'iPhone et coller sur le Mac|presse-papiers universel;copier iphone coller mac|Allumez le Wi-Fi et le Bluetooth des deux côtés, avec le même compte Apple.;Copiez sur l'un, collez sur l'autre.
+Sauvegarder mon iPhone sur le Mac|sauvegarde iphone;copie iphone|Branchez l'iPhone.;Dans le Finder, choisissez-le à gauche.;Cochez Sauvegarder toutes les données, puis Sauvegarder maintenant.
+Le Mac ne demande pas Se fier à cet ordinateur|se fier;faire confiance iphone|Déverrouillez l'iPhone, puis débranchez et rebranchez le câble.;Sur le Mac, acceptez l'accessoire.
+Utiliser l'iPhone comme caméra|iphone webcam;camera de continuite|Posez l'iPhone près du Mac.;Dans FaceTime, menu Vidéo, choisissez l'iPhone.
+Internet du téléphone sur le Mac|partage de connexion;modem iphone|Sur l'iPhone : Réglages, Partage de connexion, activez.;Sur le Mac, choisissez l'iPhone dans la liste des Wi-Fi.
+Relier un téléphone Android au Mac|android mac;samsung sur mac|Le Mac ne voit pas les téléphones Android dans le Finder.;Le plus simple : envoyez vos photos sur Google Photos, puis ouvrez photos.google.com.
+Relier mes AirPods|airpods mac;ecouteurs apple|Ouvrez le boîtier près du Mac.;Gardez le bouton du boîtier appuyé jusqu'à la lumière blanche.;Choisissez-les dans Bluetooth.|reg:bluetooth
+Les AirPods passent sans arrêt du téléphone au Mac|airpods changent d'appareil|Dans Bluetooth, cliquez sur le i à côté des AirPods.;À Se connecter à ce Mac, choisissez Lors de la dernière connexion.|reg:bluetooth
+Ma montre ouvre le Mac|apple watch deverrouiller|Ouvrez Touch ID et mot de passe.;Activez Apple Watch.|reg:touchid
+Retrouver mon iPhone avec le Mac|localiser iphone;iphone perdu|Ouvrez Localiser, puis Appareils.;Cliquez sur Faire sonner.|app:FindMy
+Utiliser l'iPhone depuis le Mac|recopie de l'iphone;voir iphone sur mac|Ouvrez Recopie de l'iPhone, sur un Mac récent.;Apple ne le propose pas encore dans tous les pays.
+## Safari et les sites
+Un site marche mal dans Safari|site ne marche pas safari;bouton ne marche pas|Rechargez avec Option, Commande et R.;Essayez avec Firefox ou Chrome.|act:navfond
+Autoriser une fenêtre qui s'ouvre|fenetre surgissante safari;popup bloque;site bloque une fenetre|Safari, Réglages, Sites web, Fenêtres surgissantes.;Mettez Autoriser pour ce site.|app:Safari
+Bloquer les fenêtres publicitaires|pop-up safari|Safari, Réglages, Sites web, Fenêtres surgissantes.;En bas, choisissez Bloquer.|app:Safari
+Empêcher un site de m'envoyer des messages|notifications safari;site envoie des notifications|Safari, Réglages, Sites web, Notifications.;Refusez, et décochez la case du bas.|act:navfond
+Lire une page sans publicité|mode lecteur;lecteur safari|Cliquez sur la petite page à gauche de l'adresse, puis Lecteur.
+Traduire une page dans Safari|traduire un site safari|Cliquez sur la petite page à gauche de l'adresse, puis Traduire.
+Safari remplit mal mes formulaires|remplissage automatique;mauvaise adresse remplie|Safari, Réglages, Remplissage auto.;Corrigez votre fiche.|app:Safari
+Enregistrer ma carte bancaire dans Safari|carte bancaire safari|Vous pouvez, avec un mot de passe de session solide.;Pour l'enlever : Réglages, Remplissage auto, Cartes de crédit.|app:Safari
+Retirer une extension de Safari|extension safari inconnue|Safari, Réglages, Extensions.;Choisissez-la, puis Désinstaller.|app:Safari
+Retirer une extension de Chrome|extension chrome mac|Dans Chrome, trois points, Extensions, Gérer.;Cliquez sur Supprimer.|app:Google Chrome
+Remettre Chrome comme au début|reinitialiser chrome|Dans Chrome, Paramètres, Réinitialiser les paramètres.;Vos favoris et mots de passe restent.|act:navfond
+Passer mes favoris de Chrome à Safari|importer favoris;transferer favoris|Dans Safari, menu Fichier, Importer depuis le navigateur.
+Retrouver mes favoris de Safari|favoris disparus safari;barre de favoris|Menu Présentation, Afficher la barre des favoris.;Menu Fichier, Parcourir les favoris effacés, si vous avez Time Machine ou iCloud.|app:Safari
+Navigation privée|fenetre privee;sans historique|Majuscule, Commande et N dans Safari.;Votre fournisseur et les sites voient quand même votre passage.
+Safari n'ouvre plus les PDF|pdf safari blanc;pdf ne s'affiche pas safari|Gardez Option appuyée et cliquez sur le lien : le PDF se télécharge.;Ouvrez-le avec Aperçu.
+Un téléchargement est bloqué dans Safari|telechargement arrete safari|Cliquez sur la flèche en haut à droite, puis relancez.;Vérifiez la place libre.|act:place
+Ma banque dit que Safari est trop vieux|navigateur obsolete;navigateur non pris en charge;mettez a jour votre navigateur|Safari se met à jour avec macOS.;Si votre Mac ne peut plus, installez Firefox.|url:https://www.mozilla.org/fr/firefox/
+YouTube ne marche pas sur le Mac|youtube ecran noir mac;youtube saccade|Rechargez la page.;Coupez les extensions qui bloquent la publicité.|act:navfond
+Netflix ne marche pas sur le Mac|netflix erreur s7;netflix mac|Quittez le navigateur avec Commande et Q, puis rouvrez-le.;Mettez macOS à jour.;Essayez avec Chrome.|act:navfond
+Les vidéos se lancent toutes seules|lecture automatique|Safari, Réglages, Sites web, Lecture automatique.;Choisissez Ne jamais lire.|app:Safari
+Un site me dit que je suis un robot|captcha mac|Coupez le VPN et le relais privé iCloud.;Rechargez la page.
+Le relais privé iCloud bloque des sites|relais prive;private relay|Ouvrez iCloud, puis Relais privé, et coupez-le pour essayer.|reg:icloud
+## Imprimer sur le Mac, suite
+L'imprimante dit « Filtre en échec »|filter failed;filtre en echec|Le logiciel de l'imprimante est abîmé.;Je la réinstalle avec AirPrint.|act:impfond
+Le logiciel de l'imprimante n'est pas disponible|logiciel imprimante indisponible;airprint non disponible|Choisissez AirPrint à la place du logiciel de la marque.;Si votre imprimante est trop ancienne, cherchez son pilote sur le site de la marque.|act:impajout
+L'impression sort en tout petit ou coupée|impression trop petite;marge coupee;echelle|Commande et P.;Vérifiez le papier A4 et l'échelle à 100 %.|act:impfond
+Imprimer une photo sur du papier photo|papier photo mac|Commande et P dans Aperçu.;Choisissez Papier photo et le bon format, par exemple 10 x 15.
+Imprimer seulement une page|imprimer la page 2;une seule page|Commande et P.;À Pages, choisissez De 2 à 2.
+Imprimer plusieurs pages sur une feuille|deux pages par feuille|Commande et P, puis Disposition.;Choisissez 2 pages par feuille.
+Imprimer une page de site sans pub|imprimer une page web|Affichez d'abord le Lecteur de Safari.;Puis Commande et P.
+L'imprimante imprime en noir seulement|plus de couleur mac;pas de couleur|Commande et P.;Vérifiez que Noir et blanc n'est pas choisi.;Regardez le niveau d'encre.|act:impfond
+Voir le niveau d'encre sur le Mac|encre restante;niveau encre mac|Je peux le demander à l'imprimante.|act:impetat
+Le Mac garde une vieille imprimante|supprimer imprimante mac;enlever une imprimante|Ouvrez les réglages Imprimantes.;Clic droit sur l'ancienne, puis Supprimer.|reg:imprimantes
+L'imprimante n'apparaît pas dans AirPrint|airprint introuvable;aucune imprimante trouvee|Mettez l'imprimante et le Mac sur le même Wi-Fi.;Éteignez l'imprimante dix secondes.;Attendez deux minutes.|act:impajout
+Le Mac trouve l'imprimante en double|deux imprimantes identiques|Gardez celle marquée AirPrint.;Supprimez l'autre.|reg:imprimantes
+Imprimer sur une imprimante partagée par un PC|imprimante partagee windows|Le PC doit être allumé.;Le plus simple est de relier l'imprimante au Wi-Fi.|act:impajout
+Le scanner n'est pas trouvé par le Mac|scanner introuvable mac;transfert d'images vide|Relancez l'imprimante et ouvrez Transfert d'images.;Si seule l'impression marche, installez l'appli de la marque.|app:Image Capture
+Le scan sort en plusieurs fichiers|scanner plusieurs pages;un seul pdf scan|Dans Transfert d'images, cliquez sur Afficher les détails.;Format PDF, puis cochez Combiner dans un seul document.|app:Image Capture
+Imprimer une enveloppe sur le Mac|enveloppe mac|Dans Contacts, choisissez la personne.;Commande et P, puis Style : Enveloppes.|app:Contacts
+## Pannes du Mac
+Le Mac s'éteint alors qu'il reste de la batterie|s'eteint a 30%;batterie morte mac|La batterie est sans doute usée.|act:batterie
+Le Mac fait trois bips au démarrage|bips mac;trois bips|La mémoire répond mal.;Éteignez, attendez une minute, rallumez.;Si les bips reviennent, un réparateur doit la vérifier.
+L'écran reste noir mais le Mac fait du bruit|ecran noir;mon ecran est noir;ecran noir mac allume;mac allume sans image|Gardez le bouton appuyé dix secondes, puis rallumez.;Montez la lumière.;Branchez une télé pour comparer.|piece:ecran
+Le Mac demande un code avec un cadenas|cadenas demarrage;mot de passe programme interne|C'est un mot de passe de programme interne.;S'il n'est pas de vous, demandez à celui qui vous a vendu le Mac.
+Un cercle barré apparaît au démarrage|rond barre;sens interdit demarrage;prohibitory|La version de macOS ne convient pas ou est abîmée.;Démarrez en mode récupération, puis Réinstaller macOS. Vos fichiers restent.
+Réinstaller macOS sans rien perdre|reinstaller mac;reparer macos|Sauvegardez d'abord.;Démarrez en mode récupération.;Choisissez Réinstaller macOS, jamais Effacer.
+Un point d'exclamation dans un cercle au démarrage|restaurer mac;apple configurator|Le système interne est à restaurer avec un autre Mac.;Un centre Apple le fait en peu de temps.
+Le Mac se bloque sur l'écran de connexion|bloque ouverture de session;roue apres mot de passe|Démarrez sans échec.;Enlevez ensuite les logiciels qui s'ouvrent au démarrage.|reg:ouverture
+Le Finder ne répond plus|finder bloque;finder plante|Je peux le relancer.|act:bureau
+Le Finder est très lent à ouvrir un dossier|dossier long a ouvrir|Passez en présentation Liste.;Videz un peu le bureau : cent icônes le ralentissent.|act:bureau
+La recherche du Mac ne trouve plus rien|spotlight ne marche plus;recherche vide mac|Je peux refaire l'index. Cela dure une heure ou deux.|act:spotlight
+mds ou mdworker utilise tout le processeur|mds_stores;mdworker;indexation|Le Mac refait son index de recherche.;Laissez-le branché quelques heures.|act:spotlight
+kernel_task utilise tout le processeur|kernel_task|Le Mac se protège de la chaleur.;Débranchez les appareils, et chargez de l'autre côté.;Dépoussiérez les ouvertures.
+WindowServer utilise beaucoup le processeur|windowserver|Fermez des fenêtres et des onglets.;Réduisez la transparence dans Accessibilité.|reg:affichage
+Un logiciel utilise trop de mémoire|memoire insuffisante mac;memoire d'applications;votre systeme ne dispose plus de memoire|Quittez les logiciels ouverts, surtout le navigateur.;Redémarrez.|act:occupe
+Le son grésille sur le Mac|son qui craque mac;parasites|Débranchez les appareils USB et baissez le volume.|act:sonfond
+Pas de son par le câble HDMI|son hdmi mac;tele sans son|Ouvrez les réglages Son, Sortie, et choisissez la télé.|reg:son
+Les touches du volume ne font rien|volume grise;impossible de regler le volume|La télé ou l'écran règle son propre volume.;Utilisez sa télécommande, ou changez de sortie.|reg:son
+On m'entend très mal|micro faible mac;voix lointaine|Réglages Son, Entrée : montez le volume.;Parlez près du côté gauche du clavier, où sont les micros.|act:micfond
+Mon casque Bluetooth a un mauvais son en appel|casque son telephone;qualite casque appel|C'est normal quand son micro est utilisé.;Dans les réglages Son, Entrée, choisissez le micro du Mac.|reg:son
+Le Wi-Fi est gris et ne s'allume pas|wifi grise mac;aucun materiel wifi|Éteignez le Mac, attendez 30 secondes, rallumez-le.|act:netfond
+Le Mac choisit le mauvais Wi-Fi|wifi du voisin;mauvais reseau|Oubliez l'autre réseau dans les réglages Wi-Fi.|reg:wifi
+Adresse IP déjà utilisée|adresse ip utilisee;conflit ip mac|Je redemande une adresse à la box.|act:netfond
+Adresse IP auto-attribuée|ip auto-assignee;169.254|Le Mac n'a pas reçu d'adresse de la box.|act:netfond
+Le câble Internet ne marche pas sur le Mac|ethernet mac;adaptateur ethernet|Débranchez l'adaptateur, puis rebranchez-le.;Essayez un autre câble.|act:netfond
+Internet marche mais pas l'App Store|app store vide;impossible de se connecter a l'app store|Vérifiez la date du Mac.;Déconnectez-vous de l'App Store, puis reconnectez-vous.|act:storefond
+Une appli reste en attente dans l'App Store|telechargement app store bloque;application en attente|Cliquez sur la croix, puis relancez.|act:storefond
+L'App Store demande de vérifier mon paiement|verification requise app store|Ouvrez l'App Store, votre nom, puis Réglages du compte.;Corrigez votre carte.|app:App Store
+Le Mac dit que le compte Apple a changé|mettre a jour les reglages du compte apple;reglages identifiant apple|Ouvrez les réglages, cliquez sur le message et tapez le mot de passe Apple.|reg:icloud
+iCloud Drive ne se synchronise plus|icloud drive bloque;fichiers icloud en attente|Vérifiez la place dans iCloud.|act:icloudfond
+Mon bureau et mes documents ont disparu avec iCloud|documents disparus icloud;bureau icloud|Ils sont dans le dossier iCloud Drive, dans le Finder.;Ne désactivez pas iCloud avant de les avoir copiés.
+Un disque externe s'éjecte tout seul|disque ejecte;disque non ejecte correctement|Changez le câble, puis la prise.;Évitez les petites multiprises.|act:usbfond
+Le Mac veut initialiser mon disque|disque illisible;initialiser disque;disque non lisible par cet ordinateur|Ne cliquez pas sur Initialiser si vous voulez garder les fichiers.;Cliquez sur Éjecter, puis essayez un autre câble.|act:usbfond
+Préparer une clé pour Mac et PC|formater une cle;exfat;effacer une cle|Copiez d'abord ce qu'elle contient.;Utilitaire de disque, choisissez la clé, Effacer.;Format : exFAT.
+Le Mac ne lit pas mon disque de PC|disque ntfs mac|Il le lit, mais n'écrit pas dessus.;Copiez les fichiers, puis passez le disque en exFAT.|act:usbfond
+Fichier trop gros pour la clé|trop volumineux pour le format;4 go cle|La clé est en FAT32.;Passez-la en exFAT après avoir copié son contenu.
+Une prise du Mac ne marche plus|port usb-c mort;prise usb mac|Nettoyez-la avec une petite brosse sèche, Mac éteint.;Essayez un autre câble.|piece:usb
+Le câble de charge aimanté ne tient plus|magsafe;aimant chargeur|Nettoyez les petits contacts avec un chiffon sec.;Sur les modèles récents, l'USB-C charge aussi.
+La batterie demande une réparation|reparer la batterie;entretien recommande;service batterie|Le Mac marche encore, mais tient moins longtemps.|act:batterie
+La batterie du Mac est gonflée|trackpad souleve;mac qui se bombe|Éteignez-le et débranchez-le. Ne le chargez plus.;N'appuyez pas dessus.;Portez-le chez un réparateur.
+J'ai renversé un liquide sur le Mac|cafe sur mac;eau clavier mac|Débranchez et éteignez-le tout de suite.;Retournez-le, ouvert, sur une serviette.;Attendez deux jours, sans sèche-cheveux.;Un réparateur peut sauver vos fichiers.
+Une touche du Mac est coincée|touche dure;touche papillon;touche bloquee mac|Mac éteint, soufflez de l'air sec sous la touche.;Certains modèles de 2015 à 2019 ont ce défaut connu.|piece:clav
+Le pavé du Mac ne clique plus|trackpad ne clique plus|Vérifiez que la batterie n'est pas gonflée.;Un pavé récent ne clique pas quand le Mac est éteint : c'est normal.|act:sourisfond
+Le Mac n'imprime plus depuis la mise à jour|imprimante apres mise a jour macos|Le vieux logiciel de l'imprimante ne convient plus.;Je la réinstalle avec AirPrint.|act:impfond
+Un logiciel ne marche plus depuis la mise à jour|apres mise a jour macos;logiciel incompatible|Cherchez sa nouvelle version, dans l'App Store ou sur son site.|act:appfond
+La mise à jour reste sur « quelques minutes »|mise a jour sans fin;minutes restantes|Attendez deux heures, branché.;Puis éteignez dix secondes avec le bouton et rallumez.
+La mise à jour ne se propose pas|pas de mise a jour mac;mise a jour introuvable|Votre Mac est peut-être trop ancien, ou déjà à jour.|act:majfond
+L'installation de macOS prend toute la place|install macos;installer macos|Si vous ne voulez pas l'installer, jetez « Installer macOS » du dossier Applications.|act:place
+Le Mac demande d'installer Rosetta|rosetta|C'est normal : acceptez. Rosetta fait marcher les anciens logiciels sur les puces Apple.|act:rosetta
+Un logiciel demande Java sur le Mac|java mac|Vérifiez que ce logiciel vient d'un site sûr.;Prenez Java sur java.com seulement.|url:https://www.java.com/fr/download/
+Un logiciel se ferme tout seul|quitte de maniere inattendue;application a quitte inopinement;crash|Mettez-le à jour.|act:appfond
+Un logiciel ne s'ouvre plus|rebondit dans le dock;icone saute;application ne s'ouvre pas|Redémarrez le Mac.|act:appfond
+Un logiciel a perdu ses boutons ou sa fenêtre|fenetre hors ecran;fenetre introuvable|Menu Fenêtre, puis Zoom ou Déplacer sur l'écran.|act:appfond
+Le Mac est bloqué sur « Extinction »|extinction bloquee;redemarrage bloque|Attendez cinq minutes.;Gardez ensuite le bouton appuyé dix secondes.
+Une fenêtre demande mon mot de passe sans raison|demande mot de passe administrateur;fausse fenetre mot de passe|Si vous n'avez rien lancé, cliquez sur Annuler.;Un vrai logiciel dit son nom et pourquoi.|act:adware
+Un profil est installé sur mon Mac|profil de configuration;gestion de l'appareil;mdm|Un particulier n'a presque jamais de profil. Les logiciels publicitaires en posent parfois.|act:adware
+Un logiciel revient après l'avoir supprimé|logiciel revient tout seul|Il a une partie cachée au démarrage.|act:adware
+Le Mac dit que des éléments peuvent s'exécuter en arrière-plan|elements en arriere-plan;ajoute des elements|macOS vous prévient quand un logiciel s'ajoute au démarrage.;Coupez ceux que vous ne connaissez pas.|reg:ouverture
+## Mac et achats
+Quel Mac choisir|acheter un mac;macbook air ou pro;conseil mac|Pour Internet, les mails et les photos, un MacBook Air suffit largement.;Pour rester chez soi avec un grand écran : iMac, ou Mac mini avec votre écran.;Prenez 16 Go de mémoire et au moins 256 Go de disque.
+MacBook Air ou MacBook Pro|difference macbook|L'Air est léger et silencieux, et suffit à presque tout le monde.;Le Pro sert surtout à la vidéo et aux longs calculs.
+Acheter un Mac reconditionné|mac occasion;refurb|Le site d'Apple vend des reconditionnés garantis un an.;Évitez les Mac Intel : ils ne recevront bientôt plus les nouveautés.;Vérifiez que l'ancien propriétaire a retiré son compte.
+Puce Apple ou Intel|savoir si puce m1;apple silicon|Pomme, À propos de ce Mac.;« Puce Apple M… » : récent. « Processeur Intel » : plus ancien.|act:fichemac
+Ajouter de la mémoire à mon Mac|augmenter memoire mac;ram mac|Sur les Mac récents, elle est soudée : c'est impossible.;Quelques anciens iMac et Mac mini l'acceptent.;Fermer les logiciels inutiles aide déjà beaucoup.|act:accel
+Changer le disque de mon Mac|ssd mac;remplacer disque imac|Un ancien iMac à disque dur devient bien plus rapide avec un SSD.;Un réparateur le fait. Sauvegardez avant.;Sur les Mac récents, le disque ne se change pas.|act:disque
+Faire réparer mon Mac|sav apple;genius bar;centre apple|Prenez rendez-vous sur support.apple.com/fr-fr.;Sauvegardez avant.;Ne donnez pas votre mot de passe de messagerie.|url:https://support.apple.com/fr-fr/repair
+Mon Mac est-il encore garanti|garantie mac;applecare|Pomme, À propos de ce Mac, Plus d'infos, Couverture.;Ou tapez le numéro de série sur checkcoverage.apple.com.|url:https://checkcoverage.apple.com
+Quel adaptateur acheter|adaptateur usb-c;brancher cle usb mac;hub|Les Mac récents ont des prises USB-C.;Un petit hub avec USB, HDMI et carte SD convient.
+Quel disque pour sauvegarder|disque time machine;ssd externe|Prenez un disque deux fois plus grand que celui du Mac.;Un SSD est plus rapide et ne craint pas les chocs.
+Tester mon Mac moi-même|apple diagnostics;test materiel;diagnostic apple|Débranchez tout sauf le chargeur et éteignez.;Puce Apple : gardez le bouton appuyé, puis Commande et D.;Intel : gardez D appuyée à l'allumage.;Notez le code affiché et tapez-le ici.
+Nettoyer mon Mac|nettoyer ecran mac;nettoyer clavier mac|Éteignez-le.;Chiffon doux à peine humide, jamais de produit pour vitres.;Air sec pour le clavier.
+Laisser mon Mac allumé la nuit|eteindre ou veille|La veille suffit tous les jours.;Redémarrez-le une fois par semaine.
+Utiliser Windows sur un Mac|installer windows sur mac;boot camp;parallels|Mac Intel : Assistant Boot Camp.;Puce Apple : seulement avec un logiciel comme Parallels, payant.;Vérifiez d'abord s'il existe une version Mac de votre logiciel.
+## C'est quoi, sur le Mac
+C'est quoi le Finder|finder definition;visage bleu|C'est le logiciel qui montre vos fichiers et vos dossiers. Il est toujours ouvert.
+C'est quoi le Dock|dock definition|C'est la barre d'icônes, en bas de l'écran.
+C'est quoi Spotlight|spotlight definition|C'est la recherche du Mac : Commande et espace.
+C'est quoi Launchpad|launchpad;toutes mes applications|C'est la grille de tous vos logiciels. Sur macOS 26, elle s'appelle Applications.
+C'est quoi Time Machine|time machine definition|C'est la sauvegarde automatique du Mac, sur un disque externe.
+C'est quoi AirDrop|airdrop definition|Il envoie une photo ou un fichier à un appareil Apple proche, sans câble.
+C'est quoi AirPrint|airprint definition|Il permet d'imprimer sans installer de logiciel. Presque toutes les imprimantes Wi-Fi l'ont.
+C'est quoi AirPlay|airplay definition|Il envoie l'image ou le son sur une télé ou une enceinte.
+C'est quoi iCloud|icloud definition;a quoi sert icloud|C'est l'espace d'Apple sur Internet. Il garde vos photos et vos fichiers, et les met sur tous vos appareils.;5 Go sont gratuits.
+C'est quoi le compte Apple|apple id definition;identifiant apple c'est quoi|C'est l'adresse et le mot de passe qui servent pour l'App Store, iCloud et l'iPhone.
+C'est quoi macOS|macos definition;systeme mac|C'est le système du Mac, comme Windows sur un PC.
+C'est quoi Rosetta|rosetta definition|Il fait marcher les anciens logiciels sur les Mac à puce Apple.
+C'est quoi FileVault|filevault definition|Il rend vos fichiers illisibles pour un voleur. Gardez la clé de secours.
+C'est quoi Gatekeeper|gatekeeper definition|C'est le gardien du Mac : il vérifie les logiciels venus d'Internet.
+C'est quoi XProtect|xprotect|C'est la protection contre les virus déjà présente dans macOS. Elle se met à jour toute seule.
+C'est quoi le trousseau|trousseau definition;keychain definition|C'est le coffre où le Mac range vos mots de passe.
+C'est quoi une clé d'accès|passkey;cle d'acces|Elle remplace le mot de passe : votre doigt ou votre visage suffit.
+C'est quoi Stage Manager|organisateur visuel definition|Il range vos fenêtres sur le côté gauche.
+C'est quoi le centre de contrôle|centre de controle definition|Les deux petits interrupteurs, en haut à droite : Wi-Fi, son, lumière.
+C'est quoi un fichier DMG|dmg definition|C'est un disque virtuel qui contient un logiciel. On l'éjecte après l'installation.
+C'est quoi Aperçu|apercu definition;preview|C'est le logiciel qui montre les PDF et les photos.
+C'est quoi Apple Intelligence|apple intelligence|Ce sont les aides d'Apple pour écrire, résumer et retoucher. Il faut une puce M1 ou plus récente.;Vous pouvez les couper dans les réglages.|reg:siri
+C'est quoi Boot Camp|boot camp definition|Il installe Windows sur un Mac Intel.
+C'est quoi le mode récupération|recovery definition|C'est un petit système de secours, pour réparer le disque ou réinstaller macOS.
+C'est quoi une image disque|image disque definition|C'est un fichier qui se comporte comme un disque.
+C'est quoi TestFlight|testflight|Il sert à essayer des applis pas encore finies.

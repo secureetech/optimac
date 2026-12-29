@@ -1,0 +1,38 @@
+Google Chrome|https://www.google.com/chrome/|un navigateur|chrome
+Firefox|https://www.mozilla.org/fr/firefox/|un navigateur|firefox
+Microsoft Edge|https://www.microsoft.com/fr-fr/edge|un navigateur|edge
+Brave|https://brave.com/fr/|un navigateur sans publicité|brave
+VLC|https://www.videolan.org/vlc/download-macosx.html|pour lire toutes les vidéos|vlc
+LibreOffice|https://fr.libreoffice.org/telecharger-libreoffice/|un Word et un Excel gratuits|libreoffice;open office
+Thunderbird|https://www.thunderbird.net/fr/|une messagerie gratuite|thunderbird
+Microsoft Office|https://www.office.com|Word, Excel et PowerPoint|word;excel;office;microsoft 365
+Outlook|store:985367838|la messagerie de Microsoft|outlook
+Pages|store:409201541|le Word gratuit d'Apple|pages
+Numbers|store:409203825|l'Excel gratuit d'Apple|numbers
+Keynote|store:409183694|le PowerPoint gratuit d'Apple|keynote
+Zoom|https://zoom.us/download|pour les appels vidéo|zoom
+Microsoft Teams|https://www.microsoft.com/fr-fr/microsoft-teams/download-app|pour les réunions|teams
+Skype|https://www.microsoft.com/fr-fr/microsoft-teams/download-app|remplacé par Teams depuis mai 2025|skype
+WhatsApp|store:310633997|les messages WhatsApp sur le Mac|whatsapp
+Signal|https://signal.org/fr/download/|une messagerie privée|signal
+Telegram|store:747648890|une messagerie|telegram
+Spotify|https://www.spotify.com/fr/download/mac/|pour la musique|spotify
+Google Drive|https://www.google.com/intl/fr/drive/download/|vos fichiers Google|google drive
+Dropbox|https://www.dropbox.com/install|vos fichiers en ligne|dropbox
+OneDrive|store:823766827|les fichiers en ligne de Microsoft|onedrive
+Google Earth|https://www.google.com/intl/fr/earth/about/versions/|la Terre vue du ciel|google earth
+Adobe Acrobat Reader|https://get.adobe.com/fr/reader/|un lecteur PDF. Aperçu suffit souvent|adobe reader;acrobat
+GIMP|https://www.gimp.org/downloads/|pour retoucher les photos|gimp
+Audacity|https://www.audacityteam.org/download/|pour enregistrer et couper le son|audacity
+HandBrake|https://handbrake.fr/downloads.php|pour convertir une vidéo|handbrake
+Kindle|store:302584613|pour lire les livres Kindle|kindle
+Bitwarden|https://bitwarden.com/fr-fr/download/|un coffre à mots de passe|bitwarden
+Malwarebytes|https://fr.malwarebytes.com/mac/|cherche les logiciels malveillants|malwarebytes
+Steam|https://store.steampowered.com/about/|une boutique de jeux|steam
+Geneanet|https://www.geneanet.org|un arbre généalogique, directement sur le site|genealogie;geneanet
+Canva|https://www.canva.com/fr_fr/telecharger/mac/|pour faire des cartes et des affiches|canva
+HP Smart|store:1474276998|l'appli des imprimantes HP|hp smart
+Epson, les logiciels|https://www.epson.fr/support|les logiciels d'une imprimante Epson|logiciel epson
+Canon, les logiciels|https://www.canon.fr/support/|les logiciels d'une imprimante Canon|logiciel canon
+Brother, les logiciels|https://support.brother.com|les logiciels d'une imprimante Brother|logiciel brother
+Logitech|https://www.logitech.com/fr-fr/software/logi-options-plus.html|les réglages des souris Logitech|logitech

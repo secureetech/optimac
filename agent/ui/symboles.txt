@@ -1,0 +1,47 @@
+@|la touche à gauche du 1|arobase;arobas;at
+#|Majuscule et la touche à gauche du 1|diese;hashtag
+€|Option et la touche $|euro;sigle euro
+$|la touche à droite de l'accent circonflexe|dollar
+£|Majuscule et la touche à droite de ù|livre;pound
+\|Option, Majuscule et la touche deux-points|antislash;backslash;barre inverse
+~|Option et N, puis espace|tilde
+{|Option et la parenthèse gauche|accolade ouvrante
+}|Option et la parenthèse droite|accolade fermante
+[|Option, Majuscule et la parenthèse gauche|crochet ouvrant
+]|Option, Majuscule et la parenthèse droite|crochet fermant
+\||Option, Majuscule et L|barre verticale;pipe
+«|Option et 7|guillemet ouvrant;guillemets francais
+»|Option, Majuscule et 7|guillemet fermant
+œ|Option et O|e dans l'o;oeuf;coeur
+Œ|Option, Majuscule et O|e dans l'o majuscule
+æ|Option et A|a e colles;ex aequo
+É|Verrouillage majuscules, puis la touche é|e accent aigu majuscule;e majuscule accent
+À|Verrouillage majuscules, puis la touche à|a accent grave majuscule;a majuscule accent
+È|Verrouillage majuscules, puis la touche è|e accent grave majuscule
+Ç|Verrouillage majuscules, puis la touche ç|c cedille majuscule
+Ê|la touche ^, puis E en majuscule|e circonflexe majuscule
+ë|Majuscule et la touche ^, puis e|e trema;trema
+°|Majuscule et la parenthèse droite|degre;numero
+²|la palette des symboles : Contrôle, Commande et espace, puis tapez « exposant »|au carre;metre carre;m2
+³|la palette des symboles : Contrôle, Commande et espace, puis tapez « exposant »|au cube;metre cube;m3
+•|Option et la touche @|puce;gros point
+…|Option et le point-virgule|trois petits points;points de suspension
+–|Option et le tiret|tiret demi cadratin;tiret moyen
+©|Option et C|copyright
+®|Option et R|marque deposee
+™|Option, Majuscule et T|trademark;tm
+ñ|Option et N, puis n|n espagnol;n tilde
+¿|Option et la virgule, avec Majuscule|point d'interrogation espagnol;point d'interrogation a l'envers
+ß|Option et B|double s allemand;eszett
+½|la palette des symboles : Contrôle, Commande et espace, puis tapez « fraction »|un demi;fraction
+×|la palette des symboles : Contrôle, Commande et espace, puis tapez « multiplication »|signe multiplier;fois
+÷|la palette des symboles : Contrôle, Commande et espace, puis tapez « division »|signe diviser
+±|Option, Majuscule et le signe +|plus ou moins
+≠|Option et le signe =|different de;pas egal
+≤|Option et la touche <|inferieur ou egal
+≥|Option, Majuscule et la touche <|superieur ou egal
+∞|Option et la virgule|infini
+π|Option et P|pi
+→|la palette des symboles : Contrôle, Commande et espace, puis tapez « flèche »|fleche;fleche droite
+♥|la palette des symboles : Contrôle, Commande et espace, puis tapez « cœur »|coeur;symbole coeur
+✓|la palette des symboles : Contrôle, Commande et espace, puis tapez « coche »|coche;case cochee;v de validation

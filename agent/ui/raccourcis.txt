@@ -1,0 +1,61 @@
+Copier|Commande et C|copier sur mac;ctrl c mac
+Coller|Commande et V|coller sur mac;ctrl v mac
+Couper un texte|Commande et X|couper du texte;ctrl x mac
+Déplacer un fichier au lieu de le copier|Commande et C sur le fichier, puis Option, Commande et V à l'arrivée|couper coller un fichier;deplacer un fichier mac
+Annuler la dernière action|Commande et Z|revenir en arriere;ctrl z mac;annuler une erreur
+Refaire ce qui a été annulé|Majuscule, Commande et Z|retablir;refaire
+Tout sélectionner|Commande et A|selectionner tout;ctrl a mac
+Enregistrer|Commande et S|sauver mon document;ctrl s mac
+Imprimer|Commande et P|raccourci imprimer;ctrl p mac
+Chercher un mot dans une page|Commande et F|trouver un mot;ctrl f mac;chercher dans un document
+Ouvrir une nouvelle fenêtre|Commande et N|nouvelle fenetre;nouveau document
+Ouvrir un nouvel onglet|Commande et T|nouvel onglet;onglet safari
+Fermer la fenêtre ou l'onglet|Commande et W|fermer un onglet;fermer une fenetre
+Rouvrir un onglet fermé|Majuscule, Commande et T|onglet ferme par erreur;recuperer un onglet
+Réduire une fenêtre|Commande et M|minimiser;ranger la fenetre dans le dock
+Cacher toutes les fenêtres d'un logiciel|Commande et H|masquer un logiciel;cacher une application
+Passer d'un logiciel à l'autre|Commande et Tab|alt tab mac;changer de logiciel;basculer
+Voir toutes les fenêtres|Contrôle et flèche vers le haut|mission control;toutes mes fenetres
+Montrer le bureau|Commande et F3, ou Fn et H|voir le bureau;afficher le bureau raccourci
+Chercher sur le Mac|Commande et la barre d'espace|raccourci spotlight;loupe
+Forcer un logiciel à quitter|Commande, Option et Échap|ctrl alt suppr mac;gestionnaire de taches mac
+Quitter un logiciel au clavier|Commande et Q|alt f4 mac;raccourci quitter
+Verrouiller l'écran|Contrôle, Commande et Q|verrouiller le mac;cacher mon ecran;ctrl alt suppr verrouiller
+Capturer tout l'écran|Majuscule, Commande et 3|imprim ecran mac;capture complete
+Capturer un morceau de l'écran|Majuscule, Commande et 4|capture partielle;decouper l'ecran
+Filmer l'écran|Majuscule, Commande et 5|enregistrer l'ecran;video de l'ecran
+Agrandir la page|Commande et +|zoomer une page;texte plus grand safari
+Réduire la page|Commande et -|dezoomer;page trop grande
+Remettre la page à sa taille normale|Commande et 0|taille normale;zoom 100
+Recharger une page|Commande et R|actualiser;rafraichir la page;f5 mac
+Aller au début d'une ligne|Commande et flèche gauche|debut de ligne;touche origine mac;home mac
+Aller à la fin d'une ligne|Commande et flèche droite|fin de ligne;touche fin mac;end mac
+Aller tout en haut d'un document|Commande et flèche vers le haut|debut du document;remonter en haut
+Aller tout en bas d'un document|Commande et flèche vers le bas|fin du document;descendre en bas
+Effacer vers la droite|Fn et la touche Effacer|touche suppr mac;supprimer a droite;delete mac
+Effacer un mot entier|Option et la touche Effacer|supprimer un mot;effacer mot
+Mettre un fichier à la corbeille|Commande et la touche Effacer|supprimer un fichier clavier;effacer un fichier
+Vider la corbeille au clavier|Majuscule, Commande et la touche Effacer|raccourci vider corbeille
+Regarder un fichier sans l'ouvrir|la barre d'espace|coup d'oeil;apercu rapide;voir une photo sans ouvrir
+Renommer un fichier au clavier|Entrée|f2 mac;raccourci renommer
+Créer un dossier au clavier|Majuscule, Commande et N|raccourci nouveau dossier
+Lire les informations d'un fichier|Commande et I|proprietes d'un fichier;taille d'un fichier;poids d'une photo
+Montrer les fichiers cachés|Majuscule, Commande et le point|fichiers invisibles;afficher fichiers caches
+Mettre en gras|Commande et B|texte en gras mac;gras
+Mettre en italique|Commande et I|texte en italique
+Souligner|Commande et U|souligner un texte
+Ouvrir les réglages d'un logiciel|Commande et la virgule|preferences d'un logiciel;options du logiciel
+Passer en plein écran|Contrôle, Commande et F|plein ecran mac;agrandir la fenetre
+Ouvrir les emojis|Contrôle, Commande et la barre d'espace|smiley mac;emoji;bonhomme
+Coller sans la mise en forme|Option, Majuscule, Commande et V|coller texte seul;coller sans couleur
+Mettre le Mac en veille|Option, Commande et le bouton d'allumage|mise en veille clavier
+Ajouter un favori|Commande et D|raccourci signet;favori clavier
+Aller à la barre d'adresse|Commande et L|barre d'adresse;taper une adresse
+Page précédente dans le navigateur|Commande et flèche gauche|revenir page precedente;retour navigateur
+Éteindre VoiceOver|Commande et F5|voix mac couper;lecteur ecran arreter
+Zoomer l'écran entier|Option, Commande et 8|loupe mac;zoom ecran;grossir l'ecran
+Ouvrir le dossier Téléchargements|Option, Commande et L dans le Finder|raccourci telechargements
+Ouvrir le dossier Applications|Majuscule, Commande et A dans le Finder|voir mes logiciels;liste des applications
+Démarrer en mode récupération, Mac Intel|Commande et R pendant l'allumage|recovery mac;mode recuperation intel
+Démarrer en mode sans échec, Mac Intel|Majuscule pendant l'allumage|sans echec intel
+Remettre à zéro la NVRAM, Mac Intel|Option, Commande, P et R pendant 20 secondes à l'allumage|pram;nvram;reinitialiser nvram

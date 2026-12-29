@@ -1,0 +1,8 @@
+HP|https://support.hp.com/fr-fr/printer|HP Smart|gardez le bouton Wi-Fi appuyé, ou Réseau, puis Assistant de configuration sans fil sur l'écran|Outils, puis Nettoyer la tête d'impression
+Canon|https://www.canon.fr/support/consumer/products/printers/|Canon PRINT|appuyez sur le bouton Wi-Fi, puis choisissez Configuration sans fil|Configuration, Entretien, puis Nettoyage
+Epson|https://www.epson.fr/support|Epson Smart Panel|sur l'écran : Wi-Fi, puis Assistant de configuration Wi-Fi|Entretien, puis Nettoyage de la tête
+Brother|https://support.brother.com/g/b/countrytop.aspx?c=fr&lang=fr|Brother Mobile Connect|Menu, Réseau, WLAN, puis Assistant de configuration|Encre, puis Nettoyage
+Samsung|https://support.hp.com/fr-fr/printer|HP Smart|gardez le bouton WPS appuyé deux secondes, puis celui de la box|une laser n'a pas de têtes : changez le toner
+Lexmark|https://support.lexmark.com/fr_fr.html|Lexmark Print|Réglages, Réseau, Sans fil|Maintenance, puis Nettoyer les têtes
+Xerox|https://www.support.xerox.com/fr-fr|Xerox Easy Assist|Périphérique, Connectivité, Wi-Fi|une laser n'a pas de têtes : changez le toner
+Kodak|https://support.kodakverite.com|Kodak Verite|Menu, Réseau, puis Assistant Wi-Fi|Entretien, puis Nettoyer la tête

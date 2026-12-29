@@ -1,0 +1,82 @@
+-36|le fichier n'a pas pu être lu ou écrit en entier|Le disque ou son câble a souvent un souci.;Essayez un autre câble, puis copiez les fichiers par petits groupes.|act:disque
+-43|le Mac ne trouve plus ce fichier|Le fichier a été déplacé ou effacé.;Relancez le Finder.|act:bureau
+-50|le Finder n'a pas pu faire la copie|Le nom du fichier contient souvent un signe interdit, comme deux-points.;Renommez-le simplement, puis recommencez.|act:bureau
+-8003|la corbeille n'arrive pas à se vider|Redémarrez le Mac, puis videz la corbeille.|act:corbeille
+-8058|le Finder n'a pas pu finir la copie|Il manque souvent de la place.;Libérez quelques gigas, puis recommencez.|act:place
+-8060|un nom de fichier n'est pas accepté|Renommez le fichier sans signe spécial.|
+-8062|un fichier refuse de s'effacer|Redémarrez le Mac, puis réessayez.|act:corbeille
+-8072|le Finder a perdu le contact avec la corbeille|Redémarrez le Mac.|act:corbeille
+-1407|un fichier est bloqué|Montrez-moi le dossier : je rends les droits dessus.|act:droits
+-5000|vous n'avez pas le droit d'écrire ici|Montrez-moi le dossier : je rends les droits dessus.|act:droits
+-54|le fichier est verrouillé|Commande et I sur le fichier, puis décochez Verrouillé.|act:droits
+-1309|le fichier est trop gros pour ce disque|Votre clé est en FAT32 : elle refuse les fichiers de plus de 4 Go.;Videz-la ailleurs, puis effacez-la en exFAT dans Utilitaire de disque.|act:usbfond
+100006|le Mac n'arrive pas à lire ce disque|Débranchez le disque, redémarrez, puis rebranchez-le.;Si l'erreur revient, le disque est peut-être abîmé.|act:usbfond
+100060|le Finder n'a pas pu ouvrir cet élément|Relancez le Finder.|act:bureau
+100093|le fichier n'a pas pu être envoyé sur iCloud ou sur le disque|Vérifiez Internet et la place libre.|act:netfond
+-1005|la connexion a été coupée en route|Rechargez la page.;Si cela revient, réparez Internet.|act:netfond
+-1009|le Mac n'est pas connecté à Internet|Rallumez le Wi-Fi ou la box.|act:netfond
+-1001|le site ou le serveur met trop de temps à répondre|Réessayez dans quelques minutes.|act:netfond
+-1003|l'adresse du site est introuvable|Vérifiez l'adresse. Si tous les sites font pareil, l'annuaire d'Internet est en panne.|act:netfond
+-1004|le serveur refuse la connexion|Le site est peut-être en panne. Essayez-en un autre.|act:netfond
+-1200|la connexion sécurisée n'a pas pu se faire|La date du Mac est souvent fausse.|act:heure
+-1202|le certificat du site n'est pas valable|Vérifiez la date du Mac.;Si elle est bonne, ne tapez rien de personnel sur ce site.|act:heure
+kCFErrorDomainCFNetwork 303|Safari n'arrive pas à parler au site|Quittez Safari avec Commande et Q, puis rouvrez-le.|act:navfond
+NSURLErrorDomain|une page ou un service ne répond pas|Vérifiez Internet et la date du Mac.|act:netfond
+NSPOSIXErrorDomain 28|le disque est plein|Libérez de la place.|act:place
+NSPOSIXErrorDomain 60|le serveur ne répond pas|Attendez quelques minutes, puis réessayez.|act:netfond
+NSPOSIXErrorDomain 2|un fichier attendu n'existe pas|Relancez le logiciel, ou réinstallez-le.|act:appfond
+AMDErrorDomain|le Mac n'arrive pas à mettre à jour l'iPhone|Essayez un autre câble et une autre prise.;Mettez le Mac à jour, puis recommencez.|reg:maj
+OSStatus -9800|la connexion sécurisée a échoué|Vérifiez la date du Mac.|act:heure
+OSStatus -61|le serveur refuse la connexion|Vérifiez les serveurs de votre messagerie.|act:mailfond
+MSU_ERR_DOMAIN|la mise à jour de macOS a échoué|Il manque souvent de la place.;Gardez 30 Go libres, redémarrez, puis réessayez.|act:majfond
+SUMacControllerError 7723|la mise à jour n'a pas pu être préparée|Redémarrez, libérez de la place, puis réessayez.|act:majfond
+SUOSUErrorDomain|la mise à jour n'a pas pu se télécharger|Vérifiez Internet, redémarrez, puis réessayez.|act:majfond
+com.apple.OSInstallerSetup.error|l'installation de macOS s'est arrêtée|Vérifiez la date du Mac et la place libre.;Téléchargez à nouveau l'installation.|act:majfond
+2003F|le Mac n'arrive pas à joindre Apple au démarrage|Vérifiez le Wi-Fi, ou branchez un câble Internet.;Réessayez en mode récupération.|
+2002F|le Mac n'arrive pas à joindre Apple au démarrage|Vérifiez le Wi-Fi, ou branchez un câble Internet.;Réessayez en mode récupération.|
+1008F|le Mac est encore lié à un compte Apple|Allez sur icloud.com/find avec le compte de l'ancien propriétaire et retirez ce Mac.|
+69877|Utilitaire de disque n'arrive pas à ouvrir le disque|Quittez les autres logiciels, puis recommencez.;S'il s'agit du disque du Mac, faites-le en mode récupération.|act:disque
+69888|le disque est encore utilisé|Fermez les fichiers ouverts sur ce disque, puis recommencez.|act:usbfond
+69845|la réparation du disque n'a pas marché|Copiez vos fichiers tout de suite.;Le disque est peut-être en fin de vie.|act:disque
+69842|le disque n'a pas pu être monté|Débranchez-le, redémarrez, rebranchez-le.|act:usbfond
+49153|le disque est abîmé ou mal éjecté|Lancez la réparation du disque.|act:usbfond
+49218|le Mac n'arrive pas à ouvrir ce disque|Essayez un autre câble, puis réparez le disque.|act:usbfond
+Time Machine 11|la copie d'un fichier a échoué|Vérifiez le disque de sauvegarde.|act:tmfond
+Time Machine 45|le disque réseau n'est pas accepté|Débranchez puis rebranchez la box et le disque réseau.|act:tmfond
+Time Machine 66|le disque de sauvegarde n'a pas pu être ouvert|Éjectez-le, rebranchez-le, puis relancez.|act:tmfond
+Time Machine 1|la sauvegarde ne trouve pas le disque|Vérifiez le câble et le nom du disque.|act:tmfond
+client-error-not-found|l'imprimante ne trouve plus ce document|Annulez tout, puis relancez l'impression.|act:impfond
+client-error-document-format-not-supported|l'imprimante ne comprend pas ce document|Il manque le bon réglage d'imprimante. Je peux la réinstaller.|act:impajout
+Filter failed|le logiciel de l'imprimante est abîmé|Il faut réinstaller l'imprimante avec AirPrint.|act:impfond
+filtre en échec|le logiciel de l'imprimante est abîmé|Il faut réinstaller l'imprimante avec AirPrint.|act:impfond
+Hold for Authentication|l'imprimante attend un mot de passe|Ouvrez la file d'attente et cliquez sur Reprendre, puis tapez le mot de passe demandé.|act:impfond
+en attente d'authentification|l'imprimante attend un mot de passe|Ouvrez la file d'attente et cliquez sur Reprendre, puis tapez le mot de passe demandé.|act:impfond
+AUTHENTICATIONFAILED|votre messagerie refuse le mot de passe|Essayez-le sur le site de votre messagerie.;Yahoo, Orange et d'autres demandent parfois un mot de passe spécial pour les logiciels.|reg:comptes
+550|l'adresse du destinataire n'existe pas, ou votre mail est refusé|Vérifiez chaque lettre de l'adresse.|
+552|le mail est trop lourd, ou la boîte d'en face est pleine|Envoyez moins de photos à la fois.|
+553|l'adresse d'envoi n'est pas acceptée|Vérifiez votre adresse dans les réglages du compte.|act:mailfond
+535|le serveur d'envoi refuse le mot de passe|Tapez le mot de passe de la messagerie dans les réglages du compte.|reg:comptes
+421|le serveur de mails est occupé|Attendez une heure, puis réessayez.|
+ERR_INTERNET_DISCONNECTED|le Mac n'est pas connecté|Rallumez le Wi-Fi.|act:netfond
+ERR_NAME_NOT_RESOLVED|l'adresse du site est introuvable|Vérifiez l'adresse.|act:netfond
+ERR_CONNECTION_REFUSED|le site refuse la connexion|Essayez plus tard, ou un autre site.|act:netfond
+ERR_CONNECTION_TIMED_OUT|le site met trop de temps à répondre|Réessayez dans quelques minutes.|act:netfond
+ERR_CERT_DATE_INVALID|la date du Mac est fausse, ou le site est mal tenu|Remettez le Mac à l'heure.|act:heure
+ERR_TOO_MANY_REDIRECTS|le site tourne en rond|Effacez les cookies de ce site.|act:navfond
+ERR_PROXY_CONNECTION_FAILED|un réglage détourne votre connexion|Je peux l'enlever.|act:netfond
+DNS_PROBE_FINISHED_NXDOMAIN|l'adresse du site est introuvable|Vérifiez l'adresse. Si tous les sites font pareil, réparez Internet.|act:netfond
+SEC_ERROR_UNKNOWN_ISSUER|Firefox ne connaît pas l'identité du site|Ne tapez rien de personnel sur ce site.;Vérifiez aussi la date du Mac.|act:heure
+Kernel panic|le Mac s'est arrêté pour se protéger|Débranchez tous les appareils et mettez tout à jour.;Si cela revient chaque semaine, un appareil ou la mémoire est peut-être abîmé.|act:pannes
+ADP000|le test Apple ne trouve aucun souci matériel|Le Mac va bien : le souci vient d'un réglage ou d'un logiciel.|
+PPM001|le test Apple trouve un souci de mémoire|La mémoire est à faire vérifier dans un centre Apple.|
+PPT004|la batterie est à faire vérifier|La batterie ne tient plus normalement.|act:batterie
+PPN001|le test Apple trouve un souci d'alimentation|Sauvegardez vos fichiers, puis montrez le Mac à un centre Apple.|
+VDC001|le test Apple trouve un souci de lecteur de carte|Le lecteur de carte SD est à faire vérifier.|
+NDD001|le test Apple trouve un souci de prise USB|Débranchez tout, puis refaites le test.|act:usbfond
+CNW001|le test Apple trouve un souci de Wi-Fi|La carte Wi-Fi est à faire vérifier. Un câble Internet marche en attendant.|act:netfond
+VFD001|le test Apple trouve un souci d'écran ou de carte graphique|Branchez un autre écran pour comparer.|piece:ecran
+NDC001|le test Apple trouve un souci de caméra|La caméra intégrée est à faire vérifier. Une caméra USB marche en attendant.|act:micfond
+NDK001|le test Apple trouve un souci de clavier|Un clavier USB marche en attendant.|act:clavfond
+NDT001|le test Apple trouve un souci de pavé tactile|Une souris marche en attendant.|act:sourisfond
+PFM001|le test Apple trouve un souci de contrôleur|Éteignez le Mac, attendez 30 secondes, puis rallumez-le.|
+PPF001|le test Apple trouve un souci de ventilateur|N'utilisez pas le Mac longtemps : il peut chauffer. Faites vérifier le ventilateur.|

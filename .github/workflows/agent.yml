@@ -1,0 +1,62 @@
+# Agent virtuel pour Mac. À chaque envoi : compilation et essais sur un vrai Mac.
+# « publier » (à la main) : signature Apple, validation, puis pré-version « agent-mac-vX.Y.Z », servie par api.secureetech.com.
+name: Agent virtuel Mac
+on:
+  push:
+    paths: ['agent/**', '.github/workflows/agent.yml']
+  workflow_dispatch:
+    inputs:
+      publier: { description: "Signer et publier", type: boolean, default: false }
+permissions: { contents: write }
+jobs:
+  essais:
+    if: github.event_name == 'push'
+    runs-on: ${{ matrix.os }}
+    strategy: { fail-fast: false, matrix: { os: [macos-15, macos-15-intel] } }
+    timeout-minutes: 60
+    defaults: { run: { working-directory: agent } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: ESSAI=1 ./scripts/fabriquer.sh
+      - name: Fenêtre et bouée
+        if: always()
+        run: |
+          mkdir -p vues; cp -R "dist/Agent virtuel.app" /Applications/; open "/Applications/Agent virtuel.app"; sleep 12; screencapture -x vues/fenetre.png; pgrep -lf AgentVirtuel
+          osascript -e 'tell application "System Events" to tell process "AgentVirtuel" to get position of menu bar item 1 of menu bar 2' || true
+          log show --last 2m --predicate 'process == "AgentVirtuel"' --style compact 2>/dev/null | grep -i "error\|fault" | head -20 || true; pkill AgentVirtuel || true
+      - name: Essais du moteur
+        if: always()
+        timeout-minutes: 40
+        run: ./essais/mac.sh "dist/Agent virtuel.app"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "vues-${{ matrix.os }}", path: agent/vues }
+  publier:
+    if: github.event_name == 'workflow_dispatch' && inputs.publier
+    runs-on: macos-15
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: Certificat Apple
+        id: cert
+        env: { P12: "${{ secrets.MAC_CERT_P12 }}", MDP: "${{ secrets.MAC_CERT_PASSWORD }}" }
+        run: |
+          K="$RUNNER_TEMP/s.keychain-db"; W="$(uuidgen)"; printf '%s' "$P12" | tr -d '[:space:]' | base64 --decode > "$RUNNER_TEMP/c.p12"
+          security create-keychain -p "$W" "$K"; security set-keychain-settings -lut 21600 "$K"; security unlock-keychain -p "$W" "$K"
+          security import "$RUNNER_TEMP/c.p12" -P "$MDP" -A -t cert -f pkcs12 -k "$K"; security set-key-partition-list -S apple-tool:,apple: -k "$W" "$K" >/dev/null; security list-keychain -d user -s "$K"; rm "$RUNNER_TEMP/c.p12"
+          ID="$(security find-identity -v -p codesigning "$K" | awk -F'"' '/Developer ID Application/{print $2; exit}')"
+          case "$ID" in *"ELITE ASSISTANCE SL"*) ;; *) echo "Mauvais certificat : $ID"; exit 1;; esac; echo "id=$ID" >> "$GITHUB_OUTPUT"
+      - name: Fabriquer, signer, faire valider par Apple
+        env: { SIGN_IDENTITY: "${{ steps.cert.outputs.id }}", NOTARY_KEY: "${{ secrets.NOTARY_KEY_P8 }}", NOTARY_KEY_ID: "${{ secrets.NOTARY_KEY_ID }}", NOTARY_ISSUER: "${{ secrets.NOTARY_ISSUER_ID }}", BUILD: "${{ github.run_number }}" }
+        run: agent/scripts/fabriquer.sh
+      - name: Contrôle, comme chez un client
+        run: |
+          cd agent; ! strings "dist/Agent virtuel.app/Contents/MacOS/AgentVirtuel" | grep -q -- "--essai"
+          hdiutil attach -quiet -nobrowse -mountpoint /tmp/m dist/AgentVirtuel.dmg; xattr -w com.apple.quarantine "0081;0;Safari;" "/tmp/m/Agent virtuel.app" 2>/dev/null || true
+          spctl --assess --type execute --verbose=2 "/tmp/m/Agent virtuel.app"; ditto "/tmp/m/Agent virtuel.app" "/Applications/Agent virtuel.app"; open "/Applications/Agent virtuel.app"; sleep 10; pgrep -x AgentVirtuel; screencapture -x /tmp/fin.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: fin, path: /tmp/fin.png }
+      - name: Publier
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: V="$(cat agent/VERSION)"; gh release create "agent-mac-v$V" agent/dist/AgentVirtuel.dmg --prerelease --latest=false --title "Agent virtuel Mac $V" --notes "Agent virtuel SecureeTech pour macOS 11 et plus récent (Intel et Apple Silicon)."

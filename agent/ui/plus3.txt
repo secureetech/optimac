@@ -1,0 +1,57 @@
+## Arnaques, sur le Mac
+On m'appelle de la part d'Apple|faux appel apple;support apple m'appelle;technicien apple au telephone|Apple ne vous appelle jamais pour un virus. Raccrochez.;Ne donnez ni code, ni mot de passe, ni carte cadeau.;N'installez rien.
+On me demande de payer en cartes cadeaux Apple|carte itunes arnaque;carte cadeau apple;code carte cadeau|C'est toujours une arnaque.;Si vous avez déjà donné les codes, appelez Apple avec le numéro écrit sur la carte, et portez plainte.
+J'ai reçu une facture Apple que je ne reconnais pas|fausse facture apple;achat app store inconnu;recu apple|Ne cliquez pas dans le mail.;Regardez vos vrais achats dans l'App Store, votre nom, Réglages du compte.;S'il n'y a rien, jetez le mail.|app:App Store
+Un mail dit que mon iCloud va être supprimé|mail icloud supprime;stockage icloud expire;photos seront supprimees|C'est une arnaque très courante.;Votre vrai stockage se voit dans les réglages iCloud du Mac.|reg:icloud
+Mon compte Apple serait bloqué|compte apple suspendu mail;identifiant apple verrouille mail|Ne cliquez pas dans le mail ou le SMS.;Tapez vous-même account.apple.com.|url:https://account.apple.com
+On me demande d'installer AnyDesk ou TeamViewer|installer anydesk;installer teamviewer;prise en main demandee|N'acceptez que si c'est vous qui avez appelé un dépanneur que vous connaissez.;Personne de votre banque ne le demandera jamais.|act:distance
+Une fenêtre dit de mettre Flash à jour|flash player mac;mise a jour flash;adobe flash|Flash n'existe plus depuis 2020 : c'est un piège.;Fermez la page et jetez le fichier téléchargé.|act:adware
+MacKeeper veut nettoyer mon Mac|mackeeper supprimer;mac est infecte nettoyer;cleaner publicite|Vous pouvez le désinstaller sans risque.|act:desin
+J'ai donné mon mot de passe Apple à un inconnu|mot de passe apple vole;compte apple pirate|Changez-le tout de suite sur account.apple.com.;Regardez les appareils de la liste et retirez les inconnus.;Changez aussi celui de votre messagerie.|url:https://account.apple.com
+Un site me propose un antivirus gratuit pour Mac|antivirus gratuit mac;scanner mon mac en ligne|Aucun site ne peut analyser votre Mac.;Fermez la page.
+Un vendeur veut me faire signer un contrat de maintenance|contrat maintenance arnaque;abonnement protection mac|Raccrochez si c'est lui qui vous appelle.;Un vrai dépanneur envoie un devis écrit.;Vous avez 14 jours pour annuler un contrat pris au téléphone.
+Quelqu'un dit avoir filmé ma caméra|chantage webcam;on m'a filme;rancon bitcoin|C'est un mail envoyé à des millions de gens. Il n'a rien.;Ne payez pas et ne répondez pas.;S'il cite un vrai mot de passe, changez-le partout.
+Une petite lumière verte près de la caméra|lumiere verte camera;point vert mac|La caméra est utilisée par un logiciel.;Quittez les logiciels d'appel et les onglets ouverts.;Si elle reste allumée, redémarrez.|act:distance
+Un point orange en haut de l'écran|point orange;rond orange mac|Un logiciel utilise le micro.;Cliquez sur le centre de contrôle : son nom est écrit en haut.
+## Petits soucis de tous les jours
+Le Mac écrit tout en majuscules|majuscules bloquees mac;touche maj allumee|Appuyez une fois sur la touche Verrouillage majuscules, à gauche.;La petite lumière verte doit s'éteindre.
+Les chiffres du haut ne marchent pas|taper les chiffres mac;chiffres clavier francais|Sur un clavier français, gardez Majuscule pour les chiffres du haut.
+Le pavé des chiffres déplace la souris|pave numerique mac;touches souris|Ouvrez Accessibilité, Contrôle du pointeur, Autres méthodes.;Désactivez Touches de souris.|reg:pointeur
+Il faut appuyer longtemps sur les touches|touches lentes mac;clavier repond lentement|Ouvrez Accessibilité, Clavier.;Désactivez Touches lentes et Touches à auto-maintien.|act:clavfond
+Une touche se répète ou écrit en double|lettre double mac;touche repete mac|Nettoyez sous la touche avec de l'air sec.;Ouvrez les réglages Clavier et allongez le temps avant répétition.|reg:clavier
+Mon document s'est enregistré je ne sais où|ou est mon document enregistre;fichier enregistre introuvable|Dans le logiciel, menu Fichier, Ouvrir récent.;Ou Commande et espace, puis tapez un mot du document.
+J'ai fermé un document sans l'enregistrer|document perdu mac;pas enregistre pages|Rouvrez le logiciel : Pages, Numbers et TextEdit gardent souvent le travail.;Menu Fichier, Ouvrir récent.;Pour Word, je peux chercher.|act:wordrecup
+Revenir à une ancienne version d'un document|versions precedentes pages;ancienne version document|Ouvrez le document.;Menu Fichier, Revenir à, Parcourir toutes les versions.
+Un document s'ouvre avec le mauvais logiciel|ouvre avec word au lieu de pages;mauvais logiciel|Clic droit sur le fichier, Lire les informations.;À Ouvrir avec, choisissez, puis Tout modifier.
+Le Mac dit que le disque n'a pas été éjecté correctement|ejecte incorrectement|Éjectez toujours le disque avant de le débrancher.;S'il le dit tout seul, c'est le câble.|act:usbfond
+Il y a un cadenas sur mon fichier|fichier verrouille mac;cadenas fichier|Commande et I sur le fichier.;Décochez Verrouillé.|act:droits
+Mettre un mot de passe sur un dossier|proteger un dossier;dossier secret|Ouvrez Utilitaire de disque.;Menu Fichier, Nouvelle image, Image à partir d'un dossier.;Choisissez un chiffrement et notez le mot de passe.
+Mettre un mot de passe sur un PDF|proteger un pdf|Ouvrez le PDF dans Aperçu.;Menu Fichier, Exporter, Autorisations.;Notez le mot de passe.
+Écrire sur un PDF|ajouter du texte pdf;modifier pdf mac|Ouvrez-le dans Aperçu et cliquez sur le crayon.;Cliquez sur le T pour ajouter du texte.;Pour changer le texte lui-même, il faut SecureeTech PDF.
+Réduire le poids d'un PDF|pdf trop lourd;compresser pdf|Ouvrez-le dans Aperçu.;Menu Fichier, Exporter, Filtre Quartz : Reduce File Size.;Vérifiez qu'il reste lisible.
+Enlever une page d'un PDF|supprimer page pdf|Ouvrez-le dans Aperçu, menu Présentation, Vignettes.;Cliquez sur la page, puis sur la touche Effacer.;Enregistrez sous un autre nom.
+Prendre un texte dans une photo|copier texte photo;texte en direct;ocr mac|Ouvrez la photo dans Aperçu.;Passez la souris sur le texte, sélectionnez-le, puis Commande et C.
+Agrandir une seule partie de l'écran|loupe mac accessibilite|Ouvrez Accessibilité, Zoom.;Activez Utiliser le geste de défilement avec Contrôle.|reg:zoom
+Le Mac est en anglais au démarrage|clavier anglais connexion;ecran de connexion anglais|Choisissez le clavier français en haut à droite de l'écran de connexion.;Tapez ensuite votre mot de passe.
+Le Mac demande d'accepter les conditions générales|conditions generales icloud;accepter conditions|C'est normal après une mise à jour.;Lisez, puis acceptez.
+Mon Mac dit que le disque de démarrage est presque saturé|disque de demarrage sature|Quittez les logiciels et videz la corbeille.|act:place
+Je ne peux pas enregistrer, le disque est plein|impossible d'enregistrer disque plein|Enregistrez sur une clé USB en attendant.|act:place
+Transférer mes fichiers d'un PC vers le Mac|passer de pc a mac;copier fichiers pc|Copiez vos dossiers Documents et Images sur un disque externe.;Branchez-le sur le Mac et copiez-les.;Vos mots de passe et logiciels ne suivent pas.
+Mettre le Mac à la bonne heure en voyage|fuseau horaire;heure voyage|Ouvrez Date et heure.;Activez le fuseau automatique.|reg:date
+Le Mac affiche les températures en Fahrenheit|fahrenheit;degres celsius|Ouvrez Langue et région.;À Température, choisissez Celsius.|reg:langue
+Je voudrais tout vérifier|verifier mon mac;faire un controle complet;bilan mac|Je regarde les points importants du Mac, sans rien changer.|act:tout
+Que peut faire l'Agent virtuel|a quoi sert ce logiciel;que sais tu faire;aide|Dites-moi ce qui ne va pas avec vos mots.;Je contrôle le Mac, je vous explique, et je peux réparer à votre place.;Je sais aussi expliquer comment faire quelque chose.
+Déplacer la bouée en haut de l'écran|deplacer la bouee;bouee pres de l'heure;icone agent|Gardez Commande appuyée.;Faites glisser la bouée vers l'heure.
+La bouée a disparu de la barre du haut|bouee invisible;ou est la bouee|Ouvrez Agent virtuel dans le dossier Applications.;S'il y a trop d'icônes en haut, fermez-en quelques-unes.
+J'ai changé de box|changer de box;nouvelle box;changement de fournisseur|Cliquez sur le Wi-Fi, en haut à droite, et choisissez le nom de la nouvelle box.;Tapez la clé écrite dessous.;Faites pareil pour l'imprimante, la télé et le téléphone.|reg:wifi
+## Logiciels SecureeTech
+SecureeTech PDF ne marche plus|secureetech pdf bloque;securetech pdf plante;logiciel pdf ne s'ouvre plus;secureetech pdf se ferme|Quittez-le avec Commande et Q, puis rouvrez-le.;Je peux le remettre à neuf sans toucher à votre clé.|act:pdffond
+SecureeTech PDF demande une clé|activer secureetech pdf;cle sp;licence pdf|Ouvrez SecureeTech PDF, puis Aide, Activer une clé.;Tapez la clé qui commence par SP, reçue par e-mail.|app:SecureeTech PDF
+Installer SecureeTech PDF|telecharger secureetech pdf;logiciel pdf mac|Il lit, corrige et signe les PDF. Le téléchargement est gratuit.;Ouvrez le fichier reçu, puis glissez l'icône sur Applications.|url:https://api.secureetech.com/v1/pdf/download?os=mac
+Corriger le texte d'un PDF|modifier texte pdf;changer un mot pdf;editer pdf|Ouvrez le PDF avec SecureeTech PDF.;Cliquez sur le texte à changer, puis tapez.;Enregistrez sous un autre nom.|app:SecureeTech PDF
+Lire le texte d'un PDF scanné|pdf scanne texte;reconnaissance de texte pdf;copier texte pdf scanne|Ouvrez-le avec SecureeTech PDF, puis cherchez Reconnaître le texte.;Avec Aperçu, passez la souris sur le texte et copiez-le.|app:SecureeTech PDF
+Les PDF s'ouvrent avec le mauvais logiciel|pdf s'ouvre dans safari;pdf ouvre avec chrome;changer le lecteur pdf|Je peux choisir le bon logiciel pour tous vos PDF.|act:pdfdef
+OptiMac ne marche plus|optimac bloque;optimac plante;optimac ne s'ouvre plus|Je peux le remettre à neuf sans toucher à votre clé.|act:optifond
+Installer OptiMac|telecharger optimac;nettoyer mon mac logiciel;cleanmymac|Il nettoie le Mac et cherche les logiciels malveillants. Le téléchargement est gratuit.;Ouvrez le fichier reçu, puis cliquez sur Installer.|url:https://api.secureetech.com/v1/optimac/download
+J'ai perdu ma clé SecureeTech|cle perdue;retrouver ma cle;mail de la cle|Cherchez « SecureeTech » dans votre messagerie, et dans les indésirables.;Elle commence par SA, SP, ST ou SO.;Sinon, écrivez à support@secureetech.com avec l'adresse de l'achat.
+Changer de Mac avec ma clé|cle nouveau mac;deplacer ma cle;cle deja utilisee|Une clé sert sur un seul Mac.;Écrivez à support@secureetech.com avec l'adresse de l'achat : elle sera libérée.

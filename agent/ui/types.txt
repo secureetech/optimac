@@ -1,0 +1,56 @@
+DOCX|un document Word|Pages, gratuit, ou Word|word;doc
+XLSX|un tableau Excel|Numbers, gratuit, ou Excel|excel;xls
+PPTX|une présentation PowerPoint|Keynote, gratuit, ou PowerPoint|powerpoint;ppt
+PPS|un diaporama PowerPoint|Keynote, gratuit, ou PowerPoint|diaporama;ppsx
+ODT|un texte LibreOffice|TextEdit, Pages ne le lit pas, ou LibreOffice, gratuit|open office;libreoffice
+ODS|un tableau LibreOffice|LibreOffice, gratuit|tableau libreoffice
+CSV|un tableau très simple|Numbers|liste csv;export banque
+RTF|un texte avec mise en forme|TextEdit|texte rtf
+TXT|un texte simple|TextEdit|texte simple
+PAGES|un document Pages d'Apple|Pages|document pages
+NUMBERS|un tableau Numbers d'Apple|Numbers|tableau numbers
+KEY|une présentation Keynote d'Apple|Keynote|presentation keynote
+PDF|un document à lire ou à imprimer|Aperçu|pdf mac
+JPG|une photo|Aperçu ou Photos|jpeg;photo jpg
+PNG|une image|Aperçu|image png
+GIF|une petite image, parfois animée|Aperçu, ou la barre d'espace pour la voir bouger|image animee
+WEBP|une image venue d'un site|Aperçu|image web
+TIF|une image de grande qualité, souvent un scan|Aperçu|tiff
+HEIC|une photo d'iPhone|Aperçu ou Photos|photo iphone
+SVG|un dessin pour les sites|Safari|dessin vectoriel
+PSD|une image Photoshop|Aperçu, pour la voir seulement|photoshop
+RAW|une photo brute d'appareil photo|Aperçu ou Photos|cr2;nef;arw;photo brute
+MP4|une vidéo|QuickTime Player|video mp4
+MOV|une vidéo d'iPhone ou d'appareil photo|QuickTime Player|video iphone
+AVI|une vidéo ancienne|VLC, gratuit|video avi
+MKV|une vidéo|VLC, gratuit|video mkv
+WMV|une vidéo Windows|VLC, gratuit|video windows
+MP3|un morceau de musique|Musique, ou la barre d'espace|musique mp3
+M4A|un enregistrement ou de la musique|Musique ou QuickTime Player|memo vocal;dictaphone
+WAV|un son|QuickTime Player|son wav
+WMA|une musique Windows|VLC, gratuit|musique windows
+FLAC|une musique de grande qualité|VLC, gratuit|musique flac
+ZIP|un dossier compressé|un double-clic, ou moi si cela ne marche pas|archive zip
+RAR|un dossier compressé|moi : je sais l'ouvrir sans rien installer|archive rar
+7Z|un dossier compressé|moi : je sais l'ouvrir sans rien installer|archive 7z
+DMG|un disque qui contient un logiciel|un double-clic, puis glissez le logiciel dans Applications|image disque
+PKG|un programme d'installation|un double-clic, seulement s'il vient du site officiel|installeur mac
+EPUB|un livre numérique|Livres|livre numerique;ebook
+VCF|une fiche de contact|Contacts|carte de visite;contact
+ICS|un rendez-vous|Calendrier|invitation;rendez-vous
+EML|un mail enregistré|Mail|mail enregistre
+MSG|un mail Outlook|Outlook ; Mail ne le lit pas. Demandez à l'expéditeur un PDF|mail outlook
+DAT|souvent un winmail.dat, une pièce jointe mal envoyée par Outlook|rien sur le Mac : demandez à l'expéditeur un PDF|winmail
+HTML|une page de site|Safari|page web enregistree
+CRDOWNLOAD|un téléchargement de Chrome pas fini|rien : relancez le téléchargement dans Chrome|telechargement incomplet
+DOWNLOAD|un téléchargement de Safari pas fini|rien : double-cliquez dessus pour le reprendre|telechargement safari
+EXE|un programme Windows|rien sur un Mac : cherchez la version Mac|programme windows
+MSI|une installation Windows|rien sur un Mac : cherchez la version Mac|installation windows
+ISO|la copie d'un disque|un double-clic|image disque iso
+APK|une appli Android|rien sur un Mac : ouvrez-le sur un téléphone Android|appli android
+P7M|un document signé|le site ou le logiciel de l'organisme qui l'a envoyé|document signe
+XML|un fichier de données|TextEdit, mais il se dépose souvent tel quel sur un site|donnees xml
+GPX|un parcours de randonnée|le site ou l'appli de votre GPS|randonnee;trace gps
+KML|un lieu ou un trajet|Google Earth|google earth
+TTF|une police d'écriture|Livre des polices|police;otf
+TORRENT|un lien de partage, souvent illégal|rien : évitez ces fichiers, ils cachent souvent des pièges|torrent
