@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       publier: { description: "Signer et publier", type: boolean, default: false }
+      machine: { description: "Mac de GitHub à utiliser (un autre si la file est longue)", default: "macos-15" }
 permissions: { contents: write }
 jobs:
   essais:
@@ -33,7 +34,7 @@ jobs:
         with: { name: "vues-${{ matrix.os }}", path: agent/vues }
   publier:
     if: github.event_name == 'workflow_dispatch' && inputs.publier
-    runs-on: macos-15
+    runs-on: "${{ inputs.machine }}"
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
