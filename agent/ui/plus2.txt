@@ -157,7 +157,7 @@ Un profil est installé sur mon Mac|profil de configuration;gestion de l'apparei
 Un logiciel revient après l'avoir supprimé|logiciel revient tout seul|Il a une partie cachée au démarrage.|act:adware
 Le Mac dit que des éléments peuvent s'exécuter en arrière-plan|elements en arriere-plan;ajoute des elements|macOS vous prévient quand un logiciel s'ajoute au démarrage.;Coupez ceux que vous ne connaissez pas.|reg:ouverture
 ## Mac et achats
-Quel Mac choisir|acheter un mac;macbook air ou pro;conseil mac|Pour Internet, les mails et les photos, un MacBook Air suffit largement.;Pour rester chez soi avec un grand écran : iMac, ou Mac mini avec votre écran.;Prenez 16 Go de mémoire et au moins 256 Go de disque.
+Quel Mac choisir|acheter un mac;nouveau mac;je veux un nouveau mac;macbook air ou pro;conseil mac|Pour Internet, les mails et les photos, un MacBook Air suffit largement.;Pour rester chez soi avec un grand écran : iMac, ou Mac mini avec votre écran.;Prenez 16 Go de mémoire et au moins 256 Go de disque.
 MacBook Air ou MacBook Pro|difference macbook|L'Air est léger et silencieux, et suffit à presque tout le monde.;Le Pro sert surtout à la vidéo et aux longs calculs.
 Acheter un Mac reconditionné|mac occasion;refurb|Le site d'Apple vend des reconditionnés garantis un an.;Évitez les Mac Intel : ils ne recevront bientôt plus les nouveautés.;Vérifiez que l'ancien propriétaire a retiré son compte.
 Puce Apple ou Intel|savoir si puce m1;apple silicon|Pomme, À propos de ce Mac.;« Puce Apple M… » : récent. « Processeur Intel » : plus ancien.|act:fichemac

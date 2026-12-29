@@ -87,8 +87,10 @@ enum Appareils {
     static func volumes() -> [Vol] {
         guard let d = try? PropertyListSerialization.propertyList(from: Data(lancer("/usr/sbin/diskutil", ["list", "-plist", "external"], 20).txt.utf8), format: nil) as? D, let l = d["AllDisksAndPartitions"] as? [D] else { return [] }
         let p = l.flatMap { x in ((x["Partitions"] as? [D]) ?? []) + ((x["APFSVolumes"] as? [D]) ?? []) + ((x["Partitions"] as? [D])?.isEmpty == false ? [] : [x]) }
-        return p.compactMap { x in guard let i = x["DeviceIdentifier"] as? String, !a("(EFI|Boot|Recovery|MSR|Apple_partition_map|Reserved)", (x["Content"] as? String ?? "") + (x["VolumeName"] as? String ?? "")) else { return nil }; let t = lancer("/usr/sbin/diskutil", ["info", i], 15).txt; if a("Disk Size: +0", t) { return nil }
-            return Vol(id: i, nom: trouve("Volume Name: +(.+)", t)?[1].trimmingCharacters(in: .whitespaces) ?? i, monte: trouve("Mount Point: +(/.+)", t)?[1] ?? "", fs: trouve("(?:File System Personality|Type \\(Bundle\\)): +(\\S+)", t)?[1] ?? "", lecture: a("(Volume Read-Only|Media Read-Only): +Yes", t), taille: trouve("(?:Disk|Volume Total) S[ip][za]\\w*: +([0-9.]+ .B)", t)?[1] ?? "") }
+        return p.compactMap { x in guard let i = x["DeviceIdentifier"] as? String, !a("(EFI|Boot|Recovery|MSR|Apple_partition_map|Reserved)", (x["Content"] as? String ?? "") + (x["VolumeName"] as? String ?? "")) else { return nil }; let t = lancer("/usr/sbin/diskutil", ["info", i], 15).txt; if a("Disk Size: +0", t) || a("Cryptex|Mount Point: +/(System|private/var/run)", t) { return nil }
+            if a("Protocol: +Disk Image", t), !(ESSAI_AUTO && a("Volume Name: +CLE", t)) { return nil } // une image disque n'est pas une clé
+            let vn = trouve("Volume Name: +(.+)", t)?[1].trimmingCharacters(in: .whitespaces) ?? "", tl = trouve("(?:Disk|Volume Total) S[ip][za]\\w*: +([0-9.]+ .B)", t)?[1].replacingOccurrences(of: "B", with: "o") ?? ""
+            return Vol(id: i, nom: vn.isEmpty || vn.hasPrefix("Not applicable") ? "disque sans nom de \(tl)" : vn, monte: trouve("Mount Point: +(/.+)", t)?[1] ?? "", fs: trouve("(?:File System Personality|Type \\(Bundle\\)): +(\\S+)", t)?[1] ?? "", lecture: a("(Volume Read-Only|Media Read-Only): +Yes", t), taille: tl) }
     }
     static func usbLire() -> D {
         let l = volumes(); if l.isEmpty { return ["ok": true, "ctrl": [ko("Le Mac ne voit aucune clé ni aucun disque", "Branchez l'appareil, ou essayez une autre prise. Si le Mac demande d'autoriser l'accessoire, acceptez.", rep: "usbfond", piece: "usb")]] }
