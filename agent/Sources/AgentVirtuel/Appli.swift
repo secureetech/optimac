@@ -47,11 +47,11 @@ final class Appli: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDele
     @objc func montrer() {
         NSApp.setActivationPolicy(.regular)
         if fenetre == nil {
-            let e = (barre?.button?.window?.screen ?? NSScreen.main)?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1200, height: 800), l: CGFloat = 520, h = min(820, e.height - 24)
+            let e = (barre?.button?.window?.screen ?? NSScreen.main)?.visibleFrame ?? NSRect(x: 0, y: 0, width: 1200, height: 800), l: CGFloat = 400, h = min(580, e.height - 24)
             // sous la bouée, sans sortir de l'écran
             let b = barre?.button?.window?.frame, x = min(max(e.minX + 12, (b?.midX ?? e.maxX) - l / 2), e.maxX - l - 12)
             let f = NSWindow(contentRect: NSRect(x: x, y: e.maxY - h - 8, width: l, height: h), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-            f.title = "Agent virtuel SecureeTech"; f.minSize = NSSize(width: 380, height: 480); f.isReleasedWhenClosed = false; f.delegate = self; f.backgroundColor = Self.fond(); f.titlebarAppearsTransparent = true; f.appearance = NSAppearance(named: Self.jour() ? .aqua : .darkAqua); f.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
+            f.title = "Agent virtuel SecureeTech"; f.minSize = NSSize(width: 340, height: 420); f.isReleasedWhenClosed = false; f.delegate = self; f.backgroundColor = Self.fond(); f.titlebarAppearsTransparent = true; f.appearance = NSAppearance(named: Self.jour() ? .aqua : .darkAqua); f.collectionBehavior = [.moveToActiveSpace, .fullScreenAuxiliary]
             let c = WKWebViewConfiguration(); c.userContentController.add(self, name: "agent"); c.websiteDataStore = .default()
             let w = WKWebView(frame: .zero, configuration: c); w.setValue(false, forKey: "drawsBackground"); w.navigationDelegate = self; w.autoresizingMask = [.width, .height]; w.frame = f.contentView!.bounds; f.contentView!.addSubview(w); web = w; fenetre = f
             if let u = Bundle.main.url(forResource: "index", withExtension: "html") { w.loadFileURL(u, allowingReadAccessTo: u) }
