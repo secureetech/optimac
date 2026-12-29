@@ -9,7 +9,7 @@ enum Systeme {
     static func allumeDepuis() -> Int { Int(ProcessInfo.processInfo.systemUptime / 86400) }
     static let AGENTS = MAISON + "/Library/LaunchAgents", COUPES = DOSSIER + "/Demarrage"
     static let GARDER = "secureetech|optimac|apple|microsoft\\.(office|onedrive|autoupdate|wdav)|dropbox|google\\.(drive|keystone)|backup|carbon|printer|epson|canon|brother|hp\\.|logi|wacom|1password|bitwarden|avast|avg|norton|mcafee|eset|kaspersky|bitdefender|malwarebytes|zoom|vpn"
-    static func inutiles() -> [String] { ((try? FM.contentsOfDirectory(atPath: AGENTS)) ?? []).filter { $0.hasSuffix(".plist") && !a(GARDER, $0) && !(ESSAI_AUTO && a("actions|runner|github", $0)) }.sorted() }
+    static func inutiles() -> [String] { ((try? FM.contentsOfDirectory(atPath: AGENTS)) ?? []).filter { $0.hasSuffix(".plist") && !a(GARDER, $0) && (!ESSAI_AUTO || a("essai", $0)) }.sorted() }
     static func lentLire() -> D {
         let d = disqueLibre(), g = Double(d.libre) / 1e9; var c: [D] = [g < 15 ? ko("Le disque est presque plein : \(taille(d.libre)) libres", "Un Mac a besoin d'au moins 20 Go pour bien marcher.", rep: "place") : bon("Il reste \(taille(d.libre)) libres")]
         let j = allumeDepuis(); c.append(j > 10 ? ko("Le Mac est allumé depuis \(j) jours", "Un redémarrage libère la mémoire.", rep: "redem") : bon("Le Mac a été redémarré récemment"))
