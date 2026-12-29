@@ -47,7 +47,7 @@ jobs:
       - name: Fabriquer OptiMac.app et le .dmg
         id: build
         env:
-          VERSION: "1.4.5"
+          VERSION: "1.5.0"
           BUILD: ${{ github.run_number }}
           SIGN_IDENTITY: ${{ steps.cert.outputs.identity }}
           NOTARY_KEY: ${{ secrets.NOTARY_KEY_P8 }}
@@ -55,17 +55,8 @@ jobs:
           NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER_ID }}
         run: ./scripts/build-app.sh
 
-      # Branche de test : le .dmg est seulement joint à la compilation, la version publique ne change pas.
-      - name: Garder le .dmg de test
-        if: success() && github.ref != 'refs/heads/main'
-        uses: actions/upload-artifact@v4
-        with:
-          name: OptiMac-test
-          path: dist/OptiMac.dmg
-          retention-days: 14
-
       - name: Captures d'écran de l'interface
-        if: success() && github.ref == 'refs/heads/main'
+        if: success()
         continue-on-error: true
         run: |
           mkdir -p /tmp/shots
@@ -74,6 +65,22 @@ jobs:
           for i in $(seq 1 260); do kill -0 $PID 2>/dev/null || break; sleep 1; done
           kill $PID 2>/dev/null || true
           ls -la /tmp/shots
+
+      # Branche de test : le .dmg et les captures sont seulement joints à la compilation, la version publique ne change pas.
+      - name: Garder le .dmg de test
+        if: success() && github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: OptiMac-test
+          path: |
+            dist/OptiMac.dmg
+            /tmp/shots
+          retention-days: 14
+
+      - name: Publier les captures
+        if: success() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
           git config user.name "OptiMac CI"
           git config user.email "ci@secureetech.com"
           git fetch origin screenshots 2>/dev/null || true
@@ -105,7 +112,7 @@ jobs:
         if: success() && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
-          VERSION: "1.4.5"
+          VERSION: "1.5.0"
         run: |
           # On remplace les fichiers sans supprimer la publication : les liens restent valables en permanence.
           TITLE="OptiMac $VERSION (build ${{ github.run_number }})"

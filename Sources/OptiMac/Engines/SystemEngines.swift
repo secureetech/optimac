@@ -935,6 +935,10 @@ enum Support {
         s.trimmingCharacters(in: .whitespaces).range(of: #"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$"#, options: .regularExpression) != nil
     }
 
+    static func isPhone(_ s: String) -> Bool {
+        s.range(of: #"^\+?[\d\s.\-()]{9,20}$"#, options: .regularExpression) != nil && (9...15).contains(s.filter(\.isNumber).count)
+    }
+
     static func send(firstName: String, lastName: String, email: String, age: String, phone: String,
                      subject: String, message: String, premium: Bool) async -> (Bool, String) {
         guard isEmail(email) else { return (false, "Adresse e-mail invalide.") }

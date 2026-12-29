@@ -30,8 +30,8 @@ struct HomeView: View {
 
     private var idle: some View {
         VStack(spacing: 20) {
-            GlassCard(radius: 30, padding: 34) {
-                VStack(spacing: 22) {
+            GlassCard(radius: 30, padding: 24) {
+                VStack(spacing: 14) {
                     VStack(spacing: 6) {
                         Text("Bonjour 👋").font(.system(size: 15, weight: .medium)).foregroundColor(p.muted)
                         Text("Votre Mac mérite un coup de neuf")
@@ -54,6 +54,8 @@ struct HomeView: View {
                 .frame(maxWidth: .infinity)
             }
             .appear(0)
+
+            SuiteRow().appear(1)
 
             HStack(spacing: 14) {
                 StatTile(icon: "internaldrive", color: Palette.accent, title: "Espace libre",
@@ -213,7 +215,9 @@ struct HomeView: View {
                 Text("Votre Mac est optimisé").font(.system(size: 28, weight: .heavy, design: .rounded)).foregroundColor(p.text)
                 CountUp(target: Double(model.freed)) { "\(Fmt.bytes(Int64($0))) libérés" }
                     .font(.system(size: 18, weight: .bold, design: .rounded)).foregroundColor(Palette.accent)
-                Muted("Un instantané Time Machine a été créé avant l'optimisation.").multilineTextAlignment(.center)
+                if model.snapshotMade {
+                    Muted("Un instantané Time Machine a été créé avant l'optimisation.").multilineTextAlignment(.center)
+                }
                 HStack(spacing: 10) {
                     Button("Nouvelle analyse") { model.startScan() }.buttonStyle(PrimaryButtonStyle())
                     if !license.isPremium {

@@ -14,6 +14,11 @@ final class LicenseManager: ObservableObject {
     @Published var message: String?
     @Published var warning: String?
     @Published var busy = false
+    /// Essai déjà pris sur ce Mac (y compris l'essai automatique des versions 1.4.5 et plus anciennes).
+    @Published private(set) var trialUsed = UserDefaults.standard.bool(forKey: "trialRequested")
+
+    /// L'essai gratuit peut encore être proposé.
+    var canTry: Bool { !isPremium && !trialUsed }
 
     static let api = URL(string: "https://api.secureetech.com")!
 
@@ -65,9 +70,7 @@ final class LicenseManager: ObservableObject {
 
     func bootstrap() async {
         load()
-        if stored == nil && !defaults.bool(forKey: "trialRequested") {
-            await requestTrial()
-        } else if let s = stored {
+        if let s = stored {
             let due = Date().timeIntervalSince(s.lastHeartbeat) > Double(max(1, s.heartbeatDays)) * 86400
             if due { await heartbeat() }
         }
@@ -109,19 +112,32 @@ final class LicenseManager: ObservableObject {
 
     // MARK: Actions
 
-    func requestTrial() async {
-        defaults.set(true, forKey: "trialRequested")
-        let (code, json) = await post("/v1/optipc/trial", body: baseBody())
-        if code == 200, let token = json["token"] as? String {
+    /// Essai de 5 jours (29/12/2026) : e-mail obligatoire, téléphone facultatif.
+    /// Renvoie nil si l'essai a démarré, sinon le message à afficher.
+    func startTrial(email: String, phone: String) async -> String? {
+        busy = true
+        defer { busy = false }
+        let tel = phone.trimmingCharacters(in: .whitespaces)
+        var body = baseBody()
+        body["email"] = email.trimmingCharacters(in: .whitespaces)
+        body["phone"] = tel
+        body["consent"] = !tel.isEmpty
+        let (code, json) = await post("/v1/optipc/trial", body: body)
+        if code == 200, let token = json["token"] as? String, verify(token) != nil {
+            markTrialUsed()
             save(Stored(token: token, billingPeriod: "trial", lastHeartbeat: Date(),
                         heartbeatDays: json["heartbeat_days"] as? Int ?? 3))
-            if isPremium {
-                Notifier.post("Essai Premium activé", "Profitez de toutes les fonctions d'OptiMac pendant 5 jours.")
-            }
-        } else if code == 0 {
-            // Pas d'internet : on réessaiera au prochain lancement.
-            defaults.set(false, forKey: "trialRequested")
+            message = nil
+            return nil
         }
+        if code == 409 { markTrialUsed() }
+        if code == 0 { return "Impossible de joindre le serveur SecureeTech. Vérifiez votre connexion internet puis réessayez." }
+        return (json["message"] as? String) ?? "L'essai n'a pas pu démarrer (erreur \(code)). Réessayez dans quelques minutes."
+    }
+
+    private func markTrialUsed() {
+        defaults.set(true, forKey: "trialRequested")
+        trialUsed = true
     }
 
     func activate(key raw: String) async -> Bool {

@@ -47,6 +47,7 @@ cp Resources/com.secureetech.optimac.helper.plist "$APP/Contents/Resources/"
 sed -e "s/__VERSION__/$VERSION/" -e "s/__BUILD__/$BUILD/" Resources/Info.plist > "$APP/Contents/Info.plist"
 cp Resources/logo.png "$APP/Contents/Resources/logo.png"
 cp -R Resources/Sounds "$APP/Contents/Resources/Sounds"
+cp -R Resources/suite "$APP/Contents/Resources/suite"
 cp Resources/signatures.json "$APP/Contents/Resources/signatures.json"
 
 # Extension Safari « SecureeTech Protection » (anti-pub, cookies, liens frauduleux, prise en main à distance)

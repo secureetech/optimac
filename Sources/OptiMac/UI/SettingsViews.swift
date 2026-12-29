@@ -220,6 +220,7 @@ struct SettingsView: View {
     private func toggle(_ title: String, _ b: Binding<Bool>) -> some View {
         Toggle(isOn: b) {
             Text(title).font(.system(size: 13)).foregroundColor(p.text)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
         .toggleStyle(SwitchToggleStyle(tint: Palette.accent))
     }
@@ -251,7 +252,7 @@ enum LegalDoc: String, Identifiable {
             return """
             1. Objet. OptiMac est un logiciel de nettoyage, d'optimisation et de protection pour Mac, édité par \(editor).
             2. Version gratuite. La version gratuite permet d'analyser le Mac, de nettoyer jusqu'à 500 Mo par opération et de détecter les menaces. Certaines fonctions sont réservées à la version Premium.
-            3. Version Premium. La version Premium est accessible par abonnement ou par une clé de licence SecureeTech. Un essai gratuit de 5 jours est proposé au premier lancement.
+            3. Version Premium. La version Premium est accessible par abonnement ou par une clé de licence SecureeTech. Un essai gratuit de 5 jours, sans carte bancaire, est proposé une seule fois par Mac contre une adresse e-mail.
             4. Précautions. OptiMac ne supprime jamais vos documents personnels sans votre confirmation. Les éléments supprimés par l'Espace disque passent par la corbeille. Une sauvegarde régulière de vos données reste recommandée.
             5. Responsabilité. Le logiciel est fourni en l'état. L'éditeur ne pourra être tenu responsable d'une perte de données résultant d'une utilisation non conforme.
             6. Droit applicable. Les présentes conditions sont régies par le droit des Émirats arabes unis, sous réserve des dispositions impératives applicables au consommateur dans son pays de résidence.
@@ -269,6 +270,7 @@ enum LegalDoc: String, Identifiable {
             Pour la licence et les mises à jour, OptiMac envoie au serveur SecureeTech (api.secureetech.com) un identifiant anonyme de ce Mac, son nom, la version de macOS et la version d'OptiMac.
             En cas d'erreur, un rapport technique (sans donnée personnelle) peut être envoyé pour améliorer le logiciel.
             Lorsqu'une licence ou un essai est actif, le résumé des opérations d'entretien effectuées (date, type d'opération, espace libéré, nom des menaces ou des applications retirées) est transmis à SecureeTech pour établir le rapport d'intervention de son service d'assistance.
+            Si vous demandez l'essai gratuit, votre adresse e-mail et, si vous l'indiquez, votre numéro de téléphone sont transmis à SecureeTech pour créer l'essai et vous contacter au sujet d'OptiMac.
             Si vous écrivez au support depuis OptiMac, votre prénom, votre adresse e-mail et votre message sont transmis à SecureeTech uniquement pour vous répondre.
             Pour toute question ou suppression de vos données : \(Links.email).
             """
@@ -318,7 +320,7 @@ struct PremiumSheet: View {
             VStack(spacing: 18) {
                 Logo(size: 64)
                 VStack(spacing: 6) {
-                    HStack(spacing: 8) {
+                    HStack(spacing: 22) {
                         Text("OptiMac").font(.system(size: 28, weight: .heavy, design: .rounded)).foregroundColor(p.text)
                         PremiumTag().scaleEffect(1.3)
                     }
@@ -341,18 +343,21 @@ struct PremiumSheet: View {
                 .padding(16)
                 .background(GlassBackground(radius: 18))
 
-                HStack(alignment: .top, spacing: 10) {
-                    Spacer(minLength: 0)
-                    offerBox(Offer.annual).frame(maxWidth: 230)
-                    Spacer(minLength: 0)
+                if license.canTry {
+                    Button(action: { model.showPremium = false; model.showTrial = true }) {
+                        HStack(spacing: 8) { Image(systemName: "gift.fill"); Text("Essayer gratuitement 5 jours") }
+                    }
+                    .buttonStyle(PrimaryButtonStyle(large: true))
+                    Button("Passer à Premium — \(PrixServeur.prix) par an") { PrixServeur.acheter() }
+                        .buttonStyle(GlassButtonStyle())
+                } else {
+                    Button(action: { PrixServeur.acheter() }) {
+                        HStack(spacing: 8) { Image(systemName: "crown.fill"); Text("Passer à Premium — \(PrixServeur.prix) par an") }
+                    }
+                    .buttonStyle(PrimaryButtonStyle(large: true))
                 }
                 Muted("Prix TTC. Licence 1 an pour 1 appareil, sans renouvellement automatique.", size: 11.5)
                     .multilineTextAlignment(.center)
-
-                Button(action: { Offer.annual.open() }) {
-                    HStack(spacing: 8) { Image(systemName: "crown.fill"); Text("Passer à Premium — \(Offer.annual.price) par an") }
-                }
-                .buttonStyle(PrimaryButtonStyle(large: true))
 
                 HStack(spacing: 8) {
                     TextField("Vous avez une clé ? ST-XXXX-XXXX-XXXX", text: $key)
@@ -377,51 +382,10 @@ struct PremiumSheet: View {
             }
         }
     }
-
-    private func offerBox(_ o: Offer) -> some View {
-        Button(action: { o.open() }) {
-            VStack(spacing: 4) {
-                if let badge = o.badge { Tag(text: badge) } else { Tag(text: " ", color: .clear) }
-                Text(o.name).font(.system(size: 13, weight: .bold, design: .rounded)).foregroundColor(p.muted)
-                Text(o.price).font(.system(size: 21, weight: .heavy, design: .rounded)).foregroundColor(p.text)
-                Muted(o.period, size: 11.5)
-                Text(o.detail).font(.system(size: 11, weight: .semibold)).foregroundColor(p.accentText)
-                    .multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 12).padding(.horizontal, 8)
-            .background(GlassBackground(radius: 16, tint: o.badge == nil ? nil : Palette.accent))
-        }
-        .buttonStyle(PlainHover())
-        .tilt3D(5)
-    }
-}
-
-/// Formule Premium (13/12/2026 : prix lu sur le serveur, 79,90 € par an pour 1 appareil ;
-/// la clé OptiMac est une clé OptiPC, le serveur redirige vers la page de paiement du prix en cours).
-struct Offer: Identifiable {
-    let id: String
-    let name: String
-    let price: String
-    let period: String
-    let detail: String
-    let badge: String?
-    let link: String
-
-    func open() {
-        Sound.click.play()
-        if let u = URL(string: link) { Links.open(u) }
-    }
-
-    static var annual: Offer {
-        Offer(id: "annuel", name: "Premium", price: PrixServeur.prix, period: "TTC / an",
-              detail: "Soit \(PrixServeur.parMois) par mois", badge: "1 appareil",
-              link: "https://api.secureetech.com/v1/acheter/optimac?client_reference_id=src_optimac_app")
-    }
-    static var all: [Offer] { [annual] }
 }
 
 /// Prix public lu sur https://api.secureetech.com/v1/prix au lancement ; sans internet, le dernier reçu.
+/// La clé OptiMac est une clé OptiPC ; le serveur redirige vers la page de paiement du prix en cours.
 enum PrixServeur {
     private static let cle = "optimac_prix_montant"
     static var montant: Double {
@@ -430,7 +394,11 @@ enum PrixServeur {
     }
     private static func euros(_ v: Double) -> String { String(format: "%.2f", v).replacingOccurrences(of: ".", with: ",") + " €" }
     static var prix: String { euros(montant) }
-    static var parMois: String { euros(montant / 12) }
+
+    static func acheter() {
+        Sound.click.play()
+        if let u = URL(string: "https://api.secureetech.com/v1/acheter/optimac?client_reference_id=src_optimac_app") { Links.open(u) }
+    }
 
     static func charger() {
         guard let url = URL(string: "https://api.secureetech.com/v1/prix") else { return }
@@ -507,7 +475,7 @@ struct SupportSheet: View {
         [("Mon Mac est lent", "Mac lent"), ("Virus ou publicités", "Virus ou pubs"), ("Navigateur détourné", "Navigateur")],
         [("Ma clé Premium", "Ma licence"), ("Question sur OptiMac", "Question"), ("Autre", "Autre")]]
     private var senior: Bool { age == "55-64" || age == "65+" }
-    private var phoneOK: Bool { phone.range(of: #"^\+?[\d\s.\-()]{9,20}$"#, options: .regularExpression) != nil }
+    private var phoneOK: Bool { Support.isPhone(phone) }
     private var valid: Bool {
         !name.trimmingCharacters(in: .whitespaces).isEmpty && Support.isEmail(email) && !age.isEmpty
             && (!senior || phoneOK) && message.trimmingCharacters(in: .whitespacesAndNewlines).count >= 5
@@ -620,9 +588,6 @@ struct WelcomeSheet: View {
                     Logo(size: 80)
                     Text("Bienvenue dans OptiMac").font(.system(size: 28, weight: .heavy, design: .rounded)).foregroundColor(p.text)
                     Muted("Nettoyage, protection et optimisation de votre Mac, par SecureeTech.", size: 14).multilineTextAlignment(.center)
-                    if license.isTrial {
-                        Tag(text: "Essai Premium offert : 5 jours", color: Palette.accent).scaleEffect(1.2)
-                    }
                     Toggle(isOn: $accepted) {
                         Text("J'accepte les conditions d'utilisation et le contrat de licence").font(.system(size: 12.5)).foregroundColor(p.text)
                     }
@@ -633,6 +598,8 @@ struct WelcomeSheet: View {
                     .buttonStyle(PrimaryButtonStyle(large: true))
                     .disabled(!accepted)
                     .opacity(accepted ? 1 : 0.5)
+                } else if step == 2 {
+                    TrialForm(laterTitle: "Continuer en version gratuite", onLater: { settings.welcomeShown = true }, onStarted: { settings.welcomeShown = true })
                 } else {
                     IconBubble(symbol: hasAccess ? "checkmark.shield.fill" : "lock.shield.fill", color: hasAccess ? Palette.success : Palette.accent, size: 70)
                     Text("Autorisez l'accès complet au disque").font(.system(size: 22, weight: .heavy, design: .rounded)).foregroundColor(p.text)
@@ -646,10 +613,10 @@ struct WelcomeSheet: View {
                     .background(GlassBackground(radius: 16))
                     HStack(spacing: 10) {
                         if hasAccess {
-                            Button("C'est parti !") { settings.welcomeShown = true }.buttonStyle(PrimaryButtonStyle(large: true))
+                            Button("Continuer") { finishAccess() }.buttonStyle(PrimaryButtonStyle(large: true))
                         } else {
                             Button("Ouvrir les réglages") { Links.open(Links.fullDiskAccess) }.buttonStyle(PrimaryButtonStyle(large: true))
-                            Button("Plus tard") { settings.welcomeShown = true }.buttonStyle(GlassButtonStyle())
+                            Button("Plus tard") { finishAccess() }.buttonStyle(GlassButtonStyle())
                         }
                     }
                 }
@@ -659,6 +626,11 @@ struct WelcomeSheet: View {
         .onReceive(timer) { _ in
             if step == 1 { hasAccess = Permissions.hasFullDiskAccess }
         }
+    }
+
+    /// Dernière étape : l'essai gratuit, s'il n'a pas déjà été pris sur ce Mac.
+    private func finishAccess() {
+        if license.canTry { withAnimation(.spring()) { step = 2 } } else { settings.welcomeShown = true }
     }
 
     private func stepLine(_ n: Int, _ t: String) -> some View {

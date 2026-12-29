@@ -42,6 +42,9 @@ struct RootView: View {
             if model.showPremium {
                 PremiumSheet().transition(.opacity)
             }
+            if model.showTrial {
+                TrialSheet().transition(.opacity)
+            }
             if model.showSupport {
                 SupportSheet().transition(.opacity)
             }
@@ -55,6 +58,7 @@ struct RootView: View {
         .animation(.spring(response: 0.4, dampingFraction: 0.85), value: model.toast)
         .animation(.easeInOut(duration: 0.25), value: model.working)
         .animation(.spring(response: 0.4, dampingFraction: 0.86), value: model.showPremium)
+        .animation(.spring(response: 0.4, dampingFraction: 0.86), value: model.showTrial)
         .animation(.spring(response: 0.4, dampingFraction: 0.86), value: model.showSupport)
         .animation(.spring(response: 0.4, dampingFraction: 0.86), value: model.showUpdate)
         .font(.system(size: 13 * settings.textSize.scale))
@@ -146,7 +150,8 @@ struct Sidebar: View {
             SidebarItem(section: .settings).padding(.horizontal, 8).padding(.top, 8)
 
             Button(action: {
-                if !license.isPremium || license.isTrial { model.premiumFeature = nil; model.showPremium = true }
+                if license.canTry { model.showTrial = true }
+                else if !license.isPremium || license.isTrial { model.premiumFeature = nil; model.showPremium = true }
                 else { model.section = .settings }
             }) {
                 HStack(spacing: 8) {
@@ -155,7 +160,7 @@ struct Sidebar: View {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(license.statusLabel).font(.system(size: 12, weight: .semibold)).foregroundColor(p.text).lineLimit(1)
                         if !license.isPremium || license.isTrial {
-                            Text("Activer Premium").font(.system(size: 11, weight: .bold)).foregroundColor(Palette.accent)
+                            Text(license.canTry ? "Essai gratuit 5 jours" : "Activer Premium").font(.system(size: 11, weight: .bold)).foregroundColor(Palette.accent)
                         }
                     }
                     Spacer()

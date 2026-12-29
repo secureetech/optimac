@@ -70,6 +70,7 @@ final class Model: ObservableObject {
     @Published var section: Section = .home
     @Published var premiumFeature: PremiumFeature?
     @Published var showPremium = false
+    @Published var showTrial = false
     @Published var showSupport = false
     @Published var showUpdate = false
     @Published var toast: String?
@@ -87,6 +88,8 @@ final class Model: ObservableObject {
     @Published var lastScan: Date?
     @Published var freed: Int64 = 0
     @Published var boostSteps: [String] = []
+    /// L'instantané Time Machine d'avant l'optimisation a bien été créé.
+    @Published var snapshotMade = false
 
     // Écrans
     @Published var cleanup: [CleanCategory] = []
@@ -319,7 +322,7 @@ final class Model: ObservableObject {
         Sound.boost.play()
         Task {
             boostSteps.append("Création d'un instantané Time Machine…")
-            _ = await runInBackground { MaintenanceEngine.snapshot() }
+            snapshotMade = await runInBackground { MaintenanceEngine.snapshot() }
 
             let chosen = Set(findings.filter { $0.selected }.map(\.id))
             var cats = cleanup

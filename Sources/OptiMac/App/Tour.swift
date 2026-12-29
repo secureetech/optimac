@@ -53,6 +53,9 @@ extension AppDelegate {
             model.showPremium = true
             await shot("12-offre-premium")
             model.showPremium = false
+            model.showTrial = true
+            await shot("12b-essai-gratuit")
+            model.showTrial = false
 
             settings.appearance = .dark
             settings.applyAppearance()
