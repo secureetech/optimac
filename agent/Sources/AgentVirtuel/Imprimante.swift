@@ -32,7 +32,7 @@ enum Imprimante {
     static func repond(_ i: Imp) -> Int {
         if i.uri.hasPrefix("usb:") { return surUsb(i) ? 1 : 0 }
         if i.uri.hasPrefix("dnssd:") { let n = (trouve("^dnssd://(.+?)\\._", i.uri)?[1] ?? "").removingPercentEncoding ?? "", v = vues ?? chercher(4); vues = v; return v.contains { $0.nom == n } ? 1 : 0 }
-        guard let h = hote(i.uri) else { return -1 }; if h == "localhost" || h == "127.0.0.1" { return 1 }
+        guard let h = hote(i.uri) else { return -1 }; if let p = trouve("^[a-z]+://[^/]*:(\\d+)", i.uri).flatMap({ Int($0[1]) }) { return tcp(h, p, 3) ? 1 : 0 }; if h == "localhost" || h == "127.0.0.1" { return 1 }
         for p in [631, 9100, 515, 80] where tcp(h, p, 2) { return 1 }; return 0
     }
     static func attributs(_ u: String) -> String { lancer("/usr/bin/ipptool", ["-T", "6", "-tv", u, "get-printer-attributes.test"], 14).txt }
@@ -107,7 +107,7 @@ enum Imprimante {
         var n = v.nom.folding(options: .diacriticInsensitive, locale: nil).replacingOccurrences(of: "[^A-Za-z0-9]+", with: "_", options: .regularExpression).trimmingCharacters(in: CharacterSet(charactersIn: "_")); if n.isEmpty { n = "Imprimante" }; n = String(n.prefix(60))
         let b = n; var k = 2; let l = liste().map { $0.nom }; while l.contains(n) { n = "\(b)_\(k)"; k += 1 }
         let r = try Aide.root("impajout", [n, v.uri, v.nom.replacingOccurrences(of: "\n", with: " ")]); if !r.ok { noter("ajout \(v.uri) : \(r.err) \(r.txt)") }
-        guard r.ok, liste().contains(where: { $0.nom == n }) else { return nil }; try Aide.root("impmarche", [n]); return n
+        guard r.ok, liste().contains(where: { $0.nom == n }) else { return nil }; try Aide.root("impmarche", [n]); try Aide.root("impa4", [n]); return n
     }
     static func installer() throws -> D {
         try Aide.root("rien"); if !lancer("/usr/bin/lpstat", ["-r"], 6).txt.contains("is running") { try Aide.root("cups") }; let deja = liste(), v = chercher(8).filter { x in !deja.contains { modele($0.dit + $0.nom, x.nom) } }

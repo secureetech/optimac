@@ -41,7 +41,7 @@ enum Fichiers {
     static func lister(_ f: String) -> [String] { let l = lancer("/usr/bin/tar", ["-tf", f], 60, entree: "").txt.split(separator: "\n").map { String($0) }.filter { !$0.hasSuffix("/") && !$0.hasPrefix("__MACOSX") && !$0.hasSuffix(".DS_Store") }.map { ($0 as NSString).lastPathComponent }; return l.count > 6 ? Array(l.prefix(5)) + ["et \(l.count - 5) autres"] : l }
     static func libre(_ p: String) -> String { let d = (p as NSString).deletingPathExtension, e = (p as NSString).pathExtension; var x = p, k = 2; while la(x) { x = "\(d) \(k)" + (e.isEmpty ? "" : ".\(e)"); k += 1 }; return x }
     static func compte(_ d: String) -> Int { var n = 0; if let e = FM.enumerator(atPath: d) { for x in e { var b: ObjCBool = false; if FM.fileExists(atPath: d + "/\(x)", isDirectory: &b), !b.boolValue, !"\(x)".contains("__MACOSX") { n += 1 } } }; return n }
-    static func ouvre(_ f: String, _ a1: [String] = []) -> Bool { ProcessInfo.processInfo.environment["AGENT_ESSAI"] != nil ? true : ouvrir(a1 + [f]) }
+    static func ouvre(_ f: String, _ a1: [String] = []) -> Bool { ESSAI_AUTO ? true : ouvrir(a1 + [f]) }
     static func faire(_ f: String, _ x: String) -> D {
         guard la(f) else { return rep(false, "Je ne retrouve plus ce fichier.") }; let dos = (f as NSString).deletingLastPathComponent, base = ((f as NSString).lastPathComponent as NSString).deletingPathExtension
         switch x {

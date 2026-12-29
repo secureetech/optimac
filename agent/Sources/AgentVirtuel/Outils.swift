@@ -3,6 +3,8 @@ import CryptoKit
 import Foundation
 
 typealias D = [String: Any]
+/// Vrai pendant les essais automatiques : les logiciels ne se rouvrent pas.
+let ESSAI_AUTO = ProcessInfo.processInfo.environment["AGENT_ESSAI"] != nil
 
 /// Résultat d'une commande du Mac, sans fenêtre.
 struct Sortie { let code: Int32, txt: String, err: String; var ok: Bool { code == 0 } }

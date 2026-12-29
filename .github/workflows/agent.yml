@@ -22,7 +22,7 @@ jobs:
         if: always()
         run: |
           mkdir -p vues; cp -R "dist/Agent virtuel.app" /Applications/; open "/Applications/Agent virtuel.app"; sleep 12; screencapture -x vues/fenetre.png; pgrep -lf AgentVirtuel
-          osascript -e 'tell application "System Events" to tell process "AgentVirtuel" to get position of menu bar item 1 of menu bar 2' || true
+          osascript -e 'tell application "System Events" to tell process "AgentVirtuel" to get {position of menu bar item 1 of menu bar 2, position of window 1}' || true
           log show --last 2m --predicate 'process == "AgentVirtuel"' --style compact 2>/dev/null | grep -i "error\|fault" | head -20 || true; pkill AgentVirtuel || true
       - name: Essais du moteur
         if: always()

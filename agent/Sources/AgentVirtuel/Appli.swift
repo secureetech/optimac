@@ -18,7 +18,8 @@ final class Appli: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMenuDele
         if Installation.proposer() { Self.quitter = true; NSApp.terminate(nil); return }
         poserBouee(); Installation.auDemarrage()
         DistributedNotificationCenter.default().addObserver(forName: Self.MONTRER, object: nil, queue: .main) { [weak self] _ in self?.montrer() }
-        if !demarrage { montrer() }
+        // la bouée se pose d'abord : la fenêtre s'ouvre ensuite juste dessous
+        if !demarrage { DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { self.montrer() } }
     }
     // ── la bouée ──
     /// À la première ouverture : le plus à droite possible, près de l'heure. Ensuite, elle reste où le client la met.

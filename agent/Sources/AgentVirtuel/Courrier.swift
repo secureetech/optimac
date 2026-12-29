@@ -134,7 +134,7 @@ enum Courrier {
             for (k, v) in j.chg { let l = "user_pref(\"\(k)\", \(v));", m = "(?m)^user_pref\\(\"\(NSRegularExpression.escapedPattern(for: k))\", .*\\);$"; if t.range(of: m, options: .regularExpression) != nil { t = t.replacingOccurrences(of: m, with: NSRegularExpression.escapedTemplate(for: l), options: .regularExpression) } else { t += (t.hasSuffix("\n") ? "" : "\n") + l + "\n" } }
             try? t.write(toFile: fi, atomically: true, encoding: .utf8); if !j.mots.isEmpty { f.append("J'ai corrigé \(j.mots.joined(separator: " et ")).") } }
         for x in ["global-messages-db.sqlite", "panacea.dat", ".parentlock", "startupCache"] { try? FM.removeItem(atPath: p + "/" + x) }
-        if thunderbird != nil, ProcessInfo.processInfo.environment["AGENT_ESSAI"] == nil { ouvrir(["-b", "org.mozilla.thunderbird"]); sleep(6); if ouverts("org.mozilla.thunderbird").isEmpty { return rep(false, "Thunderbird ne se rouvre pas. Reprenez-le sur thunderbird.net : vos mails restent sur le Mac.", ["guide": "Installer Thunderbird", "titre": "Thunderbird ne se rouvre pas"]) } }
+        if thunderbird != nil, !ESSAI_AUTO { ouvrir(["-b", "org.mozilla.thunderbird"]); sleep(6); if ouverts("org.mozilla.thunderbird").isEmpty { return rep(false, "Thunderbird ne se rouvre pas. Reprenez-le sur thunderbird.net : vos mails restent sur le Mac.", ["guide": "Installer Thunderbird", "titre": "Thunderbird ne se rouvre pas"]) } }
         return rep(true, (f + ["Thunderbird est nettoyé et relancé. S'il demande votre mot de passe, tapez celui de votre messagerie."]).joined(separator: " "))
     }
     /// Pannes d'un logiciel depuis deux semaines.
