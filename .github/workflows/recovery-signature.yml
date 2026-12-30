@@ -1,0 +1,47 @@
+name: Signature Recovery Mac
+on: { push: { branches: [recovery-mac] } }
+permissions: { contents: read }
+jobs:
+  signer:
+    runs-on: macos-15
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fichier attendu
+        run: echo "f78368895ece0edb1083aa1adcf47cbb72e2cf8a8fbf4df18a10fc845eaf381f  a-signer.dmg" | shasum -a 256 -c -
+      - name: Certificat Apple
+        id: cert
+        env: { P12: "${{ secrets.MAC_CERT_P12 }}", MDP: "${{ secrets.MAC_CERT_PASSWORD }}" }
+        run: |
+          K="$RUNNER_TEMP/s.keychain-db"; W="$(uuidgen)"; printf '%s' "$P12" | tr -d '[:space:]' | base64 --decode > "$RUNNER_TEMP/c.p12"
+          security create-keychain -p "$W" "$K"; security set-keychain-settings -lut 21600 "$K"; security unlock-keychain -p "$W" "$K"
+          security import "$RUNNER_TEMP/c.p12" -P "$MDP" -A -t cert -f pkcs12 -k "$K"; security set-key-partition-list -S apple-tool:,apple: -k "$W" "$K" >/dev/null; security list-keychain -d user -s "$K"; rm "$RUNNER_TEMP/c.p12"
+          ID="$(security find-identity -v -p codesigning "$K" | awk -F'"' '/Developer ID Application/{print $2; exit}')"
+          case "$ID" in *"ELITE ASSISTANCE SL"*) ;; *) echo "Mauvais certificat : $ID"; exit 1;; esac; echo "id=$ID" >> "$GITHUB_OUTPUT"
+      - name: Signer et faire valider par Apple
+        env: { ID: "${{ steps.cert.outputs.id }}", KEY: "${{ secrets.NOTARY_KEY_P8 }}", KID: "${{ secrets.NOTARY_KEY_ID }}", ISS: "${{ secrets.NOTARY_ISSUER_ID }}" }
+        run: |
+          set -euo pipefail
+          A="SecureeTech Recovery.app"; mkdir -p dmg
+          hdiutil attach -quiet -nobrowse -readonly -mountpoint /tmp/m a-signer.dmg; ditto "/tmp/m/$A" "dmg/$A"; hdiutil detach -quiet /tmp/m
+          find "dmg/$A/Contents/Frameworks" -name '*.dylib' -exec codesign --force --timestamp --options runtime --sign "$ID" {} \;
+          codesign --force --timestamp --options runtime --sign "$ID" "dmg/$A"; codesign --verify --deep --strict --verbose=2 "dmg/$A"
+          ln -s /Applications dmg/Applications
+          hdiutil create -quiet -volname "SecureeTech Recovery" -srcfolder dmg -ov -format UDZO SecureeTechRecovery.dmg
+          codesign --force --timestamp --sign "$ID" SecureeTechRecovery.dmg
+          printf '%s' "$KEY" > "$RUNNER_TEMP/n.p8"; N=(--key "$RUNNER_TEMP/n.p8" --key-id "$KID" --issuer "$ISS")
+          xcrun notarytool submit SecureeTechRecovery.dmg "${N[@]}" --wait --timeout 45m 2>&1 | tee n.log || true
+          grep -q "status: Accepted" n.log || { I="$(awk '/^ *id:/{print $2; exit}' n.log)"; [ -n "$I" ] && xcrun notarytool log "$I" "${N[@]}" || true; rm -f "$RUNNER_TEMP/n.p8"; exit 1; }
+          rm -f "$RUNNER_TEMP/n.p8"; xcrun stapler staple SecureeTechRecovery.dmg
+      - name: Contrôle, comme chez un client
+        run: |
+          set -e; A="SecureeTech Recovery.app"
+          spctl --assess --type open --context context:primary-signature --verbose=2 SecureeTechRecovery.dmg
+          hdiutil attach -quiet -nobrowse -mountpoint /tmp/m SecureeTechRecovery.dmg; ditto "/tmp/m/$A" "/Applications/$A"
+          xattr -w com.apple.quarantine "0081;0;Safari;" "/Applications/$A"; spctl --assess --type execute --verbose=2 "/Applications/$A"
+          xattr -dr com.apple.quarantine "/Applications/$A"; open "/Applications/$A"; sleep 14; pgrep -x SecureeTechRecovery; screencapture -x fin.png
+          lipo -info "/Applications/$A/Contents/MacOS/SecureeTechRecovery"; codesign -dv "/Applications/$A" 2>&1 | grep -E "Team|Identifier"; /usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" -c "Print :LSMinimumSystemVersion" "/Applications/$A/Contents/Info.plist"
+          shasum -a 256 SecureeTechRecovery.dmg
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: Recovery-signe, path: "SecureeTechRecovery.dmg\nfin.png", retention-days: 7 }
