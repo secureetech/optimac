@@ -3,7 +3,7 @@ on: { push: { branches: [recovery-mac] } }
 permissions: { contents: read }
 jobs:
   signer:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
