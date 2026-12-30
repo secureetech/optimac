@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fichier attendu
-        run: echo "f78368895ece0edb1083aa1adcf47cbb72e2cf8a8fbf4df18a10fc845eaf381f  a-signer.dmg" | shasum -a 256 -c -
+        run: echo "56ce634fb27187dace7970379e61451e1becd8a641dec3ac99876920c3d7903e  a-signer.dmg" | shasum -a 256 -c -
       - name: Certificat Apple
         id: cert
         env: { P12: "${{ secrets.MAC_CERT_P12 }}", MDP: "${{ secrets.MAC_CERT_PASSWORD }}" }
